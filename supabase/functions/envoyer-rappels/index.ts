@@ -6,6 +6,8 @@
 // (une seule fois par palier, entre 8 h et 21 h 30). Session ICP : rappel à J-7 (une fois par session).
 // Machine en panne : alerte à l'administrateur dans le quart d'heure. Duel : l'adversaire est prévenu.
 // Anniversaire : tout le centre est prévenu à 8 h.
+// Relance du Sergent-Chef : à l'heure réglée par l'admin (reglages_icp « relance »), les pompiers qui ont déjà
+// participé mais n'ont rien fait depuis N jours reçoivent un petit mot (au plus une fois tous les N jours).
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.47.10";
 import webpush from "npm:web-push@3.6.7";
@@ -189,6 +191,51 @@ Deno.serve(async (req: Request) => {
         duelsEnvoyes++;
       }
     }
+    // ----- Relance du Sergent-Chef : pompiers sans séance depuis N jours -----
+    let relances = 0;
+    if (!essai) {
+      const { data: rg } = await sb.from("reglages_icp").select("valeur").eq("cle", "relance").maybeSingle();
+      const R = (rg?.valeur ?? {}) as { actif?: boolean; jours?: number; heure?: string };
+      const n = Math.max(3, Number(R.jours) || 7);
+      const [rh, rm] = String(R.heure || "18:30").split(":").map(Number);
+      const cible = rh * 60 + (rm || 0);
+      if (R.actif && minutes >= cible && minutes < cible + 20) {
+        const lim = new Date(`${aujourdhui}T12:00:00Z`); lim.setUTCDate(lim.getUTCDate() - n);
+        const dLim = lim.toISOString().slice(0, 10);
+        const pids = [...new Set((abos ?? []).map((a: { pompier_id: number }) => a.pompier_id))];
+        if (pids.length) {
+          const { data: cs } = await sb.from("defis_contrib").select("pompier_id,date").in("pompier_id", pids);
+          const { data: rr } = await sb.from("rame_resultats").select("pompier_id,cree_le").in("pompier_id", pids);
+          const { data: dj } = await sb.from("relances_icp").select("pompier_id,derniere").in("pompier_id", pids);
+          const { data: pp } = await sb.from("pompiers").select("id,prenom").in("id", pids);
+          const der: Record<number, string> = {};
+          const voir = (pid: number, d: string) => { if (!der[pid] || d > der[pid]) der[pid] = d; };
+          (cs ?? []).forEach((x: { pompier_id: number; date: string }) => voir(x.pompier_id, String(x.date)));
+          (rr ?? []).forEach((x: { pompier_id: number; cree_le: string }) => voir(x.pompier_id, String(x.cree_le).slice(0, 10)));
+          const deja: Record<number, string> = {};
+          (dj ?? []).forEach((x: { pompier_id: number; derniere: string }) => { deja[x.pompier_id] = String(x.derniere); });
+          for (const pid of pids) {
+            const last = der[pid];
+            if (!last || last > dLim) continue;              // jamais participé, ou actif récemment
+            if (deja[pid] && deja[pid] > dLim) continue;     // déjà relancé il y a moins de N jours
+            await sb.from("relances_icp").upsert({ pompier_id: pid, derniere: aujourdhui });
+            const prenom = (pp ?? []).find((x: { id: number }) => x.id === pid)?.prenom ?? "";
+            const j = Math.round((new Date(`${aujourdhui}T12:00:00Z`).getTime() - new Date(`${last}T12:00:00Z`).getTime()) / 864e5);
+            const titres = [`🚣 ${prenom}, le rameur s'ennuie de toi`, `🎖️ ${prenom}, le Sergent-Chef a remarqué`, `💪 ${prenom}, on t'attend à la salle`];
+            const charge = JSON.stringify({
+              titre: titres[(pid + j) % titres.length],
+              corps: `Ça fait ${j} jours sans séance. 10 minutes suffisent : la séance du jour t'attend sur la télé de la salle.`,
+              url: "https://galianachristian-cpu.github.io/gestion-icp-sdis34/",
+            });
+            for (const a of (abos ?? []).filter((x: { pompier_id: number }) => x.pompier_id === pid)) {
+              try { await webpush.sendNotification({ endpoint: a.endpoint, keys: { p256dh: a.p256dh, auth: a.auth } }, charge); envoyes++; }
+              catch (e) { const code = (e as { statusCode?: number }).statusCode; if (code === 404 || code === 410) { await sb.from("push_abos").delete().eq("id", a.id); retires++; } }
+            }
+            relances++;
+          }
+        }
+      }
+    }
     // ----- Anniversaires : à 8 h, tout le centre est prévenu (une fois par jour) -----
     let anniversaires = 0;
     if (!essai && minutes >= 8 * 60 && minutes < 9 * 60) {
@@ -211,7 +258,7 @@ Deno.serve(async (req: Request) => {
         }
       }
     }
-    return Response.json({ heure: `${parts.hour}:${parts.minute}`, jour, abonnes: (abos ?? []).length, concernes: vus, envoyes, retires, defis: defisEnvoyes, sessions: sessionsEnvoyees, pannes: pannesEnvoyees, duels: duelsEnvoyes, anniversaires });
+    return Response.json({ heure: `${parts.hour}:${parts.minute}`, jour, abonnes: (abos ?? []).length, concernes: vus, envoyes, retires, defis: defisEnvoyes, sessions: sessionsEnvoyees, pannes: pannesEnvoyees, duels: duelsEnvoyes, anniversaires, relances });
   } catch (e) {
     return Response.json({ erreur: (e as Error).message }, { status: 500 });
   }

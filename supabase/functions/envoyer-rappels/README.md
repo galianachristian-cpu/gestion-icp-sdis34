@@ -24,3 +24,10 @@ La clé est tirée au hasard et rangée dans la table `secrets_internes` (RLS sa
 droits retirés à `anon` et `authenticated` : illisible depuis l'appli). La tâche pg_cron
 `rappels-seances` la lit et l'envoie à chaque appel. Pour un test manuel :
 `select net.http_post(url := '.../envoyer-rappels?test=<pompier_id>', headers := jsonb_build_object('x-cron-secret',(select valeur from public.secrets_internes where nom='cron_rappels')));`
+
+## Relance du Sergent-Chef (29/11/2026)
+
+Réglage dans l'appli (Défis → « 📣 Relance du Sergent-Chef », admin), rangé dans `reglages_icp`
+(clé `relance` : `actif`, `jours`, `heure`). À l'heure réglée, les pompiers abonnés qui ont déjà
+participé (défis ou Rame en direct) mais n'ont rien fait depuis `jours` jours reçoivent une
+notification ; la date est notée dans `relances_icp` (au plus une relance tous les `jours` jours).

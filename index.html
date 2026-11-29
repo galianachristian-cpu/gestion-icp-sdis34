@@ -4947,6 +4947,37 @@ var CALENDRIER_DEFIS=[
 ];
 function moisAVenir(){var t=new Date(),L=[];for(var i=1;i<=12;i++){var d=new Date(t.getFullYear(),t.getMonth()+i,1);L.push({an:d.getFullYear(),m:d.getMonth()+1})}return L}
 function defiDuMois(an,m){var deb=an+"-"+String(m).padStart(2,"0");return dfsListe.filter(function(d){return d.debut.slice(0,7)===deb})[0]||null}
+// ===== RELANCE DU SERGENT-CHEF (admin) : réglage lu par la fonction serveur envoyer-rappels =====
+var RELANCE={actif:true,jours:7,heure:"18:30"},relanceChargee=false,relanceEnvois=[];
+async function chargerRelance(){
+  try{var r=await supabaseClient.from("reglages_icp").select("valeur").eq("cle","relance").maybeSingle();if(!r.error&&r.data)RELANCE=Object.assign(RELANCE,r.data.valeur||{})}catch(e){}
+  try{var q=await supabaseClient.from("relances_icp").select("pompier_id,derniere");if(!q.error)relanceEnvois=q.data||[]}catch(e){}
+  try{if(!pushAbosAdmin.length)await chargerUtilisation()}catch(e){}
+  relanceChargee=true;renderDefis();
+}
+// pompiers qui seraient relancés aujourd'hui : déjà participé, plus rien depuis N jours
+function relanceInactifs(){
+  var der={},lim=new Date();lim.setDate(lim.getDate()-RELANCE.jours);var dl=dfsIso(lim);
+  dfsContrib.forEach(function(x){if(!der[x.pompier_id]||x.date>der[x.pompier_id])der[x.pompier_id]=x.date});
+  return Object.keys(der).filter(function(k){return der[k]<=dl}).map(function(k){return {pid:+k,der:der[k],notif:pushAbosAdmin.some(function(a){return a.pompier_id===+k&&a.actif})}});
+}
+function relanceHtml(){
+  if(!isAdmin)return "";if(!relanceChargee){chargerRelance();return ""}
+  var L=relanceInactifs(),avecNotif=L.filter(function(x){return x.notif});
+  return '<details class="pcard prog"><summary><span class="sec" style="display:inline">📣 Relance du Sergent-Chef</span> <small>'+(RELANCE.actif?'activée · après '+RELANCE.jours+' jours · à '+dfsEsc(RELANCE.heure):'désactivée')+'</small></summary>'
+    +'<p class="note">Une notification aux pompiers qui ont déjà participé mais n\'ont rien fait depuis '+RELANCE.jours+' jours (au plus une fois tous les '+RELANCE.jours+' jours). Seuls ceux qui ont activé les notifications la reçoivent.</p>'
+    +'<div class="prow" style="flex-wrap:wrap;gap:8px;align-items:center">'
+    +'<label><input type="checkbox" id="relActif"'+(RELANCE.actif?' checked':'')+'> Activée</label>'
+    +'<label>Après <select id="relJours">'+[5,7,10,14].map(function(n){return '<option value="'+n+'"'+(n===RELANCE.jours?' selected':'')+'>'+n+' jours</option>'}).join("")+'</select></label>'
+    +'<label>À <input type="time" id="relHeure" value="'+dfsEsc(RELANCE.heure)+'"></label>'
+    +'<button class="pbtn pri" onclick="sauverRelance()">Enregistrer</button></div>'
+    +'<p class="note">Aujourd\'hui : <b>'+L.length+'</b> pompier'+(L.length>1?'s':'')+' sans séance depuis '+RELANCE.jours+' jours ou plus'+(L.length?', dont <b>'+avecNotif.length+'</b> avec les notifications'+(avecNotif.length?' : '+avecNotif.map(function(x){return dfsEsc(prenomDe(x.pid))}).join(", "):''):'')+'.</p></details>';
+}
+async function sauverRelance(){
+  var v={actif:document.getElementById("relActif").checked,jours:+document.getElementById("relJours").value,heure:document.getElementById("relHeure").value||"18:30"};
+  try{var r=await supabaseClient.from("reglages_icp").upsert({cle:"relance",valeur:v,maj:new Date().toISOString()});if(r.error)throw r.error;
+    RELANCE=v;showToast("📣 Relance enregistrée","success");renderDefis()}catch(e){showToast("Impossible : "+(e.message||e),"error")}
+}
 function programmeAnneeHtml(){
   var noms=["janv.","févr.","mars","avril","mai","juin","juil.","août","sept.","oct.","nov.","déc."],L=moisAVenir(),libres=0;
   var lignes=L.map(function(x){var exist=defiDuMois(x.an,x.m),c=CALENDRIER_DEFIS.filter(function(z){return z.m===x.m})[0];if(!exist)libres++;
@@ -7493,7 +7524,7 @@ function renderDefis(){
   if(dfsForm){box.innerHTML=dfsFormulaire();dfsEnterFx();return}
   var h="",L=dfsVisibles();
   h+=fetesHtml();
-  if(isAdmin) h+='<div class="dfs-barre"><button class="pbtn pri" onclick="dfsNouveau()">➕ Lancer un défi</button>'+boutonBilanCentreHtml()+'</div>'+programmeAnneeHtml();
+  if(isAdmin) h+='<div class="dfs-barre"><button class="pbtn pri" onclick="dfsNouveau()">➕ Lancer un défi</button>'+boutonBilanCentreHtml()+'</div>'+programmeAnneeHtml()+relanceHtml();
   if(!L.length){
     h+='<div class="pcard">'+etatVide("trophee","Pas de défi en cours",isAdmin?"Lance le premier : choisis un thème, un objectif et une récompense."
         :"Le prochain défi du centre arrive bientôt. En attendant, garde la forme : ton programme t'attend dans ta fiche 💪")+'</div>';
