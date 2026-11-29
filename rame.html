@@ -52,7 +52,7 @@ body.ecran .cmd{display:none}
 .att .vague{display:inline-block;animation:attV 1.6s ease-in-out infinite}@keyframes attV{50%{transform:translateY(-6px)}}
 .tvopt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;padding:10px;border-radius:14px;background:rgba(234,88,12,.12);border:1px solid rgba(234,88,12,.35)}
 .tvopt input[type=text]{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;width:150px}
-.rec{margin:8px 0 0 auto;width:fit-content;font-size:13px;font-weight:700;padding:8px 12px;line-height:1.5;text-align:right;max-width:70vw}.rec b{color:#fbbf24}.rec.cache{display:none}
+.rec{margin:0 0 8px;width:fit-content;font-size:13px;font-weight:700;padding:7px 12px;line-height:1.45;text-align:left;max-width:92vw}.rec b{color:#fbbf24}.rec.cache{display:none}
 body.ecran .rec{font-size:clamp(14px,2.2vh,26px)}
 .fin-rec{font-size:20px;font-weight:900;color:#fbbf24;margin:8px 0}
 .fin-qr{display:flex;gap:16px;align-items:center;justify-content:center;margin-top:12px;text-align:left}.fin-qr .qr{width:150px;background:#fff;border-radius:12px;padding:6px}.fin-qr .qr svg{display:block;width:100%;height:auto}
@@ -66,9 +66,9 @@ body.ecran .rec{font-size:clamp(14px,2.2vh,26px)}
     <div class="carte titre">🚣 RAME EN <b>DIRECT</b><small id="qui">Mode simulation</small></div>
     <div class="carte dist"><b id="dist">0</b><em>mètres · objectif <span id="obj">2 000</span> m</em></div>
   </div>
-  <div class="carte rec cache" id="rec"></div>
   <div class="sergent" id="sergent"><img src="img/mascotte/sergent-chef-buste.webp" alt=""><span id="sergentTxt"></span></div>
   <div class="bas">
+    <div class="carte rec cache" id="rec"></div>
     <div class="carte" style="padding:10px 14px">
       <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span class="fantome" id="fantome">👻 Fantôme : à égalité</span><span style="color:var(--muet);font-weight:700" id="temps">0:00</span></div>
       <div class="prog"><i id="progI" style="width:0"></i><u id="progG" style="left:0"></u></div>
