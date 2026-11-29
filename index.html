@@ -4654,7 +4654,7 @@ async function dfsInfographieTrajet(id){
   var ici=trajetIci(P,pos);
   g.textAlign=arrive?"center":"right";g.font="54px sans-serif";var eA=T[T.length-1].e||[0,40,"center"],cote=tr.boucle?1:eA[2]==="left"?-1:eA[2]==="right"?1:0;
   g.fillText(arrive?"🏁":tr.icone,arrive?ici[0]+cote*42:ici[0]-14,arrive?ici[1]+(cote?18:-14):ici[1]+18);
-  g.textAlign="left";g.fillStyle=GR;g.font="600 17px Inter, sans-serif";g.fillText(tr.note+(T[0].photo?" · vue aérienne © Google":""),mx+24,my+mh-20);
+  g.textAlign="left";g.fillStyle=GR;var nt=tr.note+(T[0].photo?" · vue aérienne © Google":""),nf=17;do{g.font="600 "+nf+"px Inter, sans-serif"}while(g.measureText(nt).width>mw-48&&--nf>11);g.fillText(nt,mx+24,my+mh-20);
   // chiffres
   var y=740,cases=[[dfsNum(total),d.unite+" "+tr.verbe],[String(S.contribs.length),"séances"],[String(P0.participants),"participant"+(P0.participants>1?"s":"")],[Math.round(100*total/Number(d.objectif))+" %","de l'objectif"]];
   var cw=(W-120-3*20)/4;
