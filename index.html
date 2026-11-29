@@ -1208,6 +1208,8 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 .rame-carte a.pbtn{text-decoration:none;display:inline-block;color:inherit}
 .noel-scene{position:relative;border-radius:16px;overflow:hidden;background:#0f172a;margin:12px 0 6px;aspect-ratio:16/7}
 .noel-scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.trajet{display:block;width:100%;height:auto;background:rgba(15,23,42,.6);border-radius:14px;margin:10px 0 4px;font-family:Inter,sans-serif}
+.trajet-tv{height:30vh;width:auto;max-width:100%;align-self:center;flex-shrink:0;border-radius:2vh;margin:1.2vh 0 .6vh}
 .noel-tv{aspect-ratio:auto;height:30vh;flex-shrink:0;border-radius:2.4vh;margin:1.6vh 0 1vh}
 #tvRame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9600;background:#000}
 </style>
@@ -3466,6 +3468,7 @@ function renderTV(){
     +'<span class="tv-pill">'+(avenir?'J-'+dfsJoursAvant(d):S.reste<=0?'dernier jour':'J-'+S.reste)+'</span></div>'
     +'<div class="tv-chiffres"><b data-n="'+S.total+'">'+dfsNum(S.total)+'</b><em>/ '+dfsNum(d.objectif)+' '+dfsEsc(d.unite)+(S.atteint?' ✅':'')+'</em><span class="pct">'+pctAffiche(d,S)+' %</span></div>'
     +(estNoel(d)&&!avenir&&!MOUVEMENT_REDUIT?noelSceneHtml("tv"):'<div class="tv-jauge"><div class="bdf-jauge'+(!avenir&&th?' avec-perso':'')+(!avenir&&S.atteint?' avec-bonus':'')+'">'+jaugeContenu(d,S,avenir,attendu)+'</div></div>')
+    +(!estNoel(d)&&!avenir?trajetSvg(d,S,"trajet-tv"):'')
     +'<div class="tv-rythme">'+rythme+'</div>'+dfsBonusHtml(d,S,"tv")+dfsCompteurHtml(d,S,"tv")
     +(estNoel(d)&&!avenir?'<div><span class="etape-noel">'+etapeNoel(S.pct)+'</span></div>':'')
     +(d.par_garde&&!avenir?'<div class="tv-gardes">'+gardesLigneHtml(d)+'</div>':'')
@@ -4446,61 +4449,141 @@ async function dfsAfficheWhatsapp(id){
   var blob=await new Promise(function(ok){cv.toBlob(ok,"image/png")});
   if(blob)diffuserImage(blob,"Sergent_Chef_"+dfsIso(new Date())+".png","Le point du Sergent-Chef");
 }
-// ===== INFOGRAPHIE « DE CRUZY À TOULOUSE » (bilan d'un défi en km, image à partager) =====
-// Trajet : de la caserne de Cruzy au Canal du Midi (Pont de la Croisade), puis le canal jusqu'à Toulouse.
-// Mis à l'échelle pour que 200 km arrivent pile à Toulouse (étapes placées d'après les points kilométriques du canal).
-var TRAJET_TOULOUSE=[
- {n:"Caserne de Cruzy",km:0,lon:2.938,lat:43.360},
- {n:"Pont de la Croisade",km:5,lon:2.985,lat:43.292},
- {n:"Le Somail",km:12,lon:2.962,lat:43.264},
- {n:"Homps",km:39,lon:2.721,lat:43.268},
- {n:"Trèbes",km:66,lon:2.441,lat:43.208},
- {n:"Carcassonne",km:80,lon:2.353,lat:43.213},
- {n:"Castelnaudary",km:128,lon:1.953,lat:43.318},
- {n:"Seuil de Naurouze",km:142,lon:1.818,lat:43.351},
- {n:"Toulouse",km:200,lon:1.444,lat:43.604}];
-function trajetPosition(km){var T=TRAJET_TOULOUSE;if(km<=0)return {i:0,f:0};
+// ===== TRAJETS DES DÉFIS (carte en direct sur la télé et dans Défis, infographie de bilan à partager) =====
+// Chaque trajet est « à l'échelle » : son dernier km correspond à l'arrivée, quelle que soit la vraie distance.
+// Étapes placées soit en longitude/latitude (lon, lat), soit en schéma (x, y entre 0 et 1).
+// e : position de l'étiquette [décalage x, décalage y, alignement] ; k:1 affiche aussi le km sous le nom.
+var TRAJETS={
+ toulouse:{nom:"De Cruzy à Toulouse",qui:/movember|gla[cç]on|canal/i,but:"Toulouse",de:"de Toulouse",atteint:"Toulouse atteinte",titre:"DE CRUZY À TOULOUSE",cap:"CAP SUR TOULOUSE",
+  sous:"De la caserne à Toulouse, par le Canal du Midi.",icone:"🚣",verbe:"ramés",fond:"#0c4a6e",trait:"#38bdf8",
+  note:"De la caserne au Canal du Midi (Pont de la Croisade), puis jusqu'à Toulouse · trajet à l'échelle des 200 km",
+  mot:["« Toulouse à la rame. Le TGV peut aller se rhabiller. »","« Pas mal. La prochaine fois, on pousse jusqu'au bout. »"],
+  etapes:[
+  {n:"Caserne de Cruzy",km:0,lon:2.938,lat:43.360,e:[-22,-6,"right"]},
+  {n:"Pont de la Croisade",km:5,lon:2.985,lat:43.292,e:[18,8,"left"]},
+  {n:"Le Somail",km:12,lon:2.962,lat:43.264},
+  {n:"Homps",km:39,lon:2.721,lat:43.268},
+  {n:"Trèbes",km:66,lon:2.441,lat:43.208,e:[14,-22,"left"]},
+  {n:"Carcassonne",km:80,lon:2.353,lat:43.213,e:[-6,44,"center"],k:1},
+  {n:"Castelnaudary",km:128,lon:1.953,lat:43.318,e:[10,42,"center"]},
+  {n:"Seuil de Naurouze",km:142,lon:1.818,lat:43.351,e:[-18,-16,"right"]},
+  {n:"Toulouse",km:200,lon:1.444,lat:43.604,e:[26,12,"left"]}]},
+ polenord:{nom:"De Cruzy au Pôle Nord",qui:/no[eë]l/i,but:"le Pôle Nord",de:"du Pôle Nord",atteint:"Pôle Nord atteint",titre:"DE CRUZY AU PÔLE NORD",cap:"CAP SUR LE PÔLE NORD",
+  sous:"Le Père Noël a fait le voyage grâce au centre.",icone:"⛷️",verbe:"skiés",fond:"#1e3a8a",trait:"#e0f2fe",
+  note:"De la caserne au Pôle Nord en passant par le village du Père Noël · trajet à l'échelle des 100 km",
+  mot:["« Le Père Noël est livré. Joyeux Noël, le centre ! »","« Le traîneau a calé. On repart l'an prochain. »"],
+  etapes:[
+  {n:"Caserne de Cruzy",km:0,x:.04,y:.86,e:[0,44,"left"],k:1},
+  {n:"Paris",km:15,x:.21,y:.64,e:[0,42,"center"]},
+  {n:"Copenhague",km:35,x:.40,y:.52,e:[0,42,"center"]},
+  {n:"Stockholm",km:50,x:.56,y:.42,e:[0,42,"center"]},
+  {n:"Rovaniemi (village du Père Noël)",km:75,x:.76,y:.27,e:[-16,-18,"right"]},
+  {n:"Pôle Nord",km:100,x:.96,y:.06,e:[-26,-4,"right"],k:1}]},
+ corse:{nom:"De Sète à Ajaccio",qui:/corse/i,but:"Ajaccio",de:"d'Ajaccio",atteint:"Ajaccio atteinte",titre:"DE SÈTE À AJACCIO",cap:"CAP SUR LA CORSE",
+  sous:"La traversée de la Méditerranée, à la rame.",icone:"🚣",verbe:"ramés",fond:"#155e75",trait:"#67e8f9",
+  note:"De Sète à Ajaccio par la mer · trajet à l'échelle des 330 km",
+  mot:["« Ajaccio à la rame. Le ferry peut aller se rhabiller. »","« La Corse attendra. Pas nous. »"],
+  etapes:[
+  {n:"Sète",km:0,lon:3.70,lat:43.40,e:[0,-22,"center"],k:1},
+  {n:"Golfe du Lion",km:80,lon:4.70,lat:42.95,e:[0,44,"center"]},
+  {n:"Plein large",km:170,lon:5.95,lat:42.55,e:[0,-22,"center"]},
+  {n:"Cap Corse au loin",km:260,lon:7.30,lat:42.20,e:[0,-22,"center"]},
+  {n:"Îles Sanguinaires",km:315,lon:8.58,lat:41.88,e:[-14,40,"right"]},
+  {n:"Ajaccio",km:330,lon:8.74,lat:41.92,e:[22,10,"left"],k:1}]},
+ herault:{nom:"Le tour de l'Hérault",boucle:true,qui:/h[ée]rault/i,but:"la caserne",de:"de la caserne",atteint:"Tour de l'Hérault bouclé",titre:"LE TOUR DE L'HÉRAULT",cap:"EN ROUTE POUR LE TOUR",
+  sous:"De la caserne à la caserne, par le Caroux, Montpellier et la mer.",icone:"🏃",verbe:"parcourus",fond:"#4c1d95",trait:"#c4b5fd",
+  note:"Boucle au départ de la caserne · trajet à l'échelle des 400 km",
+  mot:["« Le tour du département. Sans passer par l'apéro. »","« Il reste du bitume. On y retourne. »"],
+  etapes:[
+  {n:"Caserne de Cruzy",km:0,lon:2.938,lat:43.360,e:[-22,14,"right"],k:1},
+  {n:"Saint-Chinian",km:10,lon:2.946,lat:43.422,e:[-16,0,"right"]},
+  {n:"Mont Caroux",km:60,lon:3.03,lat:43.62,e:[0,-22,"center"]},
+  {n:"Lodève",km:110,lon:3.32,lat:43.73,e:[0,-22,"center"]},
+  {n:"Pic Saint-Loup",km:170,lon:3.81,lat:43.78,e:[0,-22,"center"]},
+  {n:"Montpellier",km:210,lon:3.88,lat:43.61,e:[18,8,"left"]},
+  {n:"Sète",km:260,lon:3.70,lat:43.40,e:[18,8,"left"]},
+  {n:"Cap d'Agde",km:300,lon:3.51,lat:43.28,e:[0,42,"center"]},
+  {n:"Béziers",km:345,lon:3.22,lat:43.34,e:[0,42,"center"]},
+  {n:"Retour à la caserne",km:400,lon:2.938,lat:43.360,e:[0,44,"center"],k:1}]}
+};
+function trajetDuDefi(d){if(!d)return null;var t=(d.titre||"")+" "+(d.theme||"");for(var k in TRAJETS)if(TRAJETS[k].qui.test(t))return TRAJETS[k];return null}
+function trajetLongueur(tr){return tr.etapes[tr.etapes.length-1].km}
+function trajetPosition(tr,km){var T=tr.etapes;if(km<=0)return {i:0,f:0};
   for(var i=1;i<T.length;i++)if(km<=T[i].km)return {i:i-1,f:(km-T[i-1].km)/(T[i].km-T[i-1].km)};
   return {i:T.length-2,f:1}}
+// Coordonnées des étapes, ramenées dans un rectangle (x0, y0, largeur, hauteur) en gardant les proportions de la carte
+function trajetPoints(tr,x0,y0,w,h){
+  var T=tr.etapes;
+  if(T[0].x!==undefined)return T.map(function(s){return [x0+s.x*w,y0+s.y*h]});
+  var lat=T.reduce(function(a,s){return a+s.lat},0)/T.length,k=Math.cos(lat*Math.PI/180);
+  var xs=T.map(function(s){return s.lon*k}),ys=T.map(function(s){return -s.lat});
+  var mnx=Math.min.apply(null,xs),mxx=Math.max.apply(null,xs),mny=Math.min.apply(null,ys),mxy=Math.max.apply(null,ys);
+  var ech=Math.min(w/Math.max(1e-6,mxx-mnx),h/Math.max(1e-6,mxy-mny)),dx=x0+(w-(mxx-mnx)*ech)/2,dy=y0+(h-(mxy-mny)*ech)/2;
+  return T.map(function(s,i){return [dx+(xs[i]-mnx)*ech,dy+(ys[i]-mny)*ech]});
+}
+function trajetIci(P,pos){var a=P[pos.i],b=P[pos.i+1];return [a[0]+(b[0]-a[0])*pos.f,a[1]+(b[1]-a[1])*pos.f]}
+// Carte en direct (SVG) : la télé de la salle et l'onglet Défis
+function trajetSvg(d,S,cls){
+  var tr=trajetDuDefi(d);if(!tr)return "";
+  // télé : grand format, toutes les étapes ; téléphone : texte plus gros, seulement le départ, l'arrivée et la prochaine étape
+  var tv=/tv/.test(cls||""),W=tv?1100:1000,H=tv?330:440,f=tv?1.45:2.1;
+  var P=trajetPoints(tr,tv?170:230,tv?50:80,W-(tv?340:460),H-(tv?120:190)),total=S.total,L=trajetLongueur(tr),arrive=total>=L,pos=trajetPosition(tr,total),ici=trajetIci(P,pos);
+  var prochaine=arrive||Math.hypot(P[pos.i+1][0]-ici[0],P[pos.i+1][1]-ici[1])<90?-1:pos.i+1; // pas de nom caché sous le bateau
+  var pts=function(n){return P.slice(0,n).map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" ")};
+  var fait=pts(pos.i+1)+" "+ici[0].toFixed(1)+","+ici[1].toFixed(1);
+  var h='<svg class="trajet '+(cls||"")+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Trajet : '+dfsEsc(tr.titre)+'">'
+    +'<polyline points="'+pts(P.length)+'" fill="none" stroke="rgba(148,163,184,.35)" stroke-width="'+(8*f)+'" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 '+(14*f)+'"/>'
+    +'<polyline points="'+fait+'" fill="none" stroke="'+tr.trait+'" stroke-width="'+(8*f)+'" stroke-linecap="round" stroke-linejoin="round"/>';
+  tr.etapes.forEach(function(s,i){if(i===tr.etapes.length-1&&(s.n===tr.etapes[0].n||tr.boucle))return;
+    var p=P[i],ok=total>=s.km,cle=i===0||i===tr.etapes.length-1,e=s.e||[0,40,"center"];
+    // téléphone : placement automatique (aligné selon le côté de la carte, dessous sauf en bas de la carte)
+    if(!tv){var vs=[P[i-1],P[i+1]].filter(Boolean),vx=0,vy=0;vs.forEach(function(q){var l=Math.hypot(p[0]-q[0],p[1]-q[1])||1;vx+=(p[0]-q[0])/l;vy+=(p[1]-q[1])/l});
+      var l=Math.hypot(vx,vy);if(l<.2){vx=0;vy=1;l=1}vx/=l;vy/=l; // à l'opposé des étapes voisines
+      e=[vx*26,vy*30+(vy>0?18:-4),vx>.35?"left":vx<-.35?"right":"center"];
+      e=[e[0]/f,e[1]/f,e[2]]}
+    var an=e[2]==="right"?"end":e[2]==="left"?"start":"middle";
+    h+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+((cle?9:6)*f)+'" fill="'+(ok?"#fbbf24":"#475569")+'"/>';
+    if(tv||cle||i===prochaine)h+='<text x="'+(p[0]+e[0]*f).toFixed(1)+'" y="'+(p[1]+(tv&&e[1]>0?e[1]*f*.85:e[1]*f)).toFixed(1)+'" text-anchor="'+an+'" font-size="'+((cle?22:17)*f).toFixed(0)+'" font-weight="'+(cle?700:600)+'" fill="'+(ok?"#fafaf9":"#cbd5e1")+'">'+dfsEsc(s.n.replace(/ \(.*\)$/,""))+'</text>'});
+  // le bateau (ou le skieur…) posé sur le trait, à la position du centre
+  h+='<text x="'+ici[0].toFixed(1)+'" y="'+(arrive?ici[1]-12*f:ici[1]+12*f).toFixed(1)+'" text-anchor="middle" font-size="'+(34*f).toFixed(0)+'">'+(arrive?"🏁":tr.icone)+'</text>'
+    +'<text x="'+(14*f)+'" y="'+(H-12*f)+'" font-size="'+(15*f).toFixed(0)+'" font-weight="600" fill="#bae6fd">'+(arrive?dfsEsc(tr.atteint)+" ✅":"Encore "+dfsNum(L-total)+" "+dfsEsc(d.unite)+" avant "+dfsEsc(tr.but))+'</text></svg>';
+  return h;
+}
+// Infographie de bilan (image à partager)
 async function dfsInfographieTrajet(id){
-  var d=dfsListe.filter(function(x){return x.id===id})[0];if(!d)return;
+  var d=dfsListe.filter(function(x){return x.id===id})[0],tr=trajetDuDefi(d);if(!d||!tr)return;
   showToast("Création de l'infographie…","info");
   try{await document.fonts.load("700 80px Oswald");await document.fonts.load("700 30px Inter");await document.fonts.load("600 30px Inter");}catch(e){}
-  var P=dfsPointSituation(d),S=P.S,T=TRAJET_TOULOUSE,arrivee=T[T.length-1].km,total=S.total,arrive=total>=arrivee;
+  var P0=dfsPointSituation(d),S=P0.S,T=tr.etapes,arrivee=trajetLongueur(tr),total=S.total,arrive=total>=arrivee;
   var W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;var g=cv.getContext("2d");
-  var OR="#fbbf24",BL="#fafaf9",GR="#a8a29e",EAU="#38bdf8";
-  var rg=g.createRadialGradient(W*.5,H*.35,20,W*.5,H*.35,H*.85);rg.addColorStop(0,"#0c4a6e");rg.addColorStop(1,"#0c0a09");g.fillStyle=rg;g.fillRect(0,0,W,H);
+  var OR="#fbbf24",BL="#fafaf9",GR="#a8a29e";
+  var rg=g.createRadialGradient(W*.5,H*.35,20,W*.5,H*.35,H*.85);rg.addColorStop(0,tr.fond);rg.addColorStop(1,"#0c0a09");g.fillStyle=rg;g.fillRect(0,0,W,H);
   g.textBaseline="alphabetic";
   // titre
   g.textAlign="left";g.fillStyle=OR;g.font="700 34px Oswald, sans-serif";g.fillText((d.titre||"").toUpperCase().slice(0,48)+" · LE BILAN",60,86);
-  g.fillStyle=BL;g.font="700 "+(arrive?86:72)+"px Oswald, sans-serif";
-  g.fillText(arrive?"DE CRUZY À TOULOUSE":"CAP SUR TOULOUSE",60,180);
+  var titre=arrive?tr.titre:tr.cap;g.fillStyle=BL;g.font="700 "+(titre.length>20?72:86)+"px Oswald, sans-serif";g.fillText(titre,60,180);
   g.fillStyle="#bae6fd";g.font="600 32px Inter, sans-serif";
-  var sous=arrive?"De la caserne à Toulouse, par le Canal du Midi.":"Le centre s'est arrêté à "+dfsNum(Math.max(0.1,T[T.length-1].km-total))+" "+d.unite+" de Toulouse.";
-  g.fillText(sous,62,232);
+  g.fillText(arrive?tr.sous:"Le centre s'est arrêté à "+dfsNum(Math.max(0.1,arrivee-total))+" "+d.unite+" "+tr.de+".",62,232);
   // carte
   var mx=60,my=270,mw=W-120,mh=440;g.fillStyle="rgba(15,23,42,.75)";rectArrondi(g,mx,my,mw,mh,30);g.fill();g.strokeStyle="#1e3a5f";g.lineWidth=2;g.stroke();
-  var lo0=1.40,lo1=3.02,la0=43.18,la1=43.63,k=Math.cos(43.4*Math.PI/180);
-  var ech=Math.min((mw-260)/((lo1-lo0)*k),(mh-150)/(la1-la0)),ox=mx+(mw-(lo1-lo0)*k*ech)/2-72,oy=my+40;
-  var pt=function(s){return [ox+(s.lon-lo0)*k*ech,oy+(la1-s.lat)*ech]};
-  var trace=function(jusqua){g.beginPath();T.forEach(function(s,i){var p=pt(s);if(i===0)g.moveTo(p[0],p[1]);else if(i<=jusqua.i)g.lineTo(p[0],p[1])});
-    var a=pt(T[jusqua.i]),b=pt(T[jusqua.i+1]);g.lineTo(a[0]+(b[0]-a[0])*jusqua.f,a[1]+(b[1]-a[1])*jusqua.f);g.stroke()};
+  var P=trajetPoints(tr,mx+150,my+60,mw-300,mh-150),pos=trajetPosition(tr,total);
+  var trace=function(jusqua){g.beginPath();P.forEach(function(p,i){if(i===0)g.moveTo(p[0],p[1]);else if(i<=jusqua.i)g.lineTo(p[0],p[1])});var q=trajetIci(P,jusqua);g.lineTo(q[0],q[1]);g.stroke()};
   g.lineCap="round";g.lineJoin="round";
   g.strokeStyle="rgba(148,163,184,.35)";g.lineWidth=12;g.setLineDash([2,18]);trace({i:T.length-2,f:1});g.setLineDash([]);
-  var pos=trajetPosition(total);g.strokeStyle=EAU;g.lineWidth=12;g.shadowColor=EAU;g.shadowBlur=16;trace(pos);g.shadowBlur=0;
-  // position de chaque étiquette : [décalage x, décalage y, alignement]
-  var ETQ={"Caserne de Cruzy":[-22,-6,"right"],"Pont de la Croisade":[18,8,"left"],"Le Somail":[0,42,"center"],"Homps":[0,42,"center"],"Trèbes":[14,-22,"left"],
-    "Carcassonne":[-6,44,"center"],"Castelnaudary":[10,42,"center"],"Seuil de Naurouze":[-18,-16,"right"],"Toulouse":[26,12,"left"]};
-  T.forEach(function(s,i){var p=pt(s),fait=total>=s.km,cle=i===0||i===T.length-1,e=ETQ[s.n]||[0,40,"center"];
+  g.strokeStyle=tr.trait;g.lineWidth=12;g.shadowColor=tr.trait;g.shadowBlur=16;trace(pos);g.shadowBlur=0;
+  T.forEach(function(s,i){if(i===T.length-1&&(s.n===T[0].n||tr.boucle))return;
+    var p=P[i],fait=total>=s.km,cle=i===0||i===T.length-1,e=s.e||[0,40,"center"];
     g.fillStyle=fait?OR:"#475569";g.beginPath();g.arc(p[0],p[1],cle?13:8,0,Math.PI*2);g.fill();
     g.textAlign=e[2];g.fillStyle=fait?BL:GR;g.font=(cle?"700 28px":"600 21px")+" Inter, sans-serif";g.fillText(s.n,p[0]+e[0],p[1]+e[1]);
-    if(cle||s.n==="Carcassonne"){g.fillStyle=GR;g.font="600 18px Inter, sans-serif";g.fillText(s.km+" km"+(i===0?" · départ":""),p[0]+e[0],p[1]+e[1]+(e[1]<0?-30:24))}});
-  // le bateau du centre
-  var a=pt(T[pos.i]),b=pt(T[pos.i+1]),bx=a[0]+(b[0]-a[0])*pos.f,by=a[1]+(b[1]-a[1])*pos.f;
-  g.textAlign=arrive?"center":"right";g.font="54px sans-serif";g.fillText(arrive?"🏁":"🚣",arrive?bx:bx-14,arrive?by-14:by+18);
-  g.textAlign="left";g.fillStyle=GR;g.font="600 17px Inter, sans-serif";g.fillText("De la caserne au Canal du Midi (Pont de la Croisade), puis jusqu'à Toulouse · trajet à l'échelle des 200 km",mx+24,my+mh-20);
+  });
+  T.forEach(function(s,i){var cle=i===0||i===T.length-1;if(!(cle||s.k))return;if(i===T.length-1&&(s.n===T[0].n||tr.boucle))return;
+    var p=P[i],e=s.e||[0,40,"center"];g.textAlign=e[2];g.fillStyle=GR;g.font="600 18px Inter, sans-serif";
+    g.fillText(s.km+" km"+(i===0?" · départ":""),p[0]+e[0],p[1]+e[1]+(e[1]<0?-30:24))});
+  var ici=trajetIci(P,pos);
+  g.textAlign=arrive?"center":"right";g.font="54px sans-serif";g.fillText(arrive?"🏁":tr.icone,arrive?ici[0]:ici[0]-14,arrive?ici[1]-14:ici[1]+18);
+  g.textAlign="left";g.fillStyle=GR;g.font="600 17px Inter, sans-serif";g.fillText(tr.note,mx+24,my+mh-20);
   // chiffres
-  var y=740,cases=[[dfsNum(total),d.unite+" ramés"],[String(S.contribs.length),"séances"],[String(P.participants),"participant"+(P.participants>1?"s":"")],[Math.round(100*total/Number(d.objectif))+" %","de l'objectif"]];
+  var y=740,cases=[[dfsNum(total),d.unite+" "+tr.verbe],[String(S.contribs.length),"séances"],[String(P0.participants),"participant"+(P0.participants>1?"s":"")],[Math.round(100*total/Number(d.objectif))+" %","de l'objectif"]];
   var cw=(W-120-3*20)/4;
   cases.forEach(function(c,i){var x=60+i*(cw+20);g.fillStyle="#1c1917";rectArrondi(g,x,y,cw,150,24);g.fill();g.strokeStyle="#44403c";g.lineWidth=2;g.stroke();
     g.textAlign="center";g.fillStyle=i===0?OR:BL;g.font="700 "+(c[0].length>5?54:64)+"px Oswald, sans-serif";g.fillText(c[0],x+cw/2,y+88);
@@ -4508,23 +4591,22 @@ async function dfsInfographieTrajet(id){
   g.textAlign="left";
   // phrase du trajet
   y=940;g.fillStyle=BL;g.font="700 36px Oswald, sans-serif";
-  var reste=Math.max(0,arrivee-total);
-  g.fillText(arrive?(total-arrivee>=1?"Toulouse atteinte, et encore "+dfsNum(total-arrivee)+" "+d.unite+" de rab.":"Toulouse atteinte. Pile poil."):"Encore "+dfsNum(reste)+" "+d.unite+" et on était à Toulouse.",60,y);
-  // podium (régularité, comme sur la télé)
+  g.fillText(arrive?(total-arrivee>=1?tr.atteint+", et encore "+dfsNum(total-arrivee)+" "+d.unite+" de rab.":tr.atteint+". Pile poil."):"Encore "+dfsNum(arrivee-total)+" "+d.unite+" et on y était.",60,y);
+  // les plus réguliers
   y=990;g.fillStyle=OR;g.font="700 32px Oswald, sans-serif";g.fillText("LES PLUS RÉGULIERS",60,y+26);
   var meds=[];for(var m=0;m<3;m++)meds.push(await chargerImageCarte("img/defis/medaille-"+["or","argent","bronze"][m]+".webp"));
-  P.podium.slice(0,3).forEach(function(o,i){var yy=y+48+i*62;if(meds[i])g.drawImage(meds[i],62,yy-2,40,54);
+  P0.podium.slice(0,3).forEach(function(o,i){var yy=y+48+i*62;if(meds[i])g.drawImage(meds[i],62,yy-2,40,54);
     g.fillStyle=BL;g.font="700 30px Inter, sans-serif";g.fillText(prenomDe(o.pid),118,yy+28);
     g.fillStyle=GR;g.font="600 22px Inter, sans-serif";g.fillText(o.jours+" jour"+(o.jours>1?"s":"")+" · "+dfsNum(o.v)+" "+d.unite+(sexeDe(o.pid)==="F"&&estMovember(d)?" · Mo Sister":""),118,yy+54)});
   // Sergent-Chef
   var img=await chargerImageCarte("img/mascotte/grand/sergent-fete.webp");
   if(img){g.save();g.shadowColor="rgba(0,0,0,.55)";g.shadowBlur=24;g.drawImage(img,W-330,990,280,280);g.restore();}
   g.fillStyle="#fff";rectArrondi(g,60,1236,W-420,70,20);g.fill();
-  g.fillStyle="#1c1917";g.font="700 22px Inter, sans-serif";g.fillText(arrive?"« Toulouse à la rame. Le TGV peut aller se rhabiller. »":"« Pas mal. La prochaine fois, on pousse jusqu'au bout. »",82,1266);
+  g.fillStyle="#1c1917";g.font="700 22px Inter, sans-serif";var mot=lignesTexte(g,tr.mot[arrive?0:1],W-470);g.fillText(mot[0],82,1266);
   g.fillStyle="#78716c";g.font="600 18px Inter, sans-serif";g.fillText("— Le Sergent-Chef",82,1292);
   g.textAlign="center";g.fillStyle=GR;g.font="700 22px Oswald, sans-serif";g.fillText("CIS CRUZY-QUARANTE · SDIS 34",W/2,H-14);
   var blob=await new Promise(function(ok){cv.toBlob(ok,"image/png")});
-  if(blob)diffuserImage(blob,"Bilan_"+dfsIso(new Date())+".png","De Cruzy à Toulouse");
+  if(blob)diffuserImage(blob,"Bilan_"+dfsIso(new Date())+".png",tr.titre);
 }
 // ===== « MON ANNÉE » (carte à partager, de décembre à fin janvier ; l'admin la voit toute l'année) =====
 function monAnnee(p,an){
@@ -7316,6 +7398,7 @@ function dfsCarte(d){
     +'<div class="dfs-chiffres"><b>'+dfsNum(S.total)+'</b><em>/ '+dfsNum(d.objectif)+' '+dfsEsc(d.unite)+'</em></div>'
     +'<div class="dfs-jauge'+(!dfsAVenir(d)&&themeHumour(d)?' avec-perso':'')+(!dfsAVenir(d)&&S.atteint?' avec-bonus':'')+'">'+jaugeContenu(d,S,dfsAVenir(d),null)+'</div>'
     +(estNoel(d)&&!dfsAVenir(d)?noelSceneHtml("app"):'')
+    +(!estNoel(d)&&!dfsAVenir(d)?trajetSvg(d,S,"trajet-app"):'')
     +'<div class="dfs-sous"><span>'+pctAffiche(d,S)+' %</span>'
     +(S.atteint?'<span class="dfs-ok">🎉 Objectif atteint !</span>'
                :'<span>il reste '+dfsNum(Number(d.objectif)-S.total)+' '+dfsEsc(d.unite)+'</span>')+'</div>'
@@ -7407,7 +7490,7 @@ function dfsAdminHtml(d){
       +'<button class="pbtn" onclick="dfsSupprimer('+d.id+')">🗑️ Supprimer</button>'
       +'<button class="pbtn" onclick="dfsAffiche('+d.id+')">📄 Affiche du défi (PDF)</button>'
       +'<button class="pbtn pri" onclick="dfsAfficheFinale('+d.id+')">🏁 Affiche finale (PDF)</button>'
-      +(d.unite==='km'&&!dfsAVenir(d)?'<button class="pbtn pri" onclick="dfsInfographieTrajet('+d.id+')">🗺️ Bilan « De Cruzy à Toulouse » (image)</button>':'')
+      +(trajetDuDefi(d)&&!dfsAVenir(d)?'<button class="pbtn pri" onclick="dfsInfographieTrajet('+d.id+')">🗺️ Bilan « '+dfsEsc(trajetDuDefi(d).nom)+' » (image)</button>':'')
       +'<button class="pbtn" onclick="dfsTousDiplomes('+d.id+')">🎓 Tous les diplômes (PDF)</button>'
       +'<button class="pbtn" onclick="ouvrirModeTV()">📺 Mode TV (salle)</button>'
       +'<button class="pbtn" onclick="dfsAffichetteQR()">🖨️ Affichettes QR rameur / SkiErg</button>'
