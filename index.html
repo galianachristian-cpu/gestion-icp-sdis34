@@ -4491,14 +4491,14 @@ async function dfsAfficheWhatsapp(id){
 // Chaque trajet est « à l'échelle » : son dernier km correspond à l'arrivée, quelle que soit la vraie distance.
 // Étapes placées soit en longitude/latitude (lon, lat), soit en schéma (x, y entre 0 et 1).
 // e : position de l'étiquette [décalage x, décalage y, alignement] ; k:1 affiche aussi le km sous le nom ;
-// direct:false : nom absent de la carte en direct (trop serré), gardé sur l'image de bilan.
+// direct:false : nom absent de la carte en direct (trop serré), gardé sur l'image de bilan ; court : nom affiché sur la carte en direct.
 var TRAJETS={
  toulouse:{nom:"De Cruzy à Toulouse",qui:/movember|gla[cç]on|canal/i,but:"Toulouse",de:"de Toulouse",atteint:"Toulouse atteinte",titre:"DE CRUZY À TOULOUSE",cap:"CAP SUR TOULOUSE",
   sous:"De la caserne à Toulouse, par le Canal du Midi.",icone:"🚣",verbe:"ramés",fond:"#0c4a6e",trait:"#38bdf8",
   note:"De la caserne au Canal du Midi (Pont de la Croisade), puis jusqu'à Toulouse · trajet à l'échelle des 200 km",
   mot:["« Toulouse à la rame. Le TGV peut aller se rhabiller. »","« Pas mal. La prochaine fois, on pousse jusqu'au bout. »"],
   etapes:[
-  {n:"Caserne de Cruzy",km:0,lon:2.938,lat:43.360,e:[-22,-6,"right"]},
+  {n:"Caserne de Cruzy-Quarante",court:"Caserne",km:0,lon:2.938,lat:43.360,e:[-22,-6,"right"]},
   {n:"Pont de la Croisade",km:5,lon:2.985,lat:43.292,e:[18,8,"left"],direct:false},
   {n:"Le Somail",km:12,lon:2.962,lat:43.264},
   {n:"Homps",km:39,lon:2.721,lat:43.268},
@@ -4512,7 +4512,7 @@ var TRAJETS={
   note:"De la caserne au Pôle Nord en passant par le village du Père Noël · trajet à l'échelle des 100 km",
   mot:["« Le Père Noël est livré. Joyeux Noël, le centre ! »","« Le traîneau a calé. On repart l'an prochain. »"],
   etapes:[
-  {n:"Caserne de Cruzy",km:0,x:.04,y:.86,e:[0,44,"left"],k:1},
+  {n:"Caserne de Cruzy-Quarante",court:"Caserne",km:0,x:.04,y:.86,e:[0,44,"left"],k:1},
   {n:"Paris",km:15,x:.21,y:.64,e:[0,42,"center"]},
   {n:"Copenhague",km:35,x:.40,y:.52,e:[0,42,"center"]},
   {n:"Stockholm",km:50,x:.56,y:.42,e:[0,42,"center"]},
@@ -4534,7 +4534,7 @@ var TRAJETS={
   note:"Boucle au départ de la caserne · trajet à l'échelle des 400 km",
   mot:["« Le tour du département. Sans passer par l'apéro. »","« Il reste du bitume. On y retourne. »"],
   etapes:[
-  {n:"Caserne de Cruzy",km:0,lon:2.938,lat:43.360,e:[-22,14,"right"],k:1},
+  {n:"Caserne de Cruzy-Quarante",court:"Caserne",km:0,lon:2.938,lat:43.360,e:[-22,14,"right"],k:1},
   {n:"Saint-Chinian",km:10,lon:2.946,lat:43.422,e:[-16,0,"right"]},
   {n:"Mont Caroux",km:60,lon:3.03,lat:43.62,e:[-14,-8,"right"]},
   {n:"Lodève",km:110,lon:3.32,lat:43.73,e:[0,-22,"center"]},
@@ -4585,7 +4585,7 @@ function trajetSvg(d,S,cls){
     // téléphone : placement automatique, à l'opposé des étapes voisines
     if(!tv){var vs=[P[i-1],P[i+1]].filter(Boolean),vx=0,vy=0;vs.forEach(function(q){var l=Math.hypot(p[0]-q[0],p[1]-q[1])||1;vx+=(p[0]-q[0])/l;vy+=(p[1]-q[1])/l});
       var l=Math.hypot(vx,vy);if(l<.2){vx=0;vy=1;l=1}vx/=l;vy/=l;e=[vx*26/f,(vy*30+(vy>0?18:-4))/f,vx>.35?"left":vx<-.35?"right":"center"]}
-    var an=e[2]==="right"?"end":e[2]==="left"?"start":"middle",t=s.n.replace(/ \(.*\)$/,"");
+    var an=e[2]==="right"?"end":e[2]==="left"?"start":"middle",t=s.court||s.n.replace(/ \(.*\)$/,""); // nom court sur la carte en direct
     var fs=(cle?22:17)*f,lg=t.length*fs*.56,tx=p[0]+e[0]*f,ty=p[1]+(tv&&e[1]>0?e[1]*f*.85:e[1]*f);
     var g0=an==="end"?tx-lg:an==="middle"?tx-lg/2:tx;
     // trop près d'un bord : le nom passe de l'autre côté de son point (plutôt que d'être poussé dessus)
@@ -4632,10 +4632,11 @@ async function dfsInfographieTrajet(id){
     var p=P[i],fait=total>=s.km,cle=i===0||i===T.length-1,e=s.e||[0,40,"center"];
     var sous=!arrive&&!cle&&Math.hypot(p[0]-ici0[0],p[1]-ici0[1])<80; // le bateau est dessus : on n'écrit pas le nom
     g.fillStyle=fait?OR:"#475569";g.beginPath();g.arc(p[0],p[1],cle?13:8,0,Math.PI*2);g.fill();
-    g.textAlign="left";g.fillStyle=fait?BL:GR;g.font=(cle?"700 28px":"600 21px")+" Inter, sans-serif";var q=dansCadre(g,s.n,p[0]+e[0],p[1]+e[1],e[2]);if(!sous)g.fillText(s.n,q[0],q[1]);
+    var nom=s.court||s.n; // « Caserne » en gros, le nom du centre passe sur la ligne du dessous
+    g.textAlign="left";g.fillStyle=fait?BL:GR;g.font=(cle?"700 28px":"600 21px")+" Inter, sans-serif";var q=dansCadre(g,nom,p[0]+e[0],p[1]+e[1],e[2]);if(!sous)g.fillText(nom,q[0],q[1]);
   });
   T.forEach(function(s,i){var cle=i===0||i===T.length-1;if(!(cle||s.k))return;if(i===T.length-1&&(s.n===T[0].n||tr.boucle))return;
-    var p=P[i],e=s.e||[0,40,"center"],t=s.km+" km"+(i===0?" · départ":"");g.textAlign="left";g.fillStyle=GR;g.font="600 18px Inter, sans-serif";
+    var p=P[i],e=s.e||[0,40,"center"],t=(s.court?s.n.replace(/^Caserne de /,"")+" · ":"")+s.km+" km"+(i===0?" · départ":"");g.textAlign="left";g.fillStyle=GR;g.font="600 18px Inter, sans-serif";
     var q=dansCadre(g,t,p[0]+e[0],p[1]+e[1]+(e[1]<0?-30:24),e[2]);g.fillText(t,q[0],q[1])});
   var ici=trajetIci(P,pos);
   g.textAlign=arrive?"center":"right";g.font="54px sans-serif";var eA=T[T.length-1].e||[0,40,"center"],cote=tr.boucle?1:eA[2]==="left"?-1:eA[2]==="right"?1:0;
