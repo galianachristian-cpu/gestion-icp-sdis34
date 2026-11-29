@@ -4659,6 +4659,75 @@ async function carteAnnee(pid,an){
   var blob=await new Promise(function(ok){cv.toBlob(ok,"image/png")});
   if(blob)diffuserImage(blob,"Mon_annee_"+an+".png","Mon année "+an);
 }
+// ===== BILAN DE L'ANNÉE DU CENTRE (image à partager, admin ; affichée en décembre et janvier) =====
+function anneeCentre(an){
+  var deb=an+"-01-01",fin=an+"-12-31",C=dfsContrib.filter(function(x){return x.date>=deb&&x.date<=fin});
+  var defis=dfsListe.filter(function(d){return d.debut>=deb&&d.debut<=fin}).sort(function(a,b){return a.debut.localeCompare(b.debut)});
+  var parUnite={},jours={},pomp={},mois={},record=null;
+  C.forEach(function(x){var d=dfsListe.filter(function(z){return z.id===x.defi_id})[0];if(!d)return;
+    parUnite[d.unite]=(parUnite[d.unite]||0)+Number(x.valeur||0);jours[x.date]=1;mois[x.date.slice(5,7)]=(mois[x.date.slice(5,7)]||0)+1;
+    var o=pomp[x.pompier_id]||(pomp[x.pompier_id]={pid:x.pompier_id,j:{},n:0});o.j[x.date]=1;o.n++;
+    if(d.unite==="km"&&(!record||Number(x.valeur)>Number(record.x.valeur)))record={x:x,d:d}});
+  var reguliers=Object.keys(pomp).map(function(k){return {pid:+k,jours:Object.keys(pomp[k].j).length,n:pomp[k].n}}).sort(function(a,b){return (b.jours-a.jours)||(b.n-a.n)});
+  var mm=Object.keys(mois).sort(function(a,b){return mois[b]-mois[a]})[0];
+  var noms=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+  var res=defis.map(function(d){var S=dfsStats(d);return {d:d,S:S,ok:S.atteint}});
+  return {seances:C.length,jours:Object.keys(jours).length,participants:reguliers.length,parUnite:parUnite,defis:res,reussis:res.filter(function(r){return r.ok}).length,
+    reguliers:reguliers,meilleurMois:mm?noms[parseInt(mm,10)-1]:null,record:record};
+}
+function boutonBilanCentreHtml(){
+  var t=new Date(),m=t.getMonth();if(!isAdmin||!(m===11||m===0))return "";
+  var an=m===0?t.getFullYear()-1:t.getFullYear();
+  return '<button class="pbtn pri" onclick="bilanCentreAnnee('+an+')">🎆 Bilan '+an+' du centre (image)</button>';
+}
+async function bilanCentreAnnee(an){
+  if(!dfsCharge)await chargerDefis(true);
+  var A=anneeCentre(an);showToast("Création du bilan de l'année…","info");
+  try{await document.fonts.load("700 80px Oswald");await document.fonts.load("700 30px Inter");await document.fonts.load("600 30px Inter");}catch(e){}
+  var W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;var g=cv.getContext("2d"),OR="#fbbf24",BL="#fafaf9",GR="#d6d3d1",VE="#4ade80";
+  var bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,"#7f1d1d");bg.addColorStop(.45,"#1c1917");bg.addColorStop(1,"#0c0a09");g.fillStyle=bg;g.fillRect(0,0,W,H);
+  // feu d'artifice discret
+  var hasard=function(i){var x=Math.sin(i*99.7+an)*43758.5;return x-Math.floor(x)};
+  for(var i=0;i<70;i++){g.fillStyle="rgba(251,191,36,"+(hasard(i)*.35+.05)+")";g.beginPath();g.arc(hasard(i+1)*W,hasard(i+2)*H*.3,hasard(i+3)*3+1,0,7);g.fill();}
+  g.strokeStyle="rgba(251,191,36,.55)";g.lineWidth=4;rectArrondi(g,30,30,W-60,H-60,44);g.stroke();
+  g.textAlign="left";g.fillStyle=OR;g.font="700 36px Oswald, sans-serif";g.fillText("L'ANNÉE DU CENTRE",80,120);
+  g.fillStyle=BL;g.font="700 180px Oswald, sans-serif";g.fillText(String(an),72,290);
+  var img=await chargerImageCarte("img/mascotte/grand/sergent-fete.webp");
+  if(img){g.save();g.shadowColor="rgba(0,0,0,.5)";g.shadowBlur=24;g.drawImage(img,W-360,70,300,300);g.restore();}
+  // chiffres clés
+  var u=Object.keys(A.parUnite).sort(function(a,b){return (b==="km")-(a==="km")||A.parUnite[b]-A.parUnite[a]});
+  var cases=[[String(A.seances),"séance"+(A.seances>1?"s":"")],[String(A.participants),"pompier"+(A.participants>1?"s":"")+" actif"+(A.participants>1?"s":"")],
+    [A.reussis+" / "+A.defis.length,"défis réussis"],[String(A.jours),"jour"+(A.jours>1?"s":"")+" d'entraînement"]];
+  var cw=(W-160-3*18)/4,y=350;
+  cases.forEach(function(c,i){var x=80+i*(cw+18);g.fillStyle="rgba(255,255,255,.08)";rectArrondi(g,x,y,cw,150,24);g.fill();g.strokeStyle="rgba(255,255,255,.18)";g.lineWidth=2;g.stroke();
+    g.textAlign="center";g.fillStyle=i===0?OR:BL;g.font="700 "+(c[0].length>6?42:58)+"px Oswald, sans-serif";g.fillText(c[0],x+cw/2,y+82);
+    g.fillStyle=GR;g.font="600 20px Inter, sans-serif";lignesTexte(g,c[1],cw-20).forEach(function(t,k){g.fillText(t,x+cw/2,y+114+k*24)})});
+  // au compteur
+  y=560;g.textAlign="left";g.fillStyle=OR;g.font="700 32px Oswald, sans-serif";g.fillText("AU COMPTEUR",80,y);
+  g.fillStyle=BL;g.font="700 40px Oswald, sans-serif";
+  var compteur=u.slice(0,3).map(function(k){return dfsNum(A.parUnite[k])+" "+k}).join("  ·  ")||"Rien encore : l'année prochaine sera la bonne.";
+  lignesTexte(g,compteur,W-160).slice(0,2).forEach(function(t,k){g.fillText(t,80,y+52+k*48)});
+  // les défis
+  y=700;g.fillStyle=OR;g.font="700 32px Oswald, sans-serif";g.fillText("LES DÉFIS",80,y);
+  A.defis.slice(0,6).forEach(function(r,i){var yy=y+46+i*44;g.fillStyle=r.ok?VE:"#a8a29e";g.font="700 28px Inter, sans-serif";g.fillText(r.ok?"✓":"·",84,yy);
+    g.fillStyle=BL;g.font="600 26px Inter, sans-serif";var t=r.d.titre.replace(/ — .*/,"");g.fillText(t.length>34?t.slice(0,33)+"…":t,120,yy);
+    g.textAlign="right";g.fillStyle=r.ok?VE:GR;g.fillText(dfsNum(r.S.total)+" / "+dfsNum(r.d.objectif)+" "+r.d.unite,W-80,yy);g.textAlign="left"});
+  if(!A.defis.length){g.fillStyle=GR;g.font="600 26px Inter, sans-serif";g.fillText("Aucun défi cette année.",80,y+46)}
+  // les plus réguliers de l'année
+  y=1000;g.fillStyle=OR;g.font="700 32px Oswald, sans-serif";g.fillText("LES PLUS RÉGULIERS DE L'ANNÉE",80,y);
+  var meds=[];for(var m=0;m<3;m++)meds.push(await chargerImageCarte("img/defis/medaille-"+["or","argent","bronze"][m]+".webp"));
+  A.reguliers.slice(0,3).forEach(function(o,i){var x=80+i*310,yy=y+30;if(meds[i])g.drawImage(meds[i],x,yy,46,62);
+    g.fillStyle=BL;g.font="700 30px Inter, sans-serif";g.fillText(prenomDe(o.pid),x+58,yy+30);
+    g.fillStyle=GR;g.font="600 22px Inter, sans-serif";g.fillText(o.jours+" jour"+(o.jours>1?"s":""),x+58,yy+58)});
+  // le mot de la fin
+  y=1150;g.fillStyle="rgba(255,255,255,.92)";rectArrondi(g,80,y,W-160,96,22);g.fill();
+  var extra=(A.meilleurMois?"Mois le plus actif : "+A.meilleurMois+". ":"")+(A.record?"Plus longue séance : "+dfsNum(A.record.x.valeur)+" km.":"");
+  g.fillStyle="#1c1917";g.font="700 24px Inter, sans-serif";g.fillText(A.seances>=100?"« Une année de machine. Je suis fier du centre. »":"« Pas mal. L'année prochaine, on double. »",104,y+40);
+  g.fillStyle="#78716c";g.font="600 20px Inter, sans-serif";g.fillText("— Le Sergent-Chef"+(extra?" · "+extra:""),104,y+74);
+  g.textAlign="center";g.fillStyle=GR;g.font="700 24px Oswald, sans-serif";g.fillText("CIS CRUZY-QUARANTE · SDIS 34",W/2,H-56);
+  var blob=await new Promise(function(ok){cv.toBlob(ok,"image/png")});
+  if(blob)diffuserImage(blob,"Bilan_centre_"+an+".png","L'année "+an+" du centre");
+}
 // ===== BADGES DE DÉFI SUR LA FICHE =====
 function badgesDefis(p){
   if(!dfsCharge)return [];
@@ -7367,7 +7436,7 @@ function renderDefis(){
   if(dfsForm){box.innerHTML=dfsFormulaire();dfsEnterFx();return}
   var h="",L=dfsVisibles();
   h+=fetesHtml();
-  if(isAdmin) h+='<div class="dfs-barre"><button class="pbtn pri" onclick="dfsNouveau()">➕ Lancer un défi</button></div>'+programmeAnneeHtml();
+  if(isAdmin) h+='<div class="dfs-barre"><button class="pbtn pri" onclick="dfsNouveau()">➕ Lancer un défi</button>'+boutonBilanCentreHtml()+'</div>'+programmeAnneeHtml();
   if(!L.length){
     h+='<div class="pcard">'+etatVide("trophee","Pas de défi en cours",isAdmin?"Lance le premier : choisis un thème, un objectif et une récompense."
         :"Le prochain défi du centre arrive bientôt. En attendant, garde la forme : ton programme t'attend dans ta fiche 💪")+'</div>';
