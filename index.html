@@ -399,6 +399,7 @@ body.tv-on{overflow:hidden}
 .tv-humour{font-size:2.6vh;font-style:italic;margin-top:1.4vh;opacity:.92}
 .tv-reco{font-size:2.4vh;margin-top:1.4vh;color:var(--accent)}
 .tv-carte{background:var(--surface);border:1px solid var(--border);border-radius:2vh;padding:2vh 1.4vw}
+.tv-sdj .tv-note{margin:.6vh 0 1vh}.tv-sdj-btn{font:800 2.2vh Inter,sans-serif;color:#fff;background:linear-gradient(135deg,#dc2626,#ea580c);border:0;border-radius:1.4vh;padding:1vh 1.4vw;cursor:pointer}
 .tv-sec{font-family:var(--titre);font-size:2.8vh;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:1.2vh}
 .tv-l{display:flex;align-items:center;gap:.9vw;font-size:2.5vh;padding:.7vh 0;border-top:1px solid color-mix(in srgb,var(--border) 60%,transparent);animation:monte .5s both}
 .tv-l:first-of-type{border-top:0}
@@ -3506,7 +3507,7 @@ function renderTV(){
   var hs=pannesOuvertes();
   if(hs.length)dernieres+='<div class="tv-carte tv-hs"><div class="tv-sec">⚠️ Hors service</div>'+hs.map(function(p){return '<div class="tv-l"><span class="n">🔧 '+dfsEsc(p.machine)+'</span><span class="v">'+(p.description?dfsEsc(p.description).slice(0,40):'en attente de réparation')+'</span></div>'}).join("")+'</div>';
   var qr='<div class="tv-qr">'+qrSvg(lienAjout())+'<div><b>Fini ta séance ?</b><span>Scanne avec ton téléphone<br>et ajoute ce que tu viens de faire.</span></div></div>';
-  el.innerHTML='<div class="tv">'+haut+'<div class="tv-corps"><div class="tv-g">'+gauche+'</div><div class="tv-d">'+fetesTvHtml()+podium+dernieres+qr+'</div></div></div>';
+  el.innerHTML='<div class="tv">'+haut+'<div class="tv-corps"><div class="tv-g">'+gauche+'</div><div class="tv-d">'+fetesTvHtml()+podium+dernieres+seanceDuJourHtml()+qr+'</div></div></div>';
   if(estNoel(d)&&!avenir)noelBrancher("tv",noelPct(d,S));
   tvAjuster();
 }
@@ -3567,10 +3568,29 @@ function gardeOuvrir(){
 }
 function gardeRegle(k,v){GARDE.R[k]=v;gardeSauver();gardeOuvrir()}
 function gardeFermer(){
+  if(GARDE.Rsauve){GARDE.R=GARDE.Rsauve;GARDE.Rsauve=null}
   GARDE.on=false;clearInterval(GARDE.tic);clearInterval(GARDE.retour);GARDE.S=null;gardeTaire();
   var el=gardeEl();el.classList.add("hidden");el.innerHTML="";renderTV();
 }
-function gardeMelanger(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+// tirage au hasard ; avec GARDE.graine (séance du jour), le tirage est le même toute la journée
+function gardeHasard(){if(GARDE.graine==null)return Math.random();var t=GARDE.graine+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296}
+function gardeMelanger(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(gardeHasard()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+// ----- SÉANCE DU JOUR : 10 min, coach et niveau qui tournent, mêmes exercices pour toute la journée -----
+var JOUR_THEMES=["Jambes de feu","Gainage de caserne","Cardio de choc","Spéciale abdos","Full body express","Le circuit du Sergent","Réveil musculaire"];
+function seanceDuJourRegles(){var t=new Date(),j=Math.floor((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);
+  return {j:j,coach:j%2?"f":"h",niv:[0,1,0,1,2,0,1][j%7],min:10,theme:JOUR_THEMES[j%JOUR_THEMES.length]}}
+function seanceDuJourPlan(){var D=seanceDuJourRegles(),R0=GARDE.R,g0=GARDE.graine;
+  GARDE.R={coach:D.coach,niv:D.niv,min:D.min};GARDE.graine=D.j*7919;var p=gardePlan();GARDE.R=R0;GARDE.graine=g0;return {D:D,p:p}}
+function seanceDuJourHtml(){
+  var h=new Date().getHours();if(h<6||h>=22)return "";
+  var x=seanceDuJourPlan(),D=x.D,noms=[],vu={};x.p.P.forEach(function(it){if(it.tour===0&&!vu[it.ex.k]){vu[it.ex.k]=1;noms.push(it.ex.n)}});
+  return '<div class="tv-carte tv-sdj"><div class="tv-sec">🎯 Séance du jour · '+dfsEsc(D.theme)+'</div>'
+    +'<p class="tv-note">'+D.min+' min · niveau '+GARDE_NIV[D.niv].nom+' · avec '+(D.coach==="h"?"le Sergent-Chef":"la Sergente-Chef")+'<br>Au menu : '+dfsEsc(noms.slice(0,4).join(", "))+'…</p>'
+    +'<button class="tv-sdj-btn" onclick="event.stopPropagation();seanceDuJourLancer()">▶️ On la fait !</button></div>';
+}
+function seanceDuJourLancer(){var D=seanceDuJourRegles();
+  GARDE.Rsauve=GARDE.R;GARDE.R={coach:D.coach,niv:D.niv,min:D.min};GARDE.graine=D.j*7919;
+  gardeOuvrir();gardeDemarrer();GARDE.graine=null}
 function gardePlan(){
   var R=GARDE.R,n=GARDE_NIV[R.niv],tours=GARDE_TOURS[R.min],par=tours<=2?5:tours===3?6:7,P=[];
   var ok=GARDE_EX.filter(function(e){return e.niv<=R.niv&&e.k!=="jacks"&&e.k!=="montees_genoux"});
