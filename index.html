@@ -1215,6 +1215,7 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 #tvRame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9600;background:#000}
 </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.0/dist/umd/supabase.js"></script>
+  <script>if(/[?&]demo(=|&|$)/.test(location.search))document.write('<script src="demo/donnees.js"><\/script><script src="demo/demo-supabase.js"><\/script>')</script>
 </head>
 <body>
 <div id="demarrage" aria-hidden="true"><img src="icons/logo.webp" alt="" width="150" height="150"><img class="dem-sergent" src="img/mascotte/sergent-chef-buste.webp" alt="" width="84" height="84"><div class="dem-titre">ICP <span>CRUZY-QUARANTE</span></div><div class="dem-barre"><i></i></div></div>
@@ -6989,7 +6990,7 @@ function sptAccueil(moi){
 function sptCadre(moi){
   var src="sport/index.html?pid="+encodeURIComponent(moi.id)
     +"&prenom="+encodeURIComponent(moi.prenom||"")
-    +"&nom="+encodeURIComponent(moi.nom||"");
+    +"&nom="+encodeURIComponent(moi.nom||"")+(window.__DEMO?"&demo":"");
   return sptCarteParticipation()+sptCartePointFaible(moi)+pushCarte()
     +'<div class="barre"><span class="pill grad">💪 Mon sport</span>'
     +'<span class="pill">Espace de '+sptEsc(((moi.prenom||"")+" "+(moi.nom||"")).trim())+'</span>'
