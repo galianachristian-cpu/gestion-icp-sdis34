@@ -3311,11 +3311,23 @@ function hasard(n,graine){return graine===undefined?Math.floor(Math.random()*n):
 var tvVus=null,tvAlerteFile=[],tvAlerteOcc=false;
 function tvVerifNouveautes(){
   var ids={};dfsContrib.forEach(function(x){ids[x.id]=1});
-  if(tvVus===null){tvVus=ids;paliersNouveaux("tv");return}
+  if(tvVus===null){tvVus=ids;paliersNouveaux("tv");tvBadgesNouveaux(null);return}
   var nv=dfsContrib.filter(function(x){return !tvVus[x.id]&&(Date.now()-new Date(x.cree_le||(x.date+"T12:00:00")).getTime())<30*60e3});
   tvVus=ids;nv.slice(0,3).reverse().forEach(function(x){tvAlerteFile.push(x)});
+  tvBadgesNouveaux(nv).forEach(function(x){tvAlerteFile.push(x)});
   var fd=paliersNouveaux("tv");if(fd)tvAlerteFile.push({fete:true,d:fd.d,n:fd.n});
   if(!tvAlerteOcc&&tvAlerteFile.length)tvAlerteSuivante();
+}
+// Badges personnels gagnés depuis la dernière vérification de cette télé (la première fois : on note sans annoncer)
+function tvBadgesNouveaux(nv){
+  var vus={};try{vus=JSON.parse(localStorage.getItem("icp_tv_badges")||"{}")}catch(e){}
+  var pids={},res=[];dfsContrib.forEach(function(x){pids[x.pompier_id]=1});
+  Object.keys(pids).forEach(function(k){var pid=+k,b=badgesPerso(pid),avant=vus[pid];
+    if(nv&&avant)b.filter(function(t){return avant.indexOf(t)===-1}).slice(-1).forEach(function(t){res.push({badge:true,pid:pid,txt:t})});
+    else if(nv&&!avant&&nv.some(function(x){return x.pompier_id===pid}))res.push({badge:true,pid:pid,txt:b[b.length-1]});
+    vus[pid]=b});
+  try{localStorage.setItem("icp_tv_badges",JSON.stringify(vus))}catch(e){}
+  return res.slice(0,3);
 }
 function tvAlerteSuivante(){
   if(GARDE.on){tvAlerteFile=[];tvAlerteOcc=false;return}   // pas d'alerte pendant une Séance de garde
@@ -3327,7 +3339,13 @@ function tvAlerteSuivante(){
     el.innerHTML='<div class="tva bonus"><div class="tva-emo">'+pb[0]+'</div><div class="tva-t"><small>🏅 Palier bonus franchi</small><b>'+dfsNum(km)+' '+dfsEsc(x.d.unite)+' !</b><span>Badge débloqué : <em>'+dfsEsc(pb[1])+'</em></span><i>'+dfsEsc(x.d.titre)+' · bravo à tout le centre</i></div></div>';
     el.classList.remove("on");void el.offsetWidth;el.classList.add("on");
     try{if(!tvEstNuit())confettis(estMovember(x.d)?"moustache":estNoel(x.d)?"flocon":null)}catch(e){}
-    sgtDire(["clairon",pb[2]]);setTimeout(tvAlerteSuivante,9000);return}var d=dfsListe.filter(function(z){return z.id===x.defi_id})[0]||{unite:"",titre:""};
+    sgtDire(["clairon",pb[2]]);setTimeout(tvAlerteSuivante,9000);return}
+  if(x.badge){if(!el){el=document.createElement("div");el.id="tvAlerte";document.body.appendChild(el)}
+    var em=x.txt.split(" ")[0];
+    el.innerHTML='<div class="tva bonus"><div class="tva-emo">'+em+'</div><div class="tva-t"><small>🏅 Nouveau badge</small><b>'+dfsEsc(prenomDe(x.pid))+'</b><span>débloque <em>'+dfsEsc(x.txt.slice(em.length+1))+'</em></span><i>Bravo ! Le Sergent-Chef a vu.</i></div></div>';
+    el.classList.remove("on");void el.offsetWidth;el.classList.add("on");
+    try{if(!tvEstNuit())confettis()}catch(e){}
+    sgtDire(["clairon"]);setTimeout(tvAlerteSuivante,8000);return}var d=dfsListe.filter(function(z){return z.id===x.defi_id})[0]||{unite:"",titre:""};
   if(!el){el=document.createElement("div");el.id="tvAlerte";document.body.appendChild(el)}
   el.innerHTML='<div class="tva"><div class="tva-av">'+avatarMini(x.pompier_id,initialesDe(x.pompier_id))+'</div><div class="tva-t"><small>🔥 Nouvelle séance</small><b>'+dfsEsc(prenomDe(x.pompier_id))+'</b>'
     +'<span>vient d\'ajouter <em>+'+dfsNum(x.valeur)+' '+dfsEsc(d.unite)+'</em></span><i>'+dfsEsc(d.titre)+'</i></div></div>';
@@ -4729,9 +4747,28 @@ async function bilanCentreAnnee(an){
   if(blob)diffuserImage(blob,"Bilan_centre_"+an+".png","L'année "+an+" du centre");
 }
 // ===== BADGES DE DÉFI SUR LA FICHE =====
+// Badges personnels (gagnés par le pompier lui-même) : affichés sur la fiche et annoncés sur la télé quand ils tombent.
+function badgesPerso(pid){
+  var mes=dfsContrib.filter(function(x){return x.pompier_id===pid}),b=[];if(!mes.length)return b;
+  b.push("🎬 Première séance");
+  if(mes.length>=10)b.push("🔟 10 séances");
+  if(mes.length>=50)b.push("🎖️ 50 séances");
+  // série : jours d'affilée avec au moins une séance
+  var j=Object.keys(mes.reduce(function(o,x){o[x.date]=1;return o},{})).sort(),serie=1,max=1;
+  for(var i=1;i<j.length;i++){var e=Math.round((new Date(j[i]+"T12:00:00")-new Date(j[i-1]+"T12:00:00"))/864e5);serie=e===1?serie+1:1;if(serie>max)max=serie}
+  if(max>=3)b.push("📆 3 jours d'affilée");
+  if(max>=7)b.push("🗓️ 7 jours d'affilée");
+  var km=mes.filter(function(x){var d=dfsListe.filter(function(z){return z.id===x.defi_id})[0];return d&&d.unite==="km"});
+  if(km.some(function(x){return Number(x.valeur)>=10}))b.push("🚀 10 km d'un coup");
+  var tot=km.reduce(function(a,x){return a+Number(x.valeur||0)},0);
+  if(tot>=50)b.push("🥾 50 km au compteur");
+  if(tot>=100)b.push("💯 100 km au compteur");
+  if(tot>=250)b.push("🌍 250 km au compteur");
+  return b;
+}
 function badgesDefis(p){
   if(!dfsCharge)return [];
-  var mes=dfsContrib.filter(function(x){return x.pompier_id===p.id}),b=[];
+  var mes=dfsContrib.filter(function(x){return x.pompier_id===p.id}),b=badgesPerso(p.id);
   var h=function(x){return x.cree_le?new Date(x.cree_le).getHours():12};
   if(mes.some(function(x){return h(x)<7}))b.push("🌅 Lève-tôt");
   if(mes.some(function(x){return h(x)>=22}))b.push("🦉 Couche-tard");
