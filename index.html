@@ -4498,7 +4498,7 @@ var TRAJETS={
   note:"De la caserne au Canal du Midi (Pont de la Croisade), puis jusqu'à Toulouse · trajet à l'échelle des 200 km",
   mot:["« Toulouse à la rame. Le TGV peut aller se rhabiller. »","« Pas mal. La prochaine fois, on pousse jusqu'au bout. »"],
   etapes:[
-  {n:"Caserne de Cruzy-Quarante",court:"Caserne",km:0,lon:2.938,lat:43.360,e:[-22,-6,"right"]},
+  {n:"Caserne de Cruzy-Quarante",court:"Caserne",photo:"img/defis/caserne.webp",km:0,lon:2.938,lat:43.360,e:[-22,-6,"right"]},
   {n:"Pont de la Croisade",km:5,lon:2.985,lat:43.292,e:[18,8,"left"],direct:false},
   {n:"Le Somail",km:12,lon:2.962,lat:43.264},
   {n:"Homps",km:39,lon:2.721,lat:43.268},
@@ -4512,7 +4512,7 @@ var TRAJETS={
   note:"De la caserne au Pôle Nord en passant par le village du Père Noël · trajet à l'échelle des 100 km",
   mot:["« Le Père Noël est livré. Joyeux Noël, le centre ! »","« Le traîneau a calé. On repart l'an prochain. »"],
   etapes:[
-  {n:"Caserne de Cruzy-Quarante",court:"Caserne",km:0,x:.04,y:.86,e:[0,44,"left"],k:1},
+  {n:"Caserne de Cruzy-Quarante",court:"Caserne",photo:"img/defis/caserne.webp",km:0,x:.04,y:.86,e:[0,44,"left"],k:1},
   {n:"Paris",km:15,x:.21,y:.64,e:[0,42,"center"]},
   {n:"Copenhague",km:35,x:.40,y:.52,e:[0,42,"center"]},
   {n:"Stockholm",km:50,x:.56,y:.42,e:[0,42,"center"]},
@@ -4534,7 +4534,7 @@ var TRAJETS={
   note:"Boucle au départ de la caserne · trajet à l'échelle des 400 km",
   mot:["« Le tour du département. Sans passer par l'apéro. »","« Il reste du bitume. On y retourne. »"],
   etapes:[
-  {n:"Caserne de Cruzy-Quarante",court:"Caserne",km:0,lon:2.938,lat:43.360,e:[-22,14,"right"],k:1},
+  {n:"Caserne de Cruzy-Quarante",court:"Caserne",photo:"img/defis/caserne.webp",km:0,lon:2.938,lat:43.360,e:[-22,14,"right"],k:1},
   {n:"Saint-Chinian",km:10,lon:2.946,lat:43.422,e:[-16,0,"right"]},
   {n:"Mont Caroux",km:60,lon:3.03,lat:43.62,e:[-14,-8,"right"]},
   {n:"Lodève",km:110,lon:3.32,lat:43.73,e:[0,-22,"center"]},
@@ -4621,8 +4621,9 @@ async function dfsInfographieTrajet(id){
   var mx=60,my=270,mw=W-120,mh=440;g.fillStyle="rgba(15,23,42,.75)";rectArrondi(g,mx,my,mw,mh,30);g.fill();g.strokeStyle="#1e3a5f";g.lineWidth=2;g.stroke();
   var P=trajetPoints(tr,mx+150,my+60,mw-300,mh-150),pos=trajetPosition(tr,total);
   // ramène un texte (aligné left/center/right en x) à l'intérieur du cadre de la carte ; renvoie [x gauche, y]
+  var occupe=[]; // zones déjà prises par les noms (pour placer la vignette de la caserne à l'écart)
   var dansCadre=function(g,t,x,y,al){var w=g.measureText(t).width,x0=al==="right"?x-w:al==="center"?x-w/2:x;
-    x0=Math.max(mx+14,Math.min(mx+mw-14-w,x0));return [x0,Math.max(my+30,Math.min(my+mh-44,y))]};
+    x0=Math.max(mx+14,Math.min(mx+mw-14-w,x0));y=Math.max(my+30,Math.min(my+mh-44,y));occupe.push({x:x0,y:y-24,w:w,h:30});return [x0,y]};
   var trace=function(jusqua){g.beginPath();P.forEach(function(p,i){if(i===0)g.moveTo(p[0],p[1]);else if(i<=jusqua.i)g.lineTo(p[0],p[1])});var q=trajetIci(P,jusqua);g.lineTo(q[0],q[1]);g.stroke()};
   g.lineCap="round";g.lineJoin="round";
   g.strokeStyle="rgba(148,163,184,.35)";g.lineWidth=12;g.setLineDash([2,18]);trace({i:T.length-2,f:1});g.setLineDash([]);
@@ -4638,10 +4639,22 @@ async function dfsInfographieTrajet(id){
   T.forEach(function(s,i){var cle=i===0||i===T.length-1;if(!(cle||s.k))return;if(i===T.length-1&&(s.n===T[0].n||tr.boucle))return;
     var p=P[i],e=s.e||[0,40,"center"],t=(s.court?s.n.replace(/^Caserne de /,"")+" · ":"")+s.km+" km"+(i===0?" · départ":"");g.textAlign="left";g.fillStyle=GR;g.font="600 18px Inter, sans-serif";
     var q=dansCadre(g,t,p[0]+e[0],p[1]+e[1]+(e[1]<0?-30:24),e[2]);g.fillText(t,q[0],q[1])});
+  // vignette (vue aérienne de la caserne) au départ, placée à l'écart du trajet et reliée au point
+  if(T[0].photo){var ph=await chargerImageCarte(T[0].photo);if(ph){var p0=P[0],R=54,best=null;
+    // on essaie plusieurs positions autour du départ et on garde la plus dégagée (noms, trajet, bords)
+    for(var dd=105;dd<=225;dd+=30)for(var ang=0;ang<360;ang+=15){var cx=p0[0]+dd*Math.cos(ang*Math.PI/180),cy=p0[1]+dd*Math.sin(ang*Math.PI/180),sc=0;
+      if(cx-R<mx+12||cx+R>mx+mw-12||cy-R<my+12||cy+R>my+mh-36)continue;
+      occupe.forEach(function(o){var ix=Math.max(0,Math.min(cx+R,o.x+o.w)-Math.max(cx-R,o.x)),iy=Math.max(0,Math.min(cy+R,o.y+o.h)-Math.max(cy-R,o.y));sc+=ix*iy});
+      for(var k=0;k<P.length-1;k++)for(var t=0;t<=1;t+=.1){var px=P[k][0]+(P[k+1][0]-P[k][0])*t,py=P[k][1]+(P[k+1][1]-P[k][1])*t;if(Math.hypot(px-cx,py-cy)<R+22)sc+=400}
+      sc+=dd*2;if(!best||sc<best.s)best={x:cx,y:cy,s:sc}}
+    if(best){var vx=best.x,vy=best.y;
+    g.strokeStyle="rgba(255,255,255,.7)";g.lineWidth=3;g.beginPath();g.moveTo(p0[0],p0[1]);g.lineTo(vx,vy);g.stroke();
+    g.save();g.beginPath();g.arc(vx,vy,R,0,Math.PI*2);g.clip();g.drawImage(ph,vx-R,vy-R,2*R,2*R);g.restore();
+    g.strokeStyle="#fff";g.lineWidth=4;g.beginPath();g.arc(vx,vy,R,0,Math.PI*2);g.stroke();}}}
   var ici=trajetIci(P,pos);
   g.textAlign=arrive?"center":"right";g.font="54px sans-serif";var eA=T[T.length-1].e||[0,40,"center"],cote=tr.boucle?1:eA[2]==="left"?-1:eA[2]==="right"?1:0;
   g.fillText(arrive?"🏁":tr.icone,arrive?ici[0]+cote*42:ici[0]-14,arrive?ici[1]+(cote?18:-14):ici[1]+18);
-  g.textAlign="left";g.fillStyle=GR;g.font="600 17px Inter, sans-serif";g.fillText(tr.note,mx+24,my+mh-20);
+  g.textAlign="left";g.fillStyle=GR;g.font="600 17px Inter, sans-serif";g.fillText(tr.note+(T[0].photo?" · vue aérienne © Google":""),mx+24,my+mh-20);
   // chiffres
   var y=740,cases=[[dfsNum(total),d.unite+" "+tr.verbe],[String(S.contribs.length),"séances"],[String(P0.participants),"participant"+(P0.participants>1?"s":"")],[Math.round(100*total/Number(d.objectif))+" %","de l'objectif"]];
   var cw=(W-120-3*20)/4;
