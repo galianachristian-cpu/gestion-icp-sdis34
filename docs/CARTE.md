@@ -365,49 +365,50 @@ Fonctions : `gradeComplet`, `nomGrade`, `galonSvg`, `afficherCompteEntete`, `bas
 
 Fonctions : `chargerConnexions`, `quandLisible`, `jour`, `badgeConnexion`, `nomPourEmail`, `renderConnexions`, `renderComptes`, `genererMotDePasse`, `lienAppli`, `ouvrirMessage`, `ouvrirEnvoi`, `fermerEnvoi`, `chargerImageCarte`, `rectArrondi`, `genererCarteAcces`, `cartesAccesPDF`, `scanConnexionDirecte`, `afficherCarteScan`, `fermerScan`, `diffuserImage`, `lignesTexte`, `baseCarteVisuelle`, `pilule`, `versBlob`, `genererVisuelSession`, `partagerVisuelSession`, `genererCarteResultat`, `partagerCarteResultat`, `partagerCarte`, `envoyerAcces`, `sauverCompteExistant`, `ajouterOuMajCompte`, `supprimerCompte`
 
-# rame.html : 10 sections, 58 fonctions
+# rame.html : 10 sections, 61 fonctions
 
-## RENDU · ligne 112
+## RENDU · ligne 116
 
 Fonctions : `appliquerQualite`, `redim`
 
-## DÉCOR · ligne 138
+## DÉCOR · ligne 142
 
 Fonctions : `toon`, `contour`, `fabriquerBateau`
 
-## Le Sergent-Chef en 3D (style cartoon, contours noirs), face à la poupe (+z) · ligne 165
+## Le Sergent-Chef en 3D (style cartoon, contours noirs), face à la poupe (+z) · ligne 169
 
 Fonctions : `M`, `seg`, `rot`, `chaussure`, `texSillage`
 
-## PERSONNAGES MODÉLISÉS (Blender, avec squelette) · ligne 255
+## PERSONNAGES MODÉLISÉS (Blender, avec squelette) · ligne 259
 
 Fonctions : `contourMat`, `habiller`, `viser`, `chargerPerso`, `poserPerso`, `choisirPerso`, `texGoutte`, `eclabousser`, `panneauTexte`, `fabriquerPhare`, `fabriquerIle`
 
-## DONNÉES (simulation ou PM5) · ligne 357
+## DONNÉES (simulation ou PM5) · ligne 361
 - PM5 Concept2 en Bluetooth (service « rowing » du PM5)
 - Diagnostic Bluetooth : montre tous les appareils, puis la liste des services de celui qu'on choisit
 
 Fonctions : `simuler`, `decrireErr`, `demanderMachine`, `etatBluetooth`, `journalHtml`, `messageBT`, `connecterPM5`, `connecterFTMS`, `lireCrossTrainer`, `diagnosticBT`
 
-## SERGENT-CHEF · ligne 497
+## SERGENT-CHEF · ligne 501
 
 Fonctions : `ditSergent`
 
-## LES TRUCS LOUFOQUES · ligne 503
+## LES TRUCS LOUFOQUES · ligne 507
 - 1) Le camion de pompiers flottant : il croise le bateau, gyrophares et pin-pon
 - 2) La mouette squatteuse : elle se pose sur le casque, il faut accélérer pour la faire fuir
 - 3) La douche surprise : immobile 10 secondes, une vague l'arrose
 
 Fonctions : `bip`, `pinPon`, `plouf`, `cri`, `fabriquerCamion`, `toile`, `fabriquerMouette`, `teteMonde`, `douche`, `loufoque`
 
-## ANIMATION · ligne 599
+## ANIMATION · ligne 603
 
 Fonctions : `demarrer`, `placerPhare`, `fmt`, `boucle`, `ease`, `poser`, `deuxOs`, `ikMembres`, `animerRameur`, `majHud`, `finir`
 
-## COMMANDES · ligne 710
+## COMMANDES · ligne 714
 
-## EN DIRECT SUR LA TÉLÉ DE LA SALLE · ligne 724
+## EN DIRECT SUR LA TÉLÉ DE LA SALLE · ligne 728
 - côté téléphone
+- records (table rame_resultats) : record du centre et record perso sur la machine et la distance choisies
 - côté télé
 
-Fonctions : `lienPage`, `qrHtml`, `diffuserPret`, `envoyer`, `retourAttente`
+Fonctions : `lienPage`, `qrHtml`, `diffuserPret`, `envoyer`, `esc`, `afficherRecords`, `chargerRecords`, `retourAttente`

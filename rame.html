@@ -52,6 +52,9 @@ body.ecran .cmd{display:none}
 .att .vague{display:inline-block;animation:attV 1.6s ease-in-out infinite}@keyframes attV{50%{transform:translateY(-6px)}}
 .tvopt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;padding:10px;border-radius:14px;background:rgba(234,88,12,.12);border:1px solid rgba(234,88,12,.35)}
 .tvopt input[type=text]{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;width:150px}
+.rec{margin:8px 0 0 auto;width:fit-content;font-size:13px;font-weight:700;padding:8px 12px;line-height:1.5;text-align:right;max-width:70vw}.rec b{color:#fbbf24}.rec.cache{display:none}
+body.ecran .rec{font-size:clamp(14px,2.2vh,26px)}
+.fin-rec{font-size:20px;font-weight:900;color:#fbbf24;margin:8px 0}
 .fin-qr{display:flex;gap:16px;align-items:center;justify-content:center;margin-top:12px;text-align:left}.fin-qr .qr{width:150px;background:#fff;border-radius:12px;padding:6px}.fin-qr .qr svg{display:block;width:100%;height:auto}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -63,6 +66,7 @@ body.ecran .cmd{display:none}
     <div class="carte titre">🚣 RAME EN <b>DIRECT</b><small id="qui">Mode simulation</small></div>
     <div class="carte dist"><b id="dist">0</b><em>mètres · objectif <span id="obj">2 000</span> m</em></div>
   </div>
+  <div class="carte rec cache" id="rec"></div>
   <div class="sergent" id="sergent"><img src="img/mascotte/sergent-chef-buste.webp" alt=""><span id="sergentTxt"></span></div>
   <div class="bas">
     <div class="carte" style="padding:10px 14px">
@@ -417,7 +421,7 @@ async function connecterPM5(){
     await ecoute(PM5.add1,v=>{etat.vitesse=(v.getUint16(3,true))/1000;etat.spm=v.getUint8(5);const p=v.getUint16(7,true)/100;if(p>0)etat.pace=p});
     await ecoute(PM5.add2,v=>{try{etat.watts=v.getUint16(4,true)}catch(x){}});
     dev.addEventListener('gattserverdisconnected',()=>{ditSergent("Liaison perdue avec le rameur. Rallume le Bluetooth du PM5 !")});
-    etat.source='pm5';document.getElementById('qui').textContent='Relié à '+dev.name;demarrer();
+    etat.source='pm5';etat.machine='rameur';document.getElementById('qui').textContent='Relié à '+dev.name;demarrer();
   }catch(x){const msg=messageBT(x,etape);if(msg==='Recherche annulée.'){e.innerHTML=msg;return}e.innerHTML=msg+journalHtml(await etatBluetooth())}
 }
 
@@ -444,7 +448,7 @@ async function connecterFTMS(gatt,dev){
   });
   await c.startNotifications();
   dev.addEventListener('gattserverdisconnected',()=>{ditSergent("Liaison perdue avec le rameur. Rallume son Bluetooth !")});
-  etat.source='pm5';etat.ftms=true;document.getElementById('qui').textContent='Relié à '+(dev.name||'la machine');demarrer();
+  etat.source='pm5';etat.ftms=true;etat.machine='rameur';document.getElementById('qui').textContent='Relié à '+(dev.name||'la machine');demarrer();
 }
 
 // Machine « elliptique » / SkiErg : Cross Trainer Data (0x2ACE), drapeaux sur 3 octets
@@ -469,7 +473,7 @@ async function lireCrossTrainer(c,dev){
   });
   await c.startNotifications();
   dev.addEventListener('gattserverdisconnected',()=>{ditSergent("Liaison perdue avec le SkiErg. Tire un coup pour le réveiller !")});
-  etat.source='pm5';etat.ftms=true;document.getElementById('qui').textContent='Relié à '+(dev.name||'la machine');demarrer();
+  etat.source='pm5';etat.ftms=true;etat.machine='skierg';document.getElementById('qui').textContent='Relié à '+(dev.name||'la machine');demarrer();
 }
 
 
@@ -742,10 +746,30 @@ function diffuserPret(){
 function envoyer(){
   if(!canalTx||!etat.enCours)return;
   canalTx.send({type:'broadcast',event:'etat',payload:{id:moiId,prenom:txPrenom,perso:document.getElementById('choixPerso').value,objectif:etat.objectif,fantPace:etat.fantPace,
-    distance:Math.round(etat.distance*10)/10,temps:Math.round(etat.temps*10)/10,spm:Math.round(etat.spm),pace:Math.round(etat.pace*10)/10,watts:Math.round(etat.watts),vitesse:Math.round(etat.vitesse*100)/100,fini:etat.fini}});
+    distance:Math.round(etat.distance*10)/10,temps:Math.round(etat.temps*10)/10,spm:Math.round(etat.spm),pace:Math.round(etat.pace*10)/10,watts:Math.round(etat.watts),vitesse:Math.round(etat.vitesse*100)/100,fini:etat.fini,
+    machine:etat.machine||'rameur',rec:rec.connu?{c:rec.centre,n:rec.nom,p:rec.perso}:null}});
+}
+// ----- records (table rame_resultats) : record du centre et record perso sur la machine et la distance choisies -----
+// Lus et enregistrés seulement si la page est ouverte par un pompier connecté à l'appli (même session que Gestion ICP).
+const rec={centre:null,nom:'',perso:null,moi:null,connu:false};
+const esc=t=>String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function afficherRecords(){const el=document.getElementById('rec');if(!el)return;const L=[];
+  if(rec.centre)L.push('🏆 Record du centre · '+(etat.machine==='skierg'?'SkiErg':'rameur')+' '+etat.objectif.toLocaleString('fr-FR')+' m : <b>'+fmt(rec.centre)+'</b>'+(rec.nom?' ('+esc(rec.nom)+')':''));
+  if(rec.perso)L.push('⭐ '+(ECRAN?(prenomSuivi?'Record de '+esc(prenomSuivi):'Son record'):'Ton record')+' : <b>'+fmt(rec.perso)+'</b>');
+  if(rec.connu&&!rec.centre)L.push('🏆 Pas encore de record sur cette distance : le premier temps le sera !');
+  el.innerHTML=L.join('<br>');el.classList.toggle('cache',!L.length)}
+async function chargerRecords(){
+  if(!SB||ECRAN)return;
+  try{const se=(await SB.auth.getSession()).data.session;if(!se)return;
+    rec.moi=(await SB.rpc('mon_pompier_id_icp')).data||null;
+    const r=await SB.from('rame_resultats').select('pompier_id,temps').eq('machine',etat.machine||'rameur').eq('distance',etat.objectif).order('temps',{ascending:true}).limit(300);
+    if(r.error)return;const L=r.data||[];rec.connu=true;
+    rec.centre=L[0]?+L[0].temps:null;const m=L.find(x=>x.pompier_id===rec.moi);rec.perso=m?+m.temps:null;
+    if(L[0]){const a=await SB.rpc('annuaire_icp');const pp=(a.data||[]).find(x=>x.id===L[0].pompier_id);rec.nom=pp?pp.prenom:''}
+    afficherRecords()}catch(e){}
 }
 setInterval(envoyer,1000);
-demarrer=(f=>function(){f();diffuserPret()})(demarrer);
+demarrer=(f=>function(){f();diffuserPret();chargerRecords()})(demarrer);
 finir=(f=>function(){const deja=etat.fini;f();if(!deja){envoyer();if(canalTx&&!ECRAN)document.getElementById('finBoite').insertAdjacentHTML('beforeend','<p class="etat">📺 Ta séance est affichée sur la télé de la salle.</p>')}})(finir);
 // ----- côté télé -----
 let suivi=null,dernierRecu=0,prenomSuivi='',retourT=null;
@@ -769,6 +793,7 @@ if(ECRAN){
       document.getElementById('qui').textContent='En direct'+(prenomSuivi?' · '+prenomSuivi:'');ditSergent(prenomSuivi?'Attention tout le monde : '+prenomSuivi+' est sur le rameur !':'Un rameur est en piste ! Encouragez-le !');
     }
     if(p.id!==suivi)return;dernierRecu=now;
+    if(p.rec&&!rec.connu){rec.connu=true;rec.centre=+p.rec.c||null;rec.nom=String(p.rec.n||'').slice(0,20);rec.perso=+p.rec.p||null;etat.machine=p.machine==='skierg'?'skierg':'rameur';afficherRecords()}
     pm5DistReelle=+p.distance||0;pm5Derniere=now;etat.spm=+p.spm||0;if(+p.pace>0)etat.pace=+p.pace;etat.watts=+p.watts||0;etat.vitesse=+p.vitesse||0;
     if(Math.abs(etat.temps-(+p.temps||0))>1.5)etat.temps=+p.temps||0;
     if(p.fini&&!etat.fini){etat.distance=+p.distance||etat.distance;etat.temps=+p.temps||etat.temps;finir()}
@@ -784,6 +809,13 @@ if(ECRAN){
     if(s>20&&s<23)ditSergent('Liaison perdue avec le téléphone… '+(prenomSuivi||'le rameur')+', tu es toujours là ?');
     if(s>45)retourAttente()},2000);
 }
+finir=(f=>function(){const deja=etat.fini;f();if(deja)return;
+  const t=etat.temps,complet=etat.distance>=etat.objectif-1&&t>0;let msg='';
+  if(complet&&rec.connu){if(!rec.centre||t<rec.centre)msg='🏆 Nouveau record du centre !';else if(!rec.perso||t<rec.perso)msg='⭐ Nouveau record perso !'}
+  if(msg){const h=document.querySelector('#finBoite h1');if(h)h.insertAdjacentHTML('afterend','<p class="fin-rec">'+msg+' '+fmt(t)+'</p>');setTimeout(()=>ditSergent(msg+' Je le note dans mon carnet.'),2500)}
+  if(!ECRAN&&SB&&complet&&rec.moi&&etat.source!=='simu'&&etat.source!=='distant')
+    SB.from('rame_resultats').insert({pompier_id:rec.moi,machine:etat.machine||'rameur',distance:etat.objectif,temps:Math.round(t*10)/10}).then(r=>{if(r&&r.error)console.warn('Résultat non enregistré',r.error.message)});
+})(finir);
 placerPhare();appliquerQualite();redim();
 camera.position.set(4.2,2.3,9.5);
 requestAnimationFrame(boucle);
