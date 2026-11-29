@@ -4447,16 +4447,17 @@ async function dfsAfficheWhatsapp(id){
   if(blob)diffuserImage(blob,"Sergent_Chef_"+dfsIso(new Date())+".png","Le point du Sergent-Chef");
 }
 // ===== INFOGRAPHIE « DE CRUZY À TOULOUSE » (bilan d'un défi en km, image à partager) =====
-// Trajet : le Canal du Midi, du Pont de la Croisade (commune de Cruzy) jusqu'à Toulouse.
+// Trajet : de la caserne de Cruzy au Canal du Midi (Pont de la Croisade), puis le canal jusqu'à Toulouse.
 // Mis à l'échelle pour que 200 km arrivent pile à Toulouse (étapes placées d'après les points kilométriques du canal).
 var TRAJET_TOULOUSE=[
- {n:"Pont de la Croisade",km:0,lon:2.985,lat:43.292},
- {n:"Le Somail",km:7,lon:2.962,lat:43.264},
- {n:"Homps",km:35,lon:2.721,lat:43.268},
- {n:"Trèbes",km:63,lon:2.441,lat:43.208},
- {n:"Carcassonne",km:77,lon:2.353,lat:43.213},
- {n:"Castelnaudary",km:126,lon:1.953,lat:43.318},
- {n:"Seuil de Naurouze",km:140,lon:1.818,lat:43.351},
+ {n:"Caserne de Cruzy",km:0,lon:2.938,lat:43.360},
+ {n:"Pont de la Croisade",km:5,lon:2.985,lat:43.292},
+ {n:"Le Somail",km:12,lon:2.962,lat:43.264},
+ {n:"Homps",km:39,lon:2.721,lat:43.268},
+ {n:"Trèbes",km:66,lon:2.441,lat:43.208},
+ {n:"Carcassonne",km:80,lon:2.353,lat:43.213},
+ {n:"Castelnaudary",km:128,lon:1.953,lat:43.318},
+ {n:"Seuil de Naurouze",km:142,lon:1.818,lat:43.351},
  {n:"Toulouse",km:200,lon:1.444,lat:43.604}];
 function trajetPosition(km){var T=TRAJET_TOULOUSE;if(km<=0)return {i:0,f:0};
   for(var i=1;i<T.length;i++)if(km<=T[i].km)return {i:i-1,f:(km-T[i-1].km)/(T[i].km-T[i-1].km)};
@@ -4475,12 +4476,12 @@ async function dfsInfographieTrajet(id){
   g.fillStyle=BL;g.font="700 "+(arrive?86:72)+"px Oswald, sans-serif";
   g.fillText(arrive?"DE CRUZY À TOULOUSE":"CAP SUR TOULOUSE",60,180);
   g.fillStyle="#bae6fd";g.font="600 32px Inter, sans-serif";
-  var sous=arrive?"Du Pont de la Croisade à Toulouse, par le Canal du Midi.":"Le centre s'est arrêté à "+dfsNum(Math.max(0.1,T[T.length-1].km-total))+" "+d.unite+" de Toulouse.";
+  var sous=arrive?"De la caserne à Toulouse, par le Canal du Midi.":"Le centre s'est arrêté à "+dfsNum(Math.max(0.1,T[T.length-1].km-total))+" "+d.unite+" de Toulouse.";
   g.fillText(sous,62,232);
   // carte
   var mx=60,my=270,mw=W-120,mh=440;g.fillStyle="rgba(15,23,42,.75)";rectArrondi(g,mx,my,mw,mh,30);g.fill();g.strokeStyle="#1e3a5f";g.lineWidth=2;g.stroke();
   var lo0=1.40,lo1=3.02,la0=43.18,la1=43.63,k=Math.cos(43.4*Math.PI/180);
-  var ech=Math.min((mw-260)/((lo1-lo0)*k),(mh-150)/(la1-la0)),ox=mx+(mw-(lo1-lo0)*k*ech)/2-40,oy=my+40;
+  var ech=Math.min((mw-260)/((lo1-lo0)*k),(mh-150)/(la1-la0)),ox=mx+(mw-(lo1-lo0)*k*ech)/2-72,oy=my+40;
   var pt=function(s){return [ox+(s.lon-lo0)*k*ech,oy+(la1-s.lat)*ech]};
   var trace=function(jusqua){g.beginPath();T.forEach(function(s,i){var p=pt(s);if(i===0)g.moveTo(p[0],p[1]);else if(i<=jusqua.i)g.lineTo(p[0],p[1])});
     var a=pt(T[jusqua.i]),b=pt(T[jusqua.i+1]);g.lineTo(a[0]+(b[0]-a[0])*jusqua.f,a[1]+(b[1]-a[1])*jusqua.f);g.stroke()};
@@ -4488,16 +4489,16 @@ async function dfsInfographieTrajet(id){
   g.strokeStyle="rgba(148,163,184,.35)";g.lineWidth=12;g.setLineDash([2,18]);trace({i:T.length-2,f:1});g.setLineDash([]);
   var pos=trajetPosition(total);g.strokeStyle=EAU;g.lineWidth=12;g.shadowColor=EAU;g.shadowBlur=16;trace(pos);g.shadowBlur=0;
   // position de chaque étiquette : [décalage x, décalage y, alignement]
-  var ETQ={"Pont de la Croisade":[10,-34,"right"],"Le Somail":[0,42,"center"],"Homps":[0,42,"center"],"Trèbes":[14,-22,"left"],
+  var ETQ={"Caserne de Cruzy":[-22,-6,"right"],"Pont de la Croisade":[18,8,"left"],"Le Somail":[0,42,"center"],"Homps":[0,42,"center"],"Trèbes":[14,-22,"left"],
     "Carcassonne":[-6,44,"center"],"Castelnaudary":[10,42,"center"],"Seuil de Naurouze":[-18,-16,"right"],"Toulouse":[26,12,"left"]};
   T.forEach(function(s,i){var p=pt(s),fait=total>=s.km,cle=i===0||i===T.length-1,e=ETQ[s.n]||[0,40,"center"];
     g.fillStyle=fait?OR:"#475569";g.beginPath();g.arc(p[0],p[1],cle?13:8,0,Math.PI*2);g.fill();
     g.textAlign=e[2];g.fillStyle=fait?BL:GR;g.font=(cle?"700 28px":"600 21px")+" Inter, sans-serif";g.fillText(s.n,p[0]+e[0],p[1]+e[1]);
-    if(cle||s.n==="Carcassonne"){g.fillStyle=GR;g.font="600 18px Inter, sans-serif";g.fillText(s.km+" km"+(i===0?" · Cruzy":""),p[0]+e[0],p[1]+e[1]+(e[1]<0?-30:24))}});
+    if(cle||s.n==="Carcassonne"){g.fillStyle=GR;g.font="600 18px Inter, sans-serif";g.fillText(s.km+" km"+(i===0?" · départ":""),p[0]+e[0],p[1]+e[1]+(e[1]<0?-30:24))}});
   // le bateau du centre
   var a=pt(T[pos.i]),b=pt(T[pos.i+1]),bx=a[0]+(b[0]-a[0])*pos.f,by=a[1]+(b[1]-a[1])*pos.f;
   g.textAlign=arrive?"center":"right";g.font="54px sans-serif";g.fillText(arrive?"🏁":"🚣",arrive?bx:bx-14,arrive?by-14:by+18);
-  g.textAlign="left";g.fillStyle=GR;g.font="600 17px Inter, sans-serif";g.fillText("Canal du Midi, du Pont de la Croisade (Cruzy) à Toulouse · trajet à l'échelle des 200 km",mx+24,my+mh-20);
+  g.textAlign="left";g.fillStyle=GR;g.font="600 17px Inter, sans-serif";g.fillText("De la caserne au Canal du Midi (Pont de la Croisade), puis jusqu'à Toulouse · trajet à l'échelle des 200 km",mx+24,my+mh-20);
   // chiffres
   var y=740,cases=[[dfsNum(total),d.unite+" ramés"],[String(S.contribs.length),"séances"],[String(P.participants),"participant"+(P.participants>1?"s":"")],[Math.round(100*total/Number(d.objectif))+" %","de l'objectif"]];
   var cw=(W-120-3*20)/4;
