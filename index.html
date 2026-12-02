@@ -240,6 +240,10 @@ html body #tab-defis .dfs-h{position:relative;overflow:hidden}
 .perso img{position:relative;z-index:2;display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;user-select:none}
 .perso-noel img{transform-origin:40% 90%;animation:pn-glisse .9s ease-in-out infinite}
 @keyframes pn-glisse{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(2deg) translateY(1.5px)}}
+.perso-galette img{transform-origin:50% 92%;animation:pg-squat 1.3s ease-in-out infinite}
+@keyframes pg-squat{0%,100%{transform:translateY(-3px) scale(.98,1.04)}50%{transform:translateY(5px) scale(1.05,.9)}}
+.perso-galette .p-goutte{left:26%;top:6%}.perso-galette .p-goutte.g2{left:62%;top:10%;animation-delay:.5s}
+.perso-galette.humeur-avance img{animation-duration:.8s}.perso-galette.humeur-retard img{animation-duration:2.2s}
 .perso-movember img{transform-origin:35% 85%;animation:pr-rame 1.6s cubic-bezier(.45,0,.55,1) infinite}
 @keyframes pr-rame{0%,100%{transform:translateX(-4px) rotate(4deg)}45%{transform:translateX(5px) rotate(-5deg)}}
 .p-neige{position:absolute;left:4px;bottom:4px;z-index:1}
@@ -291,7 +295,7 @@ html body #tab-defis .dfs-h{position:relative;overflow:hidden}
 .decor.decor-illu{opacity:.35;filter:grayscale(.85) brightness(.9)}
 .decor.decor-illu.atteint{opacity:1;filter:none}
 .decor.d-rennes{width:44px;height:39px}.decor.d-montagnes{width:56px;height:28px}.decor.d-sapins{width:38px;height:39px}.decor.d-maison{width:58px;height:40px}
-.decor.d-bouee{width:30px;height:25px}.decor.d-phare{width:36px;height:36px}
+.decor.d-emoji{width:34px;height:34px;font-size:26px;line-height:34px;text-align:center}.decor.d-bouee{width:30px;height:25px}.decor.d-phare{width:36px;height:36px}
 .decor.d-bouee img{animation:bouee-flotte 2.2s ease-in-out infinite}.decor.d-bouee:nth-of-type(odd) img{animation-delay:-1.1s}
 @keyframes bouee-flotte{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-3px) rotate(6deg)}}
 .decor.d-maison.atteint img{animation:maison-lueur 1.8s ease-in-out infinite}
@@ -2983,6 +2987,7 @@ function confettis(forme){
       if(forme==="noel"&&p.r>7.5){ctx.fillStyle=["#dc2626","#16a34a","#2563eb"][p.r*10%3|0];ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r);ctx.fillStyle="#fbbf24";ctx.fillRect(-1,-p.r/2,2,p.r);ctx.fillRect(-p.r/2,-1,p.r,2);}
       else if(forme==="flocon"||forme==="noel"){ctx.strokeStyle=p.r>7?"#ffffff":"#bfdbfe";ctx.lineWidth=1.6;for(var b=0;b<3;b++){ctx.rotate(Math.PI/3);ctx.beginPath();ctx.moveTo(-p.r,0);ctx.lineTo(p.r,0);ctx.stroke();}}
       else if(forme==="moustache"&&p.r>6.5){ctx.fillStyle="#1c1917";ctx.scale(p.r/9,p.r/9);ctx.beginPath();ctx.moveTo(0,-1);ctx.bezierCurveTo(-3,-5,-9,-5,-12,0);ctx.bezierCurveTo(-8,2,-3,2,0,0);ctx.bezierCurveTo(3,2,8,2,12,0);ctx.bezierCurveTo(9,-5,3,-5,0,-1);ctx.fill();}
+      else if(forme==="galette"&&p.r>6){ctx.fillStyle=p.r>8?"#fbbf24":"#f59e0b";ctx.scale(p.r/8,p.r/8);ctx.beginPath();ctx.moveTo(-8,5);ctx.lineTo(-8,-3);ctx.lineTo(-4,1);ctx.lineTo(0,-6);ctx.lineTo(4,1);ctx.lineTo(8,-3);ctx.lineTo(8,5);ctx.closePath();ctx.fill();}
       else ctx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);ctx.restore();});
     if(!fini)requestAnimationFrame(boucle);else c.remove();})(t0);
 }
@@ -3344,7 +3349,7 @@ function tvAlerteSuivante(){
     var pb=palierBonus(x.d,x.n-1),km=Number(x.d.objectif)*(1+x.n/2);
     el.innerHTML='<div class="tva bonus"><div class="tva-emo">'+pb[0]+'</div><div class="tva-t"><small>🏅 Palier bonus franchi</small><b>'+dfsNum(km)+' '+dfsEsc(x.d.unite)+' !</b><span>Badge débloqué : <em>'+dfsEsc(pb[1])+'</em></span><i>'+dfsEsc(x.d.titre)+' · bravo à tout le centre</i></div></div>';
     el.classList.remove("on");void el.offsetWidth;el.classList.add("on");
-    try{if(!tvEstNuit())confettis(estMovember(x.d)?"moustache":estNoel(x.d)?"flocon":null)}catch(e){}
+    try{if(!tvEstNuit())confettis(formeConfettis(x.d))}catch(e){}
     sgtDire(["clairon",pb[2]]);setTimeout(tvAlerteSuivante,9000);return}
   if(x.badge){if(!el){el=document.createElement("div");el.id="tvAlerte";document.body.appendChild(el)}
     var em=x.txt.split(" ")[0];
@@ -3368,7 +3373,7 @@ function paliersNouveaux(ou){
 }
 function feteBonusAppli(){
   if(document.body.classList.contains("tv-on")||estEcran())return;var f=paliersNouveaux("app");if(!f)return;
-  var pb=palierBonus(f.d,f.n-1);setTimeout(function(){try{confettis(estMovember(f.d)?"moustache":estNoel(f.d)?"flocon":null)}catch(e){}
+  var pb=palierBonus(f.d,f.n-1);setTimeout(function(){try{confettis(formeConfettis(f.d))}catch(e){}
     showToast(pb[0]+" Palier bonus "+dfsNum(Number(f.d.objectif)*(1+f.n/2))+" "+f.d.unite+" franchi ! Badge « "+pb[1]+" » débloqué","success")},800);
 }
 // ----- Le micro : quelques annonces par jour, jamais la nuit -----
@@ -3998,6 +4003,7 @@ function dfsBonus(d,S){
 // Paliers bonus : un décor, un badge et une annonce du Sergent-Chef par palier (150 %, 200 %, 250 %…)
 var PALIERS_BONUS={
  movember:[["🐬","Dauphin du centre","bonus-dauphin"],["🏴‍☠️","Pirate du rameur","bonus-pirate"],["🏝️","Trésor de l'île","bonus-ile"],["🐋","Légende des mers","bonus-baleine"]],
+ galette:[["🥧","Part de galette","bonus-gen"],["👑","Roi de la galette","bonus-gen"],["⭐","Maître de la fève","bonus-gen"],["🏰","Château des rois","bonus-gen"]],
  noel:[["🛷","Traîneau volant","bonus-traineau"],["🌙","Cap sur la lune","bonus-lune"],["⭐","Étoile filante","bonus-etoile"],["🪐","Hors galaxie","bonus-galaxie"]],
  autre:[["🥉","Bonus bronze","bonus-gen"],["🥈","Bonus argent","bonus-gen"],["🥇","Bonus or","bonus-gen"],["💎","Bonus diamant","bonus-gen"]]};
 function palierBonus(d,i){var L=PALIERS_BONUS[themeHumour(d)||"autre"];return L[Math.max(0,Math.min(i,L.length-1))]}
@@ -5186,7 +5192,7 @@ function feterPalierDefi(d,S){
   var palier=[100,75,50,25].filter(function(p){return S.pct>=p})[0]||0;
   if(palier>vu){
     try{localStorage.setItem(cle,String(palier))}catch(e){}
-    if(vu>0||palier===100){confettis(estMovember(d)?"moustache":estNoel(d)?"flocon":null);
+    if(vu>0||palier===100){confettis(formeConfettis(d));
       showToast(estNoel(d)?etapeNoel(palier)+" ("+palier+" %)":palier===100?"🎉 Défi réussi ! Bravo à tout le centre !":"🔥 Le centre a passé "+palier+" % du défi !","success");}
   }
 }
@@ -5233,7 +5239,8 @@ function humeurDefi(d){
 }
 var BULLES={
  noel:{normal:["Ho ho ho !","Allez le centre !","Qui a mangé mes biscuits ?","Plus vite les lutins !"],avance:["Je vole !","Trop facile !","Ho ho ho, quel rythme !"],retard:["À l'aide, le centre !","J'ai chaud sous la barbe…","Je fatigue…"],atteint:["Merci le centre !","Pôle Nord atteint !"]},
- movember:{normal:["Rame, moussaillon !","Ma moustache pousse !","Allez le centre !"],avance:["Moustache au vent !","On file !"],retard:["Je rame dans le vide…","À l'aide, je coule !"],atteint:["Moustaches de légende !"]}
+ movember:{normal:["Rame, moussaillon !","Ma moustache pousse !","Allez le centre !"],avance:["Moustache au vent !","On file !"],retard:["Je rame dans le vide…","À l'aide, je coule !"],atteint:["Moustaches de légende !"]},
+ galette:{normal:["Un squat de plus !","Allez le centre !","Les cuisses, ça se muscle !"],avance:["Je descends, je remonte !","On file !"],retard:["Mes cuisses brûlent…","Encore un squat ?"],atteint:["Galette pour tout le monde !"]}
 };
 // Illustrations des thèmes de défi (le pompier moustachu) ; sinon l'émoji du thème
 var THEME_IMG={ski:"themes/ski",seances:"themes/seances",libre:"themes/libre",rameur:"icp/rameur",velo:"themes/velo",course:"themes/course",gainage:"themes/gainage",escaliers:"themes/escaliers",pompes:"icp/pompes",tractions:"icp/tractions"};
@@ -5241,7 +5248,7 @@ function themeIc(id,emoji,cls){return THEME_IMG[id]?'<img class="'+(cls||'ic-the
 function iconeDefi(d){
   var th=themeHumour(d);
   if(!th&&THEME_IMG[d.theme])return themeIc(d.theme,null,"ic-illu");
-  return th?'<img class="ic-illu" src="img/defis/'+(th==="noel"?"perenoel":"rameur")+'.webp" alt="">':dfsEsc(d.icone||"🏆");
+  return th?'<img class="ic-illu" src="img/defis/'+(th==="noel"?"perenoel":th==="galette"?"galette":"rameur")+'.webp" alt="">':dfsEsc(d.icone||"🏆");
 }
 function personnageHtml(d,pct,bn){
   var th=themeHumour(d);
@@ -5249,7 +5256,7 @@ function personnageHtml(d,pct,bn){
   var h=humeurDefi(d),b=BULLES[th][h]||BULLES[th].normal,phrase=b[(Math.floor(Date.now()/36e5)+d.id)%b.length];
   // Illustrations : img/defis/perenoel.webp et rameur.webp (fond transparent), animées en CSS ;
   // à l'arrivée du défi de Noël, la scène de victoire (arrivee.webp) prend la place du skieur
-  var img=th==="noel"?(h==="atteint"&&!bn?"img/defis/arrivee.webp":"img/defis/perenoel.webp"):"img/defis/rameur.webp";
+  var img=th==="noel"?(h==="atteint"&&!bn?"img/defis/arrivee.webp":"img/defis/perenoel.webp"):th==="galette"?"img/defis/galette.webp":"img/defis/rameur.webp";
   // à l'arrivée, le personnage s'arrête avant le dernier décor (maison ou phare) pour le laisser voir
   var gauche=bn?Math.max(6,Math.min(82,pct)):h==="atteint"?Math.min(th==="noel"?74:80,pct):Math.max(6,Math.min(94,pct));
   if(th==="noel"&&finalNoel(d))return '<span class="perso-zone decolle" style="left:'+gauche+'%" onclick="oeufDePaques(event)" title="Joyeux Noël !">'
@@ -5267,15 +5274,16 @@ function personnageHtml(d,pct,bn){
 var IMG_D=function(f){return '<img src="img/defis/'+f+'.webp" alt="" draggable="false">'};
 // [palier %, image, classe de taille]
 var DECORS_NOEL=[[25,IMG_D("rennes"),"d-rennes"],[50,IMG_D("montagnes"),"d-montagnes"],[75,IMG_D("sapins"),"d-sapins"],[100,IMG_D("maison"),"d-maison"]];
+var DECORS_GALETTE=[[25,"🥧","d-emoji"],[50,"👑","d-emoji"],[75,"⭐","d-emoji"],[100,"🏆","d-emoji"]];
 var DECORS_MOVEMBER=[[25,IMG_D("bouee"),"d-bouee"],[50,IMG_D("bouee"),"d-bouee"],[75,IMG_D("bouee"),"d-bouee"],[100,IMG_D("phare"),"d-phare"]];
 function decorsHtml(d,pct,bn){
-  var L=estNoel(d)?DECORS_NOEL:estMovember(d)?DECORS_MOVEMBER:null;if(!L)return "";
+  var L=estNoel(d)?DECORS_NOEL:estMovember(d)?DECORS_MOVEMBER:estGalette(d)?DECORS_GALETTE:null;if(!L)return "";
   return L.map(function(x){return '<span class="decor decor-illu '+x[2]+(pct>=x[0]?' atteint':'')+'" style="left:'+(bn?x[0]*bn.k:Math.min(96,x[0]))+'%">'+x[1]+'</span>'}).join("");
 }
 var MEDAILLES=["or","argent","bronze"].map(function(m){return '<img class="medaille" src="img/defis/medaille-'+m+'.webp" alt="'+m+'" draggable="false">'});
 // ===== HUMOUR DES DÉFIS (Noël, Movember) =====
 // On rigole AVEC les gars : les titres valorisent tout le monde, personne n'est pointé du doigt.
-function themeHumour(d){return estNoel(d)?"noel":estMovember(d)?"movember":null}
+function themeHumour(d){return estNoel(d)?"noel":estMovember(d)?"movember":estGalette(d)?"galette":null}
 var HUMOUR={
  noel:{
   avenir:["🎅 Le Père Noël a sorti ses skis du grenier. Ils sentent un peu le renne.","🦌 Les rennes font leurs étirements. Faites pareil.","🧝 Les lutins ont tout prévu, sauf la condition physique du Père Noël. C'est là que vous intervenez."],
@@ -5298,6 +5306,15 @@ var HUMOUR={
   titresF:[[0,"💪 Mo Sister débutante"],[5,"💪 Mo Sister confirmée"],[12,"💪 Mo Sister d'élite"],[20,"👑 Mo Sister de légende"]],
   ajoutF:["💪 +{v} km pour la santé des hommes : ils te disent merci.","🚣 +{v} km : le rameur te salue bien bas.","👑 +{v} km : les Mo Sisters montrent l'exemple.","🥸 +{v} km : moustache d'honneur validée par le centre."],
   oeuf:["🥸 Touche pas à ma moustache !","🚣 « Plus vite, moussaillon ! »"]
+ },
+ galette:{
+  avenir:["👑 La galette est au four. Les squats aussi.","🥧 Janvier, c'est le mois des rois. Et des cuisses.","👑 Qui aura la fève ? Celui qui fait des squats, évidemment."],
+  avance:["🥧 À ce rythme, vous méritez la part du roi.","👑 Les cuisses chauffent, la galette refroidit.","🥧 Les rois de la galette, c'est vous."],
+  retard:["🥧 Les squats se font désirer. La galette aussi.","👑 La couronne attend une tête… et des cuisses.","🥧 Allez : on descend, on remonte, on recommence."],
+  atteint:["👑 10 000 squats ! La galette est amplement méritée.","🏆 Mission Galette accomplie. Que le roi se lève !"],
+  ajout:["👑 +{v} squats : la couronne brille un peu plus.","🥧 +{v} squats : ça mérite une part de galette.","⭐ +{v} squats : la fève se rapproche.","💪 +{v} squats : tes cuisses te disent merci (demain, peut-être pas)."],
+  titres:[[0,"🥧 Gourmand de la galette"],[150,"👑 Prince de la galette"],[400,"👑 Roi de la galette"],[800,"⭐ Maître de la fève"]],
+  oeuf:["👑 Pas touche à la couronne !","🥧 « Encore un squat, et la galette est à vous ! »"]
  }
 };
 // Phrase du jour : stable dans la journée, change chaque jour
@@ -5308,7 +5325,7 @@ function sexeDe(pid){var p=(data||[]).filter(function(x){return x.id===pid})[0]|
 function titreHumour(d,total,pid){var h=HUMOUR[themeHumour(d)];if(!h)return "";var t="",L=pid&&sexeDe(pid)==="F"&&h.titresF?h.titresF:h.titres;L.forEach(function(x){if(total>=x[0])t=x[1]});return t}
 function oeufDePaques(e){
   if(e)e.stopPropagation();var d=dfsDefiDuBandeau()||dfsListe[0];var h=d&&HUMOUR[themeHumour(d)];
-  showToast(h?phraseAuHasard(h.oeuf):"🎉","info");if(d)confettis(estNoel(d)?"flocon":estMovember(d)?"moustache":null);
+  showToast(h?phraseAuHasard(h.oeuf):"🎉","info");if(d)confettis(formeConfettis(d));
 }
 // ===== THÈME NOËL : « Aidons le Père Noël à skier » =====
 function estNoel(d){return /no[eë]l|p[eè]re[ -]no/i.test((d.titre||"")+" "+(d.theme||""))}
@@ -5323,6 +5340,9 @@ function etapeNoel(pct){
   return pct>=100?"🎁 Le Père Noël est arrivé au Pôle Nord !":pct>=75?"🎄 Le village est en vue !":pct>=50?"🏔️ Passage des montagnes":pct>=25?"🦌 Les rennes sont attelés":"⛷️ Le Père Noël chausse ses skis…";
 }
 // 4 + 5. Bateau sur la jauge et touche Movember
+function estGalette(d){return /galette|rois/i.test((d.titre||"")+" "+(d.theme||""))}
+// forme des confettis selon le thème du défi
+function formeConfettis(d){return estMovember(d)?"moustache":estNoel(d)?"flocon":estGalette(d)?"galette":null}
 function estMovember(d){return /movember/i.test((d.titre||"")+" "+(d.theme||""))}
 var MOUSTACHE='<img class="moustache" src="img/defis/moustache.webp" alt="" draggable="false">';
 function bateauHtml(d,pct,bn){
@@ -7987,7 +8007,8 @@ function dfsAfficheFinalePdf(d,photo,ratio){
 // ===== COMPTE À REBOURS DU DÉFI =====
 // Vers l'objectif, puis vers le prochain palier bonus une fois l'objectif atteint.
 // Chrono à la seconde, rythme à tenir, projection, mode « dernière ligne droite » les 24 dernières heures.
-var CR_SERGENT={movember:"« Dernier jour, les moustaches ! Chaque coup de rame compte. » — le Sergent-Chef",
+var CR_SERGENT={galette:"« Dernier jour ! Un squat, puis un autre : la couronne est à vous ! » — le Sergent-Chef",
+  movember:"« Dernier jour, les moustaches ! Chaque coup de rame compte. » — le Sergent-Chef",
   noel:"« Dernière ligne droite : le Père Noël compte sur vous ! » — le Sergent-Chef",
   autre:"« Dernier jour ! On lâche rien, tout le centre pousse. » — le Sergent-Chef"};
 function dfsCompteurDonnees(d,S){
