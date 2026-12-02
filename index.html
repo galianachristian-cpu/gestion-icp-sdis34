@@ -243,6 +243,7 @@ html body #tab-defis .dfs-h{position:relative;overflow:hidden}
 .perso-galette img{transform-origin:50% 92%;animation:pg-squat 1.3s ease-in-out infinite}
 @keyframes pg-squat{0%,100%{transform:translateY(-3px) scale(.98,1.04)}50%{transform:translateY(5px) scale(1.05,.9)}}
 .perso-galette .p-goutte{left:26%;top:6%}.perso-galette .p-goutte.g2{left:62%;top:10%;animation-delay:.5s}
+.perso-galette.humeur-atteint img{animation:none}
 .perso-galette.humeur-avance img{animation-duration:.8s}.perso-galette.humeur-retard img{animation-duration:2.2s}
 .perso-movember img{transform-origin:35% 85%;animation:pr-rame 1.6s cubic-bezier(.45,0,.55,1) infinite}
 @keyframes pr-rame{0%,100%{transform:translateX(-4px) rotate(4deg)}45%{transform:translateX(5px) rotate(-5deg)}}
@@ -5256,7 +5257,7 @@ function personnageHtml(d,pct,bn){
   var h=humeurDefi(d),b=BULLES[th][h]||BULLES[th].normal,phrase=b[(Math.floor(Date.now()/36e5)+d.id)%b.length];
   // Illustrations : img/defis/perenoel.webp et rameur.webp (fond transparent), animées en CSS ;
   // à l'arrivée du défi de Noël, la scène de victoire (arrivee.webp) prend la place du skieur
-  var img=th==="noel"?(h==="atteint"&&!bn?"img/defis/arrivee.webp":"img/defis/perenoel.webp"):th==="galette"?"img/defis/galette.webp":"img/defis/rameur.webp";
+  var img=th==="noel"?(h==="atteint"&&!bn?"img/defis/arrivee.webp":"img/defis/perenoel.webp"):th==="galette"?(h==="atteint"&&!bn?"img/defis/galette-arrivee.webp":"img/defis/galette.webp"):"img/defis/rameur.webp";
   // à l'arrivée, le personnage s'arrête avant le dernier décor (maison ou phare) pour le laisser voir
   var gauche=bn?Math.max(6,Math.min(82,pct)):h==="atteint"?Math.min(th==="noel"?74:80,pct):Math.max(6,Math.min(94,pct));
   if(th==="noel"&&finalNoel(d))return '<span class="perso-zone decolle" style="left:'+gauche+'%" onclick="oeufDePaques(event)" title="Joyeux Noël !">'
@@ -7944,7 +7945,7 @@ function illuPourPdf(src){
 async function dfsAfficheFinale(id){
   var d=dfsListe.filter(function(x){return x.id===id})[0];if(!d)return;
   var S0=dfsStats(d),th=themeHumour(d);
-  window.ILLU_AFFICHE=th?await illuPourPdf(th==="noel"?(S0.atteint?"img/defis/arrivee.webp":"img/defis/perenoel.webp"):"img/defis/rameur.webp"):null;
+  window.ILLU_AFFICHE=th?await illuPourPdf(th==="noel"?(S0.atteint?"img/defis/arrivee.webp":"img/defis/perenoel.webp"):th==="galette"?(S0.atteint?"img/defis/galette-arrivee.webp":"img/defis/galette.webp"):"img/defis/rameur.webp"):null;
   if(confirm("Ajouter une photo de groupe sur l'affiche ?\n\nOK : choisir une photo — Annuler : affiche sans photo")){
     var inp=document.createElement("input");inp.type="file";inp.accept="image/*";
     inp.onchange=function(){var f=inp.files&&inp.files[0];if(!f)return;
