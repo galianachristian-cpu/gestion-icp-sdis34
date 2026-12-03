@@ -1222,6 +1222,24 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 .noel-tv{aspect-ratio:auto;height:30vh;flex-shrink:0;border-radius:2.4vh;margin:1.6vh 0 1vh}
 #tvRame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9600;background:#000}
 .carte-choix{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}.cc-boite{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px;max-width:340px;width:100%;display:flex;flex-direction:column;gap:10px;text-align:center}.cc-boite b{font-size:18px}.cc-boite p{margin:0;color:var(--muted)}.cc-boite .lien{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit}
+#tvCeremonie{position:fixed;inset:0;z-index:9650;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 20%,rgba(251,191,36,.35),transparent 60%),rgba(12,10,9,.985);animation:cerIn .8s ease}
+#tvCeremonie.fin{opacity:0;transition:opacity .8s}
+@keyframes cerIn{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
+.cer{width:min(92vw,170vh);text-align:center;color:var(--text)}
+.cer-t small{display:block;font-size:3vh;color:#fbbf24;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.cer-t b{display:block;font-family:var(--titre);font-size:7.5vh;line-height:1.05;margin-top:.6vh}
+.cer-chif{display:flex;align-items:baseline;justify-content:center;gap:1.4vw;margin-top:1.6vh}
+.cer-chif b{font-family:var(--titre);font-size:13vh;line-height:1;color:#fbbf24}.cer-chif em{font-style:normal;font-size:4vh;color:var(--muted)}
+.cer-chif span{font-family:var(--titre);font-size:4vh;margin-left:1.4vw}.cer-chif span.ok{color:#4ade80}
+.cer-pod{display:flex;align-items:flex-end;justify-content:center;gap:2vw;margin-top:3vh}
+.cer-m{width:22vw;max-width:40vh;animation:cerMonte 1s cubic-bezier(.2,1.4,.4,1) both}.cer-m.m1{animation-delay:.4s}.cer-m.m2{animation-delay:.8s}.cer-m.m0{animation-delay:1.3s}
+@keyframes cerMonte{from{opacity:0;transform:translateY(8vh)}to{opacity:1;transform:none}}
+.cer-av .avatar-mini{width:13vh!important;height:13vh!important;font-size:5vh!important;border-width:.5vh!important;margin:0 auto}
+.cer-n{font-family:var(--titre);font-size:4.6vh;margin-top:1vh}.cer-s{font-size:2.4vh;color:var(--muted)}
+.cer-marche{margin-top:1.2vh;border-radius:2vh 2vh 0 0;background:linear-gradient(180deg,#fbbf24,#b45309);display:flex;align-items:flex-start;justify-content:center;padding-top:1.5vh}
+.cer-m.m1 .cer-marche{background:linear-gradient(180deg,#e5e7eb,#6b7280)}.cer-m.m2 .cer-marche{background:linear-gradient(180deg,#f59e0b,#78350f)}
+.cer-marche .medaille{width:8vh;height:8vh}
+.cer-pied{margin-top:2.6vh;font-size:3vh}.cer-suiv{display:inline-block;margin-top:1.2vh;font-size:3.4vh;color:#fde68a}
 </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.0/dist/umd/supabase.js"></script>
   <script src="trajets-fond.js"></script>
@@ -3278,9 +3296,11 @@ async function afficheDuMois(){
 // ----- Le haut-parleur du Sergent-Chef -----
 var sgtFile=[],sgtOcc=false,sgtA=null,sgtGarde=null,radioVolTimer=null;
 function radioDucker(bas){
-  if(!radioAudio)return;clearInterval(radioVolTimer);var cible=bas?0.15:1;
+  if(!radioAudio)return;clearInterval(radioVolTimer);var cible=bas?0.15:radioCible();
   radioVolTimer=setInterval(function(){var v=radioAudio.volume,p=bas?-0.08:0.05;v=Math.max(0,Math.min(1,v+p));if((bas&&v<=cible)||(!bas&&v>=cible)){v=cible;clearInterval(radioVolTimer)}radioAudio.volume=v},40);
 }
+// Volume « normal » de la radio : pendant une Séance de garde, à fond pendant l'effort, plus bas pendant la récup et la pause
+function radioCible(){try{var S=GARDE.on&&GARDE.S;if(S&&!S.fini&&(S.phase==="recup"||S.pause))return 0.4}catch(e){}return 1}
 function tvSonPossible(){return document.body.classList.contains("tv-on")&&!tvEstNuit()}
 function sgtDire(seq){if(!tvSonPossible()||GARDE.on||!seq||sgtFile.length>3)return;sgtFile.push(seq);if(!sgtOcc)sgtSuivant()}
 // Lecture d'une annonce d'un seul tenant (Web Audio) : les morceaux (clairon, prénom, phrase) sont enchaînés sans coupure,
@@ -3461,7 +3481,7 @@ function fetesTvHtml(){
   if(M)h+='<div class="tv-carte tv-fete mois"><span class="tv-fete-ic">🏅</span><div><small>'+titreDuMois(M.pid)+' '+deMois(M.mois)+'</small><b>'+dfsEsc(dfsNom(M.pid))+'</b><em>'+M.jours+' jours d\'entraînement</em></div></div>';
   return h;
 }
-setInterval(function(){if(!document.body.classList.contains("tv-on"))return;tvNuitTic();sgtTic();chargerMeteo();radioVeille()},30000);
+setInterval(function(){if(!document.body.classList.contains("tv-on"))return;tvNuitTic();sgtTic();chargerMeteo();radioVeille();ceremonieTic()},30000);
 function radioVeille(){
   var garde=GARDE.voix&&!GARDE.voix.paused;if(sgtOcc||garde||tvEstNuit())return;
   if(radioAudio&&radioAudio.volume<0.99)radioDucker(false);
@@ -3581,6 +3601,7 @@ function gardeOuvrir(){
 }
 function gardeRegle(k,v){GARDE.R[k]=v;gardeSauver();gardeOuvrir()}
 function gardeFermer(){
+  if(GARDE.radioAuto){GARDE.radioAuto=false;radioCouper()}
   if(GARDE.Rsauve){GARDE.R=GARDE.Rsauve;GARDE.Rsauve=null}
   GARDE.on=false;clearInterval(GARDE.tic);clearInterval(GARDE.retour);GARDE.S=null;gardeTaire();
   var el=gardeEl();el.classList.add("hidden");el.innerHTML="";renderTV();
@@ -3641,6 +3662,7 @@ function gardeBulle(t){var b=document.getElementById("gdBulle");if(!b)return;b.t
 function gardePick(a){return a[Math.floor(Math.random()*a.length)]}
 // ----- déroulé -----
 function gardeDemarrer(){
+  GARDE.radioAuto=false;if(radioEtat==="off"&&!tvEstNuit()){GARDE.radioAuto=true;radioJouer()}
   gardeBip(1,0.01);var p=gardePlan();
   GARDE.S={P:p.P,rec:p.rec,tours:p.tours,i:0,phase:"effort",reste:p.P[0].d,total:p.P[0].d,pause:false,t0:Date.now(),fini:false};
   var R=GARDE.R;
@@ -3655,6 +3677,7 @@ function gardeDemarrer(){
   clearInterval(GARDE.tic);GARDE.tic=setInterval(gardeSeconde,1000);
 }
 function gardeEntrer(annonce){
+  if(!annonce)setTimeout(function(){radioDucker(false)},50);
   var S=GARDE.S,it=S.P[S.i],e=it.ex,rec=S.phase==="recup",$=function(i){return document.getElementById(i)};
   $("gdVid").src=gardeVid(e.k);
   $("gdEtape").textContent=rec?"Récupération · "+it.etape:it.etape;$("gdNom").textContent=e.n;$("gdAide").textContent=e.aide;
@@ -3695,7 +3718,7 @@ function gardeSuite(){
     annonce=[S.i===S.P.length-1?"dernier":"go-"+(1+Math.floor(Math.random()*3)),"s"+S.P[S.i].d]}
   gardeEntrer(annonce);
 }
-function gardePause(){var S=GARDE.S;if(!S||S.fini)return;S.pause=!S.pause;
+function gardePause(){var S=GARDE.S;if(!S||S.fini)return;S.pause=!S.pause;radioDucker(false);
   document.getElementById("gdPause").textContent=S.pause?"▶ Reprendre":"⏸ Pause";document.getElementById("gdScene").classList.toggle("pause",S.pause);
   document.getElementById("gdVoile").textContent=S.pause?"Pause":"Prochain exercice";var v=document.getElementById("gdVid");try{S.pause?v.pause():v.play()}catch(e){}}
 function gardeArreter(){if(confirm("Arrêter la séance ?"))gardeFermer()}
@@ -3712,6 +3735,42 @@ function gardeTerminer(){
   var n=60;clearInterval(GARDE.retour);GARDE.retour=setInterval(function(){n--;var r=document.getElementById("gdRetour");if(r)r.textContent="Retour au mode TV dans "+n+" s";if(n<=0)gardeFermer()},1000);
 }
 
+
+// ===== CÉRÉMONIE DE FIN DE DÉFI (mode TV) : les 4 jours qui suivent la fin d'un défi, toutes les 15 min, 45 s de fête =====
+// Podium des plus réguliers sur tout le défi (jours d'activité, puis total), total du centre, participants, défi suivant.
+var cerDerniere=0,cerT=null;
+function cerDefi(){
+  var t=dfsIso(new Date()),lim=new Date();lim.setDate(lim.getDate()-4);var l=dfsIso(lim);
+  return dfsListe.filter(function(d){return d.fin<t&&d.fin>=l&&dfsStats(d).contribs.length}).sort(function(a,b){return b.fin.localeCompare(a.fin)})[0]||null;
+}
+function cerPodium(d){
+  var par={};dfsContrib.forEach(function(x){if(x.defi_id!==d.id||EXCLUS_TITRES.indexOf(x.pompier_id)!==-1)return;
+    var p=par[x.pompier_id]||(par[x.pompier_id]={pid:x.pompier_id,jours:{},v:0});p.jours[x.date]=1;p.v+=Number(x.valeur||0)});
+  return Object.keys(par).map(function(k){var p=par[k];return {pid:p.pid,jours:Object.keys(p.jours).length,v:p.v}}).sort(function(a,b){return (b.jours-a.jours)||(b.v-a.v)}).slice(0,3);
+}
+function ceremonieTic(force){
+  if(!document.body.classList.contains("tv-on")||tvEstNuit()||(typeof GARDE!=="undefined"&&GARDE.on)||(typeof rameCadre!=="undefined"&&rameCadre)||document.getElementById("tvCeremonie"))return;
+  if(!force&&Date.now()-cerDerniere<15*60e3)return;
+  var d=cerDefi();if(!d)return;cerDerniere=Date.now();ceremonieAfficher(d);
+}
+function ceremonieAfficher(d){
+  var S=dfsStats(d),pod=cerPodium(d),pct=Math.round(100*S.total/Number(d.objectif)),u=dfsEsc(d.unite);
+  var suiv=dfsListe.filter(function(x){return x.id!==d.id&&x.debut>=d.fin&&x.fin>=dfsIso(new Date())}).sort(function(a,b){return a.debut.localeCompare(b.debut)})[0];
+  var ordre=[1,0,2],haut=[300,230,180];
+  var el=document.createElement("div");el.id="tvCeremonie";
+  el.innerHTML='<div class="cer"><div class="cer-t"><small>🏆 Défi terminé</small><b>'+dfsEsc(d.titre)+'</b></div>'
+    +'<div class="cer-chif"><b>'+dfsNum(S.total)+'</b><em>/ '+dfsNum(d.objectif)+' '+u+'</em><span class="'+(S.atteint?'ok':'')+'">'+(S.atteint?'✅ '+pct+' % : objectif atteint !':pct+' % de l\'objectif')+'</span></div>'
+    +'<div class="cer-pod">'+ordre.map(function(i){var c=pod[i];if(!c)return '<div class="cer-m vide"></div>';
+      return '<div class="cer-m m'+i+'"><div class="cer-av">'+avatarMini(c.pid,initialesDe(c.pid))+'</div><div class="cer-n">'+dfsEsc(dfsNom(c.pid).split(" ")[0])+'</div><div class="cer-s">'+c.jours+' j · '+dfsNum(c.v)+' '+u+'</div>'
+        +'<div class="cer-marche" style="height:'+haut[i]/12+'vh">'+MEDAILLES[i]+'</div></div>'}).join("")+'</div>'
+    +'<div class="cer-pied">👥 '+S.classement.length+' participant'+(S.classement.length>1?'s':'')+' · merci à tout le centre !'
+    +(suiv?'<br><span class="cer-suiv">➡️ Prochain défi : <b>'+dfsEsc(suiv.titre)+'</b>'+(dfsAVenir(suiv)?' · départ le '+new Date(suiv.debut+"T00:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"}):' · c\'est parti !')+'</span>':'')+'</div></div>';
+  document.body.appendChild(el);
+  try{confettis(estNoel(d)?"flocon":estMovember(d)?"moustache":null);setTimeout(function(){confettis(null)},2500)}catch(e){}
+  sgtDire(["clairon",S.atteint?"atteint-"+(1+hasard(2)):"general-"+(1+hasard(7))]);
+  clearTimeout(cerT);cerT=setTimeout(function(){el.classList.add("fin");setTimeout(function(){el.remove()},800)},45000);
+  el.onclick=function(){el.remove();clearTimeout(cerT)};
+}
 // ===== RAME EN DIRECT sur le mode TV : dès qu'un téléphone diffuse une séance de rameur/SkiErg, la télé l'affiche =====
 // Canal Supabase Realtime « rame-salle » (rien n'est enregistré). La scène est rame.html?ecran dans un cadre plein écran ;
 // à la fin (ou si la liaison est perdue), elle prévient la télé qui revient au défi.
