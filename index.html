@@ -1221,6 +1221,7 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 .tv-duo-t{min-width:0}.tv-duo-t>.tv{height:auto;min-height:0;display:revert}.tv-duo-t>.dfs-cr.tv{display:block}.tv-duo-t .tv-rythme{margin-top:0;font-size:2.6vh}
 .noel-tv{aspect-ratio:auto;height:30vh;flex-shrink:0;border-radius:2.4vh;margin:1.6vh 0 1vh}
 #tvRame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9600;background:#000}
+.carte-choix{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}.cc-boite{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px;max-width:340px;width:100%;display:flex;flex-direction:column;gap:10px;text-align:center}.cc-boite b{font-size:18px}.cc-boite p{margin:0;color:var(--muted)}.cc-boite .lien{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit}
 </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.0/dist/umd/supabase.js"></script>
   <script src="trajets-fond.js"></script>
@@ -4041,26 +4042,79 @@ function dfsMonBilan(d,pid){
   var rangReg=0;Lr.forEach(function(c,i){if(c.pid===pid)rangReg=i+1});
   return {S:S,v:v,seances:mes.length,jours:Object.keys(jours).length,rang:rang,rangReg:rangReg,participants:S.classement.length,part:S.total>0?Math.round(100*v/S.total):0};
 }
-async function dfsCarteBilan(id){
+// Carte du défi : on choisit d'abord la photo (profil, une photo du téléphone, ou aucune), puis on dessine selon le thème du défi
+function dfsCarteBilan(id){
   var d=dfsListe.filter(function(x){return x.id===id})[0],moi=dfsMoi();if(!d||!moi)return;
   var M=dfsMonBilan(d,moi.id);
   if(!M.seances){showToast("Fais d'abord une séance : ta carte se remplira toute seule 💪","info");return}
-  showToast("Création de ta carte…","info");
-  try{await document.fonts.load("700 40px Oswald");await document.fonts.load("600 24px Inter");}catch(e){}
-  var W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;var g=cv.getContext("2d");
-  var C=d.couleur||"#ea580c",AC="#fbbf24",TX="#fafaf9",MU="#d6d3d1";
+  var el=document.createElement("div");el.className="carte-choix";
+  el.innerHTML='<div class="cc-boite"><b>🖼️ Ta carte du défi</b><p>Tu veux une photo sur ta carte ?</p>'
+    +(PHOTOS[moi.id]?'<button class="btn" data-c="profil">👤 Ma photo de profil</button>':'')
+    +'<button class="btn" data-c="choisir">📷 Choisir une photo</button><button class="btn" data-c="sans">Sans photo</button><button class="lien" data-c="x">Annuler</button>'
+    +'<input type="file" accept="image/*" hidden></div>';
+  document.body.appendChild(el);var fin=function(){el.remove()},inp=el.querySelector("input");
+  var lancer=function(src){fin();(src?chargerImageCarte(src):Promise.resolve(null)).then(function(img){dfsCarteDessin(d,moi,M,img)})};
+  el.onclick=function(e){var c=e.target.dataset&&e.target.dataset.c;if(e.target===el||c==="x")return fin();
+    if(c==="profil")lancer(PHOTOS[moi.id]);if(c==="sans")lancer(null);if(c==="choisir")inp.click()};
+  inp.onchange=function(){var f=inp.files&&inp.files[0];if(!f)return;var u=URL.createObjectURL(f);lancer(u);setTimeout(function(){URL.revokeObjectURL(u)},60000)};
+}
+// photo ronde, cadrée au centre, bordure dorée
+function cartePhotoRonde(g,img,cx,cy,R,bord){
+  var s=Math.min(img.naturalWidth||img.width,img.naturalHeight||img.height),sx=((img.naturalWidth||img.width)-s)/2,sy=((img.naturalHeight||img.height)-s)/2;
+  g.save();g.beginPath();g.arc(cx,cy,R,0,7);g.clip();g.drawImage(img,sx,sy,s,s,cx-R,cy-R,2*R,2*R);g.restore();
+  g.strokeStyle=bord;g.lineWidth=10;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();
+}
+// décor selon le thème : Noël (nuit, aurore, neige, chalet), Movember (mer, vagues, phare), sinon le décor classique
+async function carteDecor(g,W,H,d,th,C){
+  var R=(function(){var x=7;return function(){x=(x*16807)%2147483647;return x/2147483647}})();
+  if(th==="noel"){
+    var gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,"#060b1f");gr.addColorStop(.55,"#173066");gr.addColorStop(1,"#5b7fc0");g.fillStyle=gr;g.fillRect(0,0,W,H);
+    g.save();g.globalCompositeOperation="lighter";[["rgba(60,255,170,",.10,0],["rgba(120,170,255,",.17,1.7],["rgba(170,110,255,",.06,3.1]].forEach(function(a){
+      for(var i=0;i<60;i++){var u=i/59,x=u*W,y=H*(a[1]+.05*Math.sin(u*5+a[2])),h=H*.16,lg=g.createLinearGradient(0,y,0,y+h);lg.addColorStop(0,a[0]+"0)");lg.addColorStop(.4,a[0]+(.16*(.5+.5*Math.sin(u*9+a[2])))+")");lg.addColorStop(1,a[0]+"0)");g.fillStyle=lg;g.fillRect(x,y,W/59+1,h)}});g.restore();
+    for(var i=0;i<130;i++){g.fillStyle="rgba(255,255,255,"+(.3+R()*.7)+")";g.beginPath();g.arc(R()*W,R()*H*.6,.6+R()*1.8,0,7);g.fill()}
+    g.fillStyle="#fffbe8";g.beginPath();g.arc(W-120,330,38,0,7);g.fill();
+    g.fillStyle="#eef4ff";g.beginPath();g.moveTo(0,H-48);g.bezierCurveTo(W*.3,H-70,W*.7,H-30,W,H-60);g.lineTo(W,H);g.lineTo(0,H);g.fill();
+    var sap=await chargerImageCarte("img/defis/sapins.webp"),mai=await chargerImageCarte("img/defis/maison.webp");
+    if(sap){g.drawImage(sap,10,H-170,130,130)}
+    if(mai){g.save();g.shadowColor="rgba(255,200,90,.9)";g.shadowBlur=24;g.drawImage(mai,W-175,H-150,150,120);g.restore()}
+    g.font="26px sans-serif";g.fillStyle="rgba(255,255,255,.8)";for(var k=0;k<36;k++){var fx=R()<.5?40+R()*70:W-110+R()*70;g.fillText("❄",fx,120+R()*(H-320))}
+    return {cadre:"rgba(255,255,255,.55)",ac:"#fde68a",bas:"#1e3a8a"};
+  }
+  if(th==="movember"){
+    var gm=g.createLinearGradient(0,0,0,H);gm.addColorStop(0,"#0b1d33");gm.addColorStop(.6,"#0f3b5f");gm.addColorStop(1,"#0a5a8a");g.fillStyle=gm;g.fillRect(0,0,W,H);
+    g.strokeStyle="rgba(255,255,255,.12)";g.lineWidth=3;for(var y=H*.7;y<H;y+=34){g.beginPath();for(var x=0;x<=W;x+=20)g.lineTo(x,y+8*Math.sin(x/60+y));g.stroke()}
+    var ph=await chargerImageCarte("img/defis/phare.webp"),mo=await chargerImageCarte("img/defis/moustache.webp");
+    if(ph)g.drawImage(ph,W-150,H-235,100,176);if(mo){g.globalAlpha=.18;g.drawImage(mo,W/2-300,40,600,240);g.globalAlpha=1}
+    return {cadre:"rgba(251,191,36,.55)",ac:"#fbbf24"};
+  }
   g.fillStyle="#0c0a09";g.fillRect(0,0,W,H);
   var rg=g.createRadialGradient(W/2,300,60,W/2,300,900);rg.addColorStop(0,C);rg.addColorStop(.55,"rgba(28,25,23,.95)");rg.addColorStop(1,"#0c0a09");
   g.globalAlpha=.85;g.fillStyle=rg;g.fillRect(0,0,W,H);g.globalAlpha=1;
-  g.strokeStyle="rgba(251,191,36,.55)";g.lineWidth=4;rectArrondi(g,30,30,W-60,H-60,44);g.stroke();
+  return {cadre:"rgba(251,191,36,.55)",ac:"#fbbf24"};
+}
+// image du personnage selon le thème (et selon qu'on soit homme ou femme)
+function carteMascotte(d,th,atteint,pid){
+  if(th==="noel")return atteint?"img/defis/traineau-chefs.webp":(sexeDe(pid)==="F"?"img/defis/sergente-merenoel.webp":"img/defis/sergent-perenoel.webp");
+  if(th==="movember")return "img/defis/rameur.webp";
+  return "img/mascotte/grand/sergent-"+(atteint?"fete":"fier")+".webp";
+}
+async function dfsCarteDessin(d,moi,M,photo){
+  showToast("Création de ta carte…","info");
+  try{await document.fonts.load("700 40px Oswald");await document.fonts.load("600 24px Inter");}catch(e){}
+  var W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;var g=cv.getContext("2d");
+  var C=d.couleur||"#ea580c",TX="#fafaf9",MU="#d6d3d1",TH=themeHumour(d);
+  var DC=await carteDecor(g,W,H,d,TH,C),AC=DC.ac;
+  g.strokeStyle=DC.cadre;g.lineWidth=4;rectArrondi(g,30,30,W-60,H-60,44);g.stroke();
   var fini=d.fin<dfsIso(new Date());
   g.textAlign="center";g.fillStyle=AC;g.font="600 34px Oswald, sans-serif";g.letterSpacing="6px";
   g.fillText(fini?"DÉFI TERMINÉ":"DÉFI EN COURS",W/2,104);g.letterSpacing="0px";
   g.fillStyle=TX;g.font="700 62px Oswald, sans-serif";
   var tl=lignesTexte(g,d.titre.toUpperCase(),W-160).slice(0,2);tl.forEach(function(l,i){g.fillText(l,W/2,178+i*68)});
   var y0=178+tl.length*68;
-  var img=await chargerImageCarte("img/mascotte/grand/sergent-"+(M.S.atteint?"fete":"fier")+".webp");
-  if(img){var T=430;g.drawImage(img,W/2-T/2,y0-10,T,T);}
+  var img=await chargerImageCarte(carteMascotte(d,TH,M.S.atteint,moi.id));
+  var dessinePerso=function(im,cx,top,T){var r=im.naturalWidth/im.naturalHeight,w=r>=1?T:T*r,h=r>=1?T/r:T;g.drawImage(im,cx-w/2,top+(T-h)-20,w,h)};
+  if(photo){cartePhotoRonde(g,photo,W/2-70,y0+200,190,AC);if(img)dessinePerso(img,W/2+210,y0+150,260)}
+  else if(img)dessinePerso(img,W/2,y0-10,430);
   var y=y0+440;
   g.fillStyle=TX;g.font="700 58px Oswald, sans-serif";g.fillText((moi.prenom+" "+moi.nom).toUpperCase(),W/2,y);
   var th=themeHumour(d),titre=titreHumour(d,M.v,moi.id);
@@ -4078,12 +4132,12 @@ async function dfsCarteBilan(id){
     g.fillStyle=MU;g.font="500 22px Inter, sans-serif";lignesTexte(g,c[1],cw-20).forEach(function(l,k){g.fillText(l,x+cw/2,y+106+k*26)});});
   y+=196;
   // jauge du centre
-  var jw=W-200,pc=Math.min(1,M.S.total/Number(d.objectif));
+  var jw=W-200-(TH?60:0),pc=Math.min(1,M.S.total/Number(d.objectif));
   g.fillStyle="rgba(255,255,255,.12)";rectArrondi(g,100,y,jw,26,13);g.fill();
   var gr=g.createLinearGradient(100,0,100+jw,0);gr.addColorStop(0,C);gr.addColorStop(1,AC);g.fillStyle=gr;rectArrondi(g,100,y,Math.max(26,jw*pc),26,13);g.fill();
   g.fillStyle=TX;g.font="600 30px Inter, sans-serif";
   g.fillText("Le centre : "+dfsNum(M.S.total)+" / "+dfsNum(d.objectif)+" "+d.unite+(M.S.atteint?"  ·  objectif atteint 🎉":""),W/2,y+72);
-  g.fillStyle=MU;g.font="500 24px Inter, sans-serif";g.fillText(M.participants+" participant"+(M.participants>1?"s":"")+" · CIS Cruzy-Quarante · SDIS 34",W/2,H-70);
+  g.fillStyle=DC.bas||MU;g.font="500 24px Inter, sans-serif";g.fillText(M.participants+" participant"+(M.participants>1?"s":"")+" · CIS Cruzy-Quarante · SDIS 34",W/2,H-70);
   var blob=await new Promise(function(ok){cv.toBlob(ok,"image/png")});
   if(blob)diffuserImage(blob,"Mon_defi_"+d.titre.replace(/[^A-Za-z0-9]+/g,"_")+".png","Mon défi : "+d.titre);
 }
