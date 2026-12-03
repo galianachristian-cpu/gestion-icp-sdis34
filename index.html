@@ -1248,6 +1248,10 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 .acc-notif .an-ios{font-size:13.5px;line-height:1.45;background:rgba(0,0,0,.25);border-radius:10px;padding:8px 10px}
 .acc-notif .an-tard{display:block;margin:8px auto 0;background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:13px;cursor:pointer}
 .acc-notif small{display:block;text-align:center;color:var(--muted);font-size:11.5px;margin-top:4px}
+/* Télé de la salle : décor de Noël allégé (les halos et filtres animés ralentissent les petites télés) */
+body.tv-on .guirlande i{box-shadow:none!important;filter:none!important;animation:ampouleTV 1.6s ease-in-out infinite;will-change:opacity}
+@keyframes ampouleTV{0%,100%{opacity:1}50%{opacity:.35}}
+body.tv-on .neige i{display:none}
 </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.0/dist/umd/supabase.js"></script>
   <script src="trajets-fond.js"></script>
@@ -3174,6 +3178,7 @@ function qrSvg(t,cls){
 }
 var tvTimer=null,tvHorloge=null,tvVerrou=null,tvAuto=false,ajoutTraite=false;
 function ouvrirModeTV(){
+  try{arreterNeige()}catch(e){}
   var el=document.getElementById("modeTV");
   if(!el){el=document.createElement("div");el.id="modeTV";el.addEventListener("click",function(e){if(!e.target.closest(".tv-x"))tvPleinEcran()});document.body.appendChild(el);}
   el.classList.remove("hidden");document.body.classList.add("tv-on");
@@ -3184,7 +3189,8 @@ function ouvrirModeTV(){
   tvTimer=setInterval(function(){Promise.resolve(chargerDefis(true)).then(renderTV,renderTV)},30000);
   tvHorloge=setInterval(function(){var h=document.querySelector("#modeTV .tv-heure");if(h)h.textContent=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})},15000);
 }
-function fermerModeTV(){rameFermer();
+function fermerModeTV(){
+  setTimeout(function(){try{appliquerNoel()}catch(e){}},50);rameFermer();
   clearInterval(tvTimer);clearInterval(tvHorloge);
   var el=document.getElementById("modeTV");if(el){el.classList.add("hidden");el.innerHTML="";}
   if(radioAudio&&radioEtat!=='off'){var garde=radioVoulue();radioCouper();radioMemo(garde)}
@@ -4474,21 +4480,22 @@ function appliquerNoel(){
 function neigeVoulue(){try{return localStorage.getItem("icp_neige")!=="0"}catch(e){return true}}
 function basculerNeige(){try{localStorage.setItem("icp_neige",neigeVoulue()?"0":"1")}catch(e){}appliquerNoel()}
 function demarrerNeige(){
-  if(neigeAnim||MOUVEMENT_REDUIT)return;
+  // sur la télé de la salle : pas de neige plein écran (la scène du défi a déjà la sienne, et la télé est peu puissante)
+  if(neigeAnim||MOUVEMENT_REDUIT||document.body.classList.contains("tv-on"))return;
   var c=document.createElement("canvas");c.id="neigeGlobale";c.setAttribute("aria-hidden","true");document.body.appendChild(c);
-  var ctx=c.getContext("2d"),W,H,dpr=Math.min(2,window.devicePixelRatio||1);
+  var tv=document.body.classList.contains("tv-on"),ctx=c.getContext("2d"),W,H,dpr=tv?1:Math.min(2,window.devicePixelRatio||1);
   var taille=function(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)};taille();
   addEventListener("resize",taille);
-  var N=innerWidth<700?32:55,fl=[];
+  var N=tv?22:innerWidth<700?32:55,pas=tv?66:33,fl=[];
   for(var i=0;i<N;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+1,v:Math.random()*.6+.35,o:Math.random()*Math.PI*2,a:Math.random()*.5+.45});
   var dernier=0;
   neigeAnim={c:c,id:0,taille:taille};
   (function boucle(t){
     if(!neigeAnim)return;
     neigeAnim.id=requestAnimationFrame(boucle);
-    if(document.hidden||t-dernier<33)return;dernier=t;
+    if(document.hidden||t-dernier<pas)return;var k=dernier?Math.min(3,(t-dernier)/33):1;dernier=t;
     ctx.clearRect(0,0,W,H);
-    fl.forEach(function(f){f.y+=f.v;f.o+=.012;f.x+=Math.sin(f.o)*.45;
+    fl.forEach(function(f){f.y+=f.v*k;f.o+=.012*k;f.x+=Math.sin(f.o)*.45*k;
       if(f.y>H+6){f.y=-6;f.x=Math.random()*W}
       ctx.globalAlpha=f.a;ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();});
   })(0);
@@ -7525,6 +7532,18 @@ function dfsNum(v){var n=Math.round(v*10)/10,t=(n%1===0?n.toFixed(0):n.toFixed(1
 function dfsRythme(v,unite){return /^(km|minutes?|min)$/i.test(unite||"")?dfsNum(v):dfsNum(Math.ceil(v-1e-9))}
 function dfsIso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 
+// Connexion expirée (télé allumée plusieurs jours, coupure réseau au mauvais moment) : on la renouvelle ;
+// si c'est impossible, la télé se recharge (au plus une fois toutes les 10 minutes) pour retrouver sa connexion
+async function connexionReparee(){
+  try{var s=await supabaseClient.auth.getSession();if(s&&s.data&&s.data.session){var r=await supabaseClient.auth.refreshSession();return !r.error}
+    var k=+(localStorage.getItem("icp_recharge_cnx")||0);
+    if(document.body.classList.contains("tv-on")&&Date.now()-k>10*60e3){localStorage.setItem("icp_recharge_cnx",String(Date.now()));setTimeout(function(){location.reload()},1500)}
+  }catch(e){}
+  return false;
+}
+// La télé reste allumée des jours entiers : un rechargement chaque nuit à 4 h (mode nuit) libère la mémoire et prend la dernière version
+setInterval(function(){try{var d=new Date();if(!document.body.classList.contains("tv-on")||d.getHours()!==4)return;var j=dfsIso(d);
+  if(localStorage.getItem("icp_recharge_nuit")===j)return;localStorage.setItem("icp_recharge_nuit",j);location.reload()}catch(e){}},5*60e3);
 async function chargerDefis(force){
   if(dfsCharge&&!force)return;
   dfsCharge=true;dfsErreur="";
@@ -7532,6 +7551,8 @@ async function chargerDefis(force){
     var a=await supabaseClient.from("defis").select("*").order("actif",{ascending:false}).order("fin",{ascending:false});
     if(a.error)throw a.error;
     dfsListe=a.data||[];
+    // liste vide sans erreur : la connexion a sans doute expiré (la base ne montre les défis qu'aux comptes connectés)
+    if(!dfsListe.length&&await connexionReparee()){a=await supabaseClient.from("defis").select("*").order("actif",{ascending:false}).order("fin",{ascending:false});if(!a.error)dfsListe=a.data||[]}
     var b=await supabaseClient.from("defis_contrib").select("*").order("date",{ascending:false});
     if(b.error)throw b.error;
     dfsContrib=b.data||[];
@@ -7586,10 +7607,10 @@ function dfsTexteAnnonce(d){
 // le long de la piste selon le total du défi. Des gags passent de temps en temps (engins du centre déguisés, traîneau…).
 // Canvas 2D (léger pour la télé de la salle). Usage : const s=SceneNoel(canvas,IMG,{dire:f}); s.avancer(pct); s.gag('fpt');
 function SceneNoel(cv,IMG,opt){
-  opt=opt||{};const g=cv.getContext('2d');let W=0,H=0,dpr=1,t0=performance.now(),pct=0,pctAff=0,vivant=true;
+  opt=opt||{};let g=cv.getContext('2d');let W=0,H=0,dpr=1,t0=performance.now(),pct=0,pctAff=0,vivant=true;
   const R=(()=>{let s=1234567;return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}})();   // hasard fixe : le décor ne bouge pas d'une fois à l'autre
   const etoiles=[...Array(140)].map(()=>({x:R(),y:R()*0.55,r:0.4+R()*1.3,p:R()*6}));
-  const flocons=[...Array(170)].map(()=>({x:R(),y:R(),z:0.3+R()*0.7,p:R()*6}));
+  const flocons=[...Array(opt.flocons||170)].map(()=>({x:R(),y:R(),z:0.3+R()*0.7,p:R()*6}));
   // montagnes : deux chaînes (lointaine bleutée, proche plus claire), sommets enneigés
   const chaine=(n,base,amp)=>{const L=[];for(let i=0;i<=n;i++){const x=i/n;L.push([x,base-amp*(0.35+0.65*Math.abs(Math.sin(i*1.7+R()*2)))*(0.6+R()*0.5)])}return L};
   const loin=chaine(9,0.58,0.30),proche=chaine(7,0.66,0.22);
@@ -7597,26 +7618,34 @@ function SceneNoel(cv,IMG,opt){
   // la piste : une courbe du coin gauche jusqu'au village à droite
   const piste=u=>{const x=0.06+u*0.80,y=0.86-0.13*u+0.035*Math.sin(u*Math.PI*2.2);return[x,y]};
   const DECORS=[[0.25,'rennes',0.17],[0.5,'montagnes',0.20],[0.75,'sapins',0.16]];
-  let filante=null;
+  let filante=null,aurore=null,auroreT=-1;
   let gag=null,gagSuivant=opt.premierGag||14,bulle=null,feux=[],eclats=[];
-  function taille(){const r=cv.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);W=Math.max(10,r.width);H=Math.max(10,r.height);cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)}
+  function taille(){const r=cv.getBoundingClientRect();dpr=opt.dpr||Math.min(2,window.devicePixelRatio||1);W=Math.max(10,r.width);H=Math.max(10,r.height);cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)}
   const img=(n,x,y,h,o={})=>{const I=IMG[n];if(!I||!I.complete||!I.naturalWidth)return 0;const w=h*I.naturalWidth/I.naturalHeight;g.save();g.translate(x,y);if(o.rot)g.rotate(o.rot);if(o.flip)g.scale(-1,1);g.globalAlpha=o.a==null?1:o.a;
     if(o.ombre){g.shadowColor=o.ombre;g.shadowBlur=o.flou||18}g.drawImage(I,-w/2,-h,w,h);g.restore();return w};
-  function ciel(t){
+  function cielFixe(){
     const gr=g.createLinearGradient(0,0,0,H*0.7);gr.addColorStop(0,'#060b1f');gr.addColorStop(0.45,'#13265a');gr.addColorStop(1,'#5b7fc0');g.fillStyle=gr;g.fillRect(0,0,W,H);
-    // aurore boréale : trois voiles qui ondulent
+    etoiles.forEach(e=>{g.fillStyle='rgba(255,255,255,'+(0.35+0.4*Math.abs(Math.sin(e.p)))+')';g.beginPath();g.arc(e.x*W,e.y*H,e.r,0,7);g.fill()});
+    // la lune et son halo
+    const lx=W*0.86,ly=H*0.17,lr=H*0.065;const hl=g.createRadialGradient(lx,ly,lr*0.6,lx,ly,lr*4);hl.addColorStop(0,'rgba(255,250,220,.35)');hl.addColorStop(1,'rgba(255,250,220,0)');g.fillStyle=hl;g.fillRect(lx-lr*4,ly-lr*4,lr*8,lr*8);
+    g.fillStyle='#fffbe8';g.beginPath();g.arc(lx,ly,lr,0,7);g.fill();g.fillStyle='rgba(200,195,170,.35)';[[-.3,-.2,.22],[.25,.15,.16],[.05,.35,.1]].forEach(([a,b,c])=>{g.beginPath();g.arc(lx+a*lr,ly+b*lr,c*lr,0,7);g.fill()});
+  }
+  function cielAnime(t){
+    // aurore boréale : trois voiles qui ondulent, dessinés 4 fois par seconde dans un calque (moins de calcul à chaque image)
+    if(!aurore||aurore.width!==Math.ceil(W/2)||t-auroreT>0.25){aurore=aurore||document.createElement('canvas');aurore.width=Math.ceil(W/2);aurore.height=Math.ceil(H/2);auroreT=t;
+      const G=g;g=aurore.getContext('2d');g.setTransform(.5,0,0,.5,0,0);g.clearRect(0,0,W,H);
     g.save();g.globalCompositeOperation='lighter';
     [['rgba(60,255,170,',0.10,0.0],['rgba(80,200,255,',0.16,1.7],['rgba(170,110,255,',0.07,3.1]].forEach(([c,y0,ph],k)=>{
       for(let i=0;i<46;i++){const u=i/45,x=u*W,yy=H*(y0+0.07*Math.sin(u*5+t*0.25+ph)+0.03*Math.sin(u*13-t*0.4)),hh=H*(0.16+0.06*Math.sin(u*7+t*0.3+k));
         const a=0.13*(0.5+0.5*Math.sin(u*9+t*0.5+ph));const lg=g.createLinearGradient(0,yy,0,yy+hh);lg.addColorStop(0,c+'0)');lg.addColorStop(0.35,c+a+')');lg.addColorStop(1,c+'0)');
         g.fillStyle=lg;g.fillRect(x-W/90,yy,W/45+1,hh)}});
     g.restore();
+      g=G;}
+    g.save();g.globalCompositeOperation='lighter';g.drawImage(aurore,0,0,W,H);g.restore();
     if(!filante&&Math.random()<0.004)filante={x:0.2+R()*0.6,y:0.05+R()*0.2,t:0};
     if(filante){filante.t+=0.016;const k=filante.t/0.9,x=(filante.x+k*0.25)*W,y=(filante.y+k*0.12)*H;const lg=g.createLinearGradient(x,y,x-W*0.08,y-H*0.04);lg.addColorStop(0,'rgba(255,255,255,'+(1-k)+')');lg.addColorStop(1,'rgba(255,255,255,0)');g.strokeStyle=lg;g.lineWidth=2;g.beginPath();g.moveTo(x,y);g.lineTo(x-W*0.08,y-H*0.04);g.stroke();if(k>=1)filante=null}
-    etoiles.forEach(e=>{const a=0.35+0.65*Math.abs(Math.sin(t*1.3+e.p));g.fillStyle='rgba(255,255,255,'+a+')';g.beginPath();g.arc(e.x*W,e.y*H,e.r,0,7);g.fill()});
-    // la lune et son halo
-    const lx=W*0.86,ly=H*0.17,lr=H*0.065;const hl=g.createRadialGradient(lx,ly,lr*0.6,lx,ly,lr*4);hl.addColorStop(0,'rgba(255,250,220,.35)');hl.addColorStop(1,'rgba(255,250,220,0)');g.fillStyle=hl;g.fillRect(lx-lr*4,ly-lr*4,lr*8,lr*8);
-    g.fillStyle='#fffbe8';g.beginPath();g.arc(lx,ly,lr,0,7);g.fill();g.fillStyle='rgba(200,195,170,.35)';[[-.3,-.2,.22],[.25,.15,.16],[.05,.35,.1]].forEach(([a,b,c])=>{g.beginPath();g.arc(lx+a*lr,ly+b*lr,c*lr,0,7);g.fill()});
+    // quelques étoiles qui scintillent (les autres sont dans le décor fixe)
+    for(let q=0;q<24;q++){const e=etoiles[(q*7+Math.floor(t*0.5))%etoiles.length],a=Math.abs(Math.sin(t*1.3+e.p));g.fillStyle='rgba(255,255,255,'+a+')';g.beginPath();g.arc(e.x*W,e.y*H,e.r*1.3,0,7);g.fill()}
   }
   function montagnes(){
     const tracer=(L,c1,c2,neige)=>{g.beginPath();g.moveTo(0,H);L.forEach(([x,y],i)=>{const px=x*W,py=y*H;if(!i)g.lineTo(px,py);else{const[x0,y0]=L[i-1];g.quadraticCurveTo((x0*W+px)/2,Math.min(y0,y)*H-H*0.02,px,py)}});g.lineTo(W,H);g.closePath();
@@ -7626,24 +7655,27 @@ function SceneNoel(cv,IMG,opt){
     tracer(loin,'#3b5a92','#22345e','rgba(235,242,255,.85)');
     tracer(proche,'#5f7fb5','#2f4676','rgba(245,250,255,.95)');
   }
-  function sol(t){
+  function sol(){
     // grande pente enneigée, bleutée dans l'ombre
     g.beginPath();g.moveTo(0,H*0.70);g.bezierCurveTo(W*0.3,H*0.64,W*0.65,H*0.72,W,H*0.62);g.lineTo(W,H);g.lineTo(0,H);g.closePath();
     const gr=g.createLinearGradient(0,H*0.62,0,H);gr.addColorStop(0,'#eef4ff');gr.addColorStop(1,'#a9bfe6');g.fillStyle=gr;g.fill();
-    // scintillements de la neige
-    for(let i=0;i<60;i++){const x=(i*97.13%1)*W,y=H*(0.72+((i*53.7)%1)*0.26),a=Math.max(0,Math.sin(t*2+i*1.7));g.fillStyle='rgba(255,255,255,'+(a*0.9)+')';g.fillRect(x,y,1.6,1.6)}
-    sapins.forEach(s=>img('sapins',s.x*W,s.y*H,H*0.12*s.s,{a:0.95}));
   }
+  function scintille(t){
+    for(let i=0;i<60;i++){const x=(i*97.13%1)*W,y=H*(0.72+((i*53.7)%1)*0.26),a=Math.max(0,Math.sin(t*2+i*1.7));g.fillStyle='rgba(255,255,255,'+(a*0.9)+')';g.fillRect(x,y,1.6,1.6)}
+  }
+  function sapinsFixe(){sapins.forEach(s=>img('sapins',s.x*W,s.y*H,H*0.12*s.s,{a:0.95}))}
+  function pisteFixe(){const n=80;g.lineCap='round';g.setLineDash([H*0.012,H*0.016]);g.strokeStyle='rgba(90,120,170,.45)';g.lineWidth=H*0.007;g.beginPath();for(let i=0;i<=n;i++){const[x,y]=piste(i/n);i?g.lineTo(x*W,y*H):g.moveTo(x*W,y*H)}g.stroke();g.setLineDash([])}
   function trace(){
     // la piste (pointillés) et la partie déjà faite (trace bleutée bien marquée)
     const n=80;g.lineCap='round';
-    g.setLineDash([H*0.012,H*0.016]);g.strokeStyle='rgba(90,120,170,.45)';g.lineWidth=H*0.007;g.beginPath();for(let i=0;i<=n;i++){const[x,y]=piste(i/n);i?g.lineTo(x*W,y*H):g.moveTo(x*W,y*H)}g.stroke();g.setLineDash([]);
     const u=Math.min(1,pctAff/100);g.strokeStyle='rgba(56,110,200,.55)';g.lineWidth=H*0.012;g.beginPath();for(let i=0;i<=n*u;i++){const[x,y]=piste(i/n);i?g.lineTo(x*W,y*H):g.moveTo(x*W,y*H)}g.stroke();
   }
-  function decors(t){
+  function decorsFixe(){
     DECORS.forEach(([u,n,h])=>{const[x,y]=piste(u);const ok=pctAff/100>=u;img(n,x*W,y*H-H*0.02,H*h,{a:ok?1:0.55,ombre:ok?'rgba(255,230,120,.8)':null})});
     // le village d'arrivée : chalet illuminé, fumée de cheminée
     const[x,y]=piste(1);const hm=H*0.24;img('maison',x*W+W*0.04,y*H,hm,{ombre:'rgba(255,200,90,.9)',flou:28});
+  }
+  function fumee(t){const[x,y]=piste(1);const hm=H*0.24;
     for(let i=0;i<6;i++){const k=((t*0.25+i/6)%1);g.fillStyle='rgba(230,235,245,'+(0.5*(1-k))+')';g.beginPath();g.arc(x*W+W*0.065+Math.sin(t+i)*6*k,y*H-hm*0.9-k*H*0.12,H*0.012*(1+k*2),0,7);g.fill()}
   }
   function skieur(t){
@@ -7696,13 +7728,20 @@ function SceneNoel(cv,IMG,opt){
     g.save();g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=12;g.fillStyle='rgba(255,255,255,.96)';g.beginPath();g.roundRect(x+h*1.1,y+h*0.18,w,h*0.64,h*0.3);g.fill();g.restore();g.fillStyle='#111';g.fillText(bulle.txt,x+h*1.1+H*0.025,y+h*0.6,W*0.58);g.globalAlpha=1}
   function feuArtifice(){const x=W*(0.55+Math.random()*0.4),y=H*(0.12+Math.random()*0.25),c=['rgba(251,191,36,A)','rgba(244,63,94,A)','rgba(96,165,250,A)','rgba(74,222,128,A)'][Math.floor(Math.random()*4)];
     for(let i=0;i<40;i++){const a=i/40*6.283,v=40+Math.random()*70;feux.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,v:1,c})}}
-  let avant=performance.now();
+  // deux calques dessinés une seule fois (et redessinés si la taille ou les étapes atteintes changent)
+  let cCiel=null,cTerre=null,cleFond='';
+  function calque(dessin){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(W*dpr));c.height=Math.max(1,Math.round(H*dpr));const G=g;g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);dessin();g=G;return c}
+  function fonds(){const cle=W+'x'+H+':'+DECORS.filter(d=>pctAff/100>=d[0]).length+':'+[...Object.values(IMG)].filter(i=>i.complete&&i.naturalWidth).length;
+    if(cle===cleFond)return;cleFond=cle;cCiel=calque(cielFixe);cTerre=calque(()=>{montagnes();sol();sapinsFixe();pisteFixe();decorsFixe()})}
+  let avant=performance.now(),dernTaille=0;
+  var fpsMax=opt.fpsMax||60,dernImg=0;
   function image(){if(!vivant)return;requestAnimationFrame(image);if(document.hidden||!cv.isConnected||!cv.offsetWidth)return;
-    if(Math.abs(cv.getBoundingClientRect().width-W)>2)taille();
+    var tn=performance.now();if(tn-dernImg<1000/fpsMax-2)return;dernImg=tn;
+    if(tn-dernTaille>2000){dernTaille=tn;if(Math.abs(cv.getBoundingClientRect().width-W)>2)taille()}
     const now=performance.now(),dt=Math.min(0.1,(now-avant)/1000),t=(now-t0)/1000;avant=now;
     pctAff+=(pct-pctAff)*Math.min(1,dt*1.2);
-    ciel(t);if(gag&&gag.n==='traineau'){const G=GAGS.traineau;gag.t+=dt;G.dessin(Math.min(1,gag.t/G.dur),t);if(gag.t>G.dur)gag=null}
-    montagnes();sol(t);trace();decors(t);
+    fonds();g.drawImage(cCiel,0,0,W,H);cielAnime(t);if(gag&&gag.n==='traineau'){const G=GAGS.traineau;gag.t+=dt;G.dessin(Math.min(1,gag.t/G.dur),t);if(gag.t>G.dur)gag=null}
+    g.drawImage(cTerre,0,0,W,H);scintille(t);trace();fumee(t);
     if(gag&&gag.n!=='traineau'){const G=GAGS[gag.n];gag.t+=dt;G.dessin(Math.min(1,gag.t/G.dur),t);if(gag.t>G.dur)gag=null}
     skieur(t);particules(dt);neige(dt,t);dessinerBulle(dt);
     if(pctAff>=99.5&&Math.random()<dt*0.9)feuArtifice();
@@ -7727,7 +7766,7 @@ function noelBrancher(cle,pct){
   var place=document.querySelector('[data-noel="'+cle+'"]');if(!place||MOUVEMENT_REDUIT)return;
   var S=NOEL_SCENES[cle];
   if(!S||S.coach!==noelCoach()){if(S)S.sc.arreter();var cv=document.createElement("canvas");
-    S=NOEL_SCENES[cle]={cv:cv,coach:noelCoach(),sc:null};place.appendChild(cv);S.sc=SceneNoel(cv,noelImages(),{skieur:S.coach,premierGag:cle==="tv"?12:20,intervalle:cle==="tv"?32:45})}
+    S=NOEL_SCENES[cle]={cv:cv,coach:noelCoach(),sc:null};place.appendChild(cv);S.sc=SceneNoel(cv,noelImages(),{skieur:S.coach,premierGag:cle==="tv"?12:20,intervalle:cle==="tv"?32:45,fpsMax:cle==="tv"?24:45,dpr:cle==="tv"?1:0,flocons:cle==="tv"?90:170})}
   else if(S.cv.parentNode!==place)place.appendChild(S.cv);
   S.sc.taille();S.sc.avancer(Math.max(0,pct));
 }
