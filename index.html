@@ -1240,6 +1240,7 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 .cer-m.m1 .cer-marche{background:linear-gradient(180deg,#e5e7eb,#6b7280)}.cer-m.m2 .cer-marche{background:linear-gradient(180deg,#f59e0b,#78350f)}
 .cer-marche .medaille{width:8vh;height:8vh}
 .cer-pied{margin-top:2.6vh;font-size:3vh}.cer-suiv{display:inline-block;margin-top:1.2vh;font-size:3.4vh;color:#fde68a}
+.tv-avent{border-color:rgba(251,191,36,.6)!important;background:linear-gradient(135deg,rgba(185,28,28,.35),rgba(21,128,61,.25))!important}.tv-av-l{display:flex;align-items:center;gap:1.2vw;font-size:2.4vh;line-height:1.35}.tv-av-em{font-size:6vh}
 </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.0/dist/umd/supabase.js"></script>
   <script src="trajets-fond.js"></script>
@@ -3495,6 +3496,11 @@ function tvAjuster(){
   });
 }
 window.addEventListener("resize",function(){if(document.body.classList.contains("tv-on"))tvAjuster()});
+// Case du jour du calendrier de l'Avent, en grand sur la télé de la salle (1er au 24 décembre)
+function aventTvHtml(){
+  var t=new Date();if(t.getMonth()!==11||t.getDate()>24||typeof AVENT==="undefined")return "";var j=t.getDate(),c=AVENT[j-1];
+  return '<div class="tv-carte tv-avent"><div class="tv-sec">🎁 Calendrier de l\'Avent · '+j+' décembre</div><div class="tv-av-l"><span class="tv-av-em">'+c[0]+'</span><span>'+dfsEsc(c[1])+'</span></div></div>';
+}
 function renderTV(){
   var el=document.getElementById("modeTV");if(!el||el.classList.contains("hidden"))return;
   var now=new Date(),d=dfsDefiDuBandeau();
@@ -3540,7 +3546,7 @@ function renderTV(){
   var hs=pannesOuvertes();
   if(hs.length)dernieres+='<div class="tv-carte tv-hs"><div class="tv-sec">⚠️ Hors service</div>'+hs.map(function(p){return '<div class="tv-l"><span class="n">🔧 '+dfsEsc(p.machine)+'</span><span class="v">'+(p.description?dfsEsc(p.description).slice(0,40):'en attente de réparation')+'</span></div>'}).join("")+'</div>';
   var qr='<div class="tv-qr">'+qrSvg(lienAjout())+'<div><b>Fini ta séance ?</b><span>Scanne avec ton téléphone<br>et ajoute ce que tu viens de faire.</span></div></div>';
-  el.innerHTML='<div class="tv">'+haut+'<div class="tv-corps"><div class="tv-g">'+gauche+'</div><div class="tv-d">'+fetesTvHtml()+podium+dernieres+seanceDuJourHtml()+qr+'</div></div></div>';
+  el.innerHTML='<div class="tv">'+haut+'<div class="tv-corps"><div class="tv-g">'+gauche+'</div><div class="tv-d">'+aventTvHtml()+fetesTvHtml()+podium+dernieres+seanceDuJourHtml()+qr+'</div></div></div>';
   if(estNoel(d)&&!avenir)noelBrancher("tv",noelPct(d,S));
   tvAjuster();
 }
@@ -4189,14 +4195,17 @@ async function dfsCarteDessin(d,moi,M,photo){
     g.fillStyle="rgba(255,255,255,.08)";rectArrondi(g,x,y,cw,150,24);g.fill();g.strokeStyle="rgba(255,255,255,.18)";g.lineWidth=2;g.stroke();
     g.fillStyle=TX;g.font="700 56px Oswald, sans-serif";g.fillText(c[0],x+cw/2,y+72);
     g.fillStyle=MU;g.font="500 22px Inter, sans-serif";lignesTexte(g,c[1],cw-20).forEach(function(l,k){g.fillText(l,x+cw/2,y+106+k*26)});});
-  y+=196;
+  y+=172;
+  // ses badges (jusqu'à 4), entre les cases et la jauge
+  try{var bg=badgesDefis({id:moi.id}).slice(-4);if(bg.length){g.font="600 22px Inter, sans-serif";var tx=bg.join("   ·   ");while(g.measureText(tx).width>W-260&&bg.length>1){bg.shift();tx=bg.join("   ·   ")}
+    var bw=g.measureText(tx).width+48;g.fillStyle="rgba(0,0,0,.35)";rectArrondi(g,W/2-bw/2,y,bw,44,22);g.fill();g.fillStyle=AC;g.fillText(tx,W/2,y+30);y+=66}}catch(e){}
   // jauge du centre
   var jw=W-200-(TH?60:0),pc=Math.min(1,M.S.total/Number(d.objectif));
   g.fillStyle="rgba(255,255,255,.12)";rectArrondi(g,100,y,jw,26,13);g.fill();
   var gr=g.createLinearGradient(100,0,100+jw,0);gr.addColorStop(0,C);gr.addColorStop(1,AC);g.fillStyle=gr;rectArrondi(g,100,y,Math.max(26,jw*pc),26,13);g.fill();
   g.fillStyle=TX;g.font="600 30px Inter, sans-serif";
   g.fillText("Le centre : "+dfsNum(M.S.total)+" / "+dfsNum(d.objectif)+" "+d.unite+(M.S.atteint?"  ·  objectif atteint 🎉":""),W/2,y+72);
-  g.fillStyle=DC.bas||MU;g.font="500 24px Inter, sans-serif";g.fillText(M.participants+" participant"+(M.participants>1?"s":"")+" · CIS Cruzy-Quarante · SDIS 34",W/2,H-70);
+  g.fillStyle=DC.bas||MU;g.font="500 24px Inter, sans-serif";g.fillText(M.participants+" participant"+(M.participants>1?"s":"")+" · CIS Cruzy-Quarante · SDIS 34",W/2,H-52);
   var blob=await new Promise(function(ok){cv.toBlob(ok,"image/png")});
   if(blob)diffuserImage(blob,"Mon_defi_"+d.titre.replace(/[^A-Za-z0-9]+/g,"_")+".png","Mon défi : "+d.titre);
 }
