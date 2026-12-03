@@ -795,7 +795,7 @@ input:focus,select:focus{outline:none;border-color:var(--primary)}
 .form-row{margin-bottom:12px}
 .form-row label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
 textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:12px;border-radius:8px;font-family:monospace;font-size:12px}
-.ergo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.ergo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
 .ergo-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px}
 .ergo-card h4{color:var(--accent);font-size:14px;margin-bottom:8px}
 .ergo-card table{font-size:11px}
@@ -1252,6 +1252,16 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 body.tv-on .guirlande i{box-shadow:none!important;filter:none!important;animation:ampouleTV 1.6s ease-in-out infinite;will-change:opacity}
 @keyframes ampouleTV{0%,100%{opacity:1}50%{opacity:.35}}
 body.tv-on .neige i{display:none}
+#cardioEdit{flex-wrap:wrap;max-width:100%}#cardioEdit input{min-width:0}
+.filters select{max-width:100%}
+.ergo-card{overflow-x:auto;max-width:100%}
+@media (max-width:700px){
+.bdf.compact{padding:10px 12px}
+.bdf.compact .perso-zone,.bdf.compact .decor,.bdf.compact .bdf-humour,.bdf.compact .bdf-fil,.bdf.compact .etape-noel,.bdf.compact .dfs-bonus-l,.bdf.compact .bdf-sous,.bdf.compact .neige,.bdf.compact .j-bdec,.bdf.compact .j-lab,.bdf.compact .j-zl{display:none!important}
+.bdf.compact .bdf-jauge,.bdf.compact .bdf-jauge.avec-perso,.bdf.compact .bdf-jauge.avec-perso:has(.perso-arrivee){margin-top:8px;margin-bottom:0}
+.bdf.compact .bdf-chiffres{margin-top:4px}.bdf.compact .bdf-chiffres b{font-size:26px}
+.bdf.compact .bdf-bas{margin-top:8px}
+}
 </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.0/dist/umd/supabase.js"></script>
   <script src="trajets-fond.js"></script>
@@ -1439,7 +1449,7 @@ body.tv-on .neige i{display:none}
 <option value="tractions">🧗 Atelier : tractions</option>
 </select>
 <label class="case-terrain"><input type="checkbox" id="terrainAFaire" onchange="renderTerrain()"> À compléter seulement</label>
-<span id="terrainNavPompier" style="display:flex;gap:8px;align-items:center">
+<span id="terrainNavPompier" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:100%">
 <button class="btn btn-primary" onclick="terrainStep(-1)" aria-label="Pompier précédent">◀</button>
 <select id="terrainPompier" onchange="renderTerrain()" style="min-width:200px"></select>
 <button class="btn btn-primary" onclick="terrainStep(1)" aria-label="Pompier suivant">▶</button>
@@ -3134,7 +3144,9 @@ function renderBandeauDefi(){
     .map(function(x){return '<span>💪 '+dfsEsc(dfsNom(x.pompier_id).split(" ")[0])+' +'+dfsNum(x.valeur)+' '+dfsEsc(d.unite)+' · '+quandContrib(x)+'</span>'}).join("");
   var pod=avenir?[]:dfsPodium(d,0);
   if(pod.length)fil='<span>🏅 Le plus régulier cette semaine : <b>'+dfsEsc(dfsNom(pod[0].pid).split(" ")[0])+'</b> ('+pod[0].jours+' j)</span>'+fil;
-  el.innerHTML='<div class="bdf" style="--c:'+dfsEsc(d.couleur||"#ea580c")+'" onclick="if(!event.target.closest(\'.bdf-btn\'))switchTab(\'defis\')" title="Voir le défi">'
+  // sur téléphone, en dehors de l'accueil : bandeau compact (le contenu de l'onglet reste visible sans défiler)
+  var compact=typeof ongletCourant!=="undefined"&&ongletCourant!=="dashboard";
+  el.innerHTML='<div class="bdf'+(compact?' compact':'')+'" style="--c:'+dfsEsc(d.couleur||"#ea580c")+'" onclick="if(!event.target.closest(\'.bdf-btn\'))switchTab(\'defis\')" title="Voir le défi">'
     +(estNoel(d)?neigeHtml():'')+'<div class="bdf-haut"><span class="bdf-ic">'+iconeDefi(d)+'</span><div><div class="bdf-titre">'+dfsEsc(d.titre)+(estMovember(d)?MOUSTACHE:'')+'</div>'
     +'<div class="bdf-sous">Défi collectif du centre'+(S.classement.length?' · '+S.classement.length+' participant'+(S.classement.length>1?'s':''):'')+'</div></div>'
     +'<span class="bdf-pill">'+(avenir?'J-'+dfsJoursAvant(d)+' avant le départ':S.reste<=0?'dernier jour':'J-'+S.reste)+'</span></div>'
@@ -6198,7 +6210,7 @@ function cloturerCampagne(){
 // Copie les valeurs en cours dans l'historique de chaque pompier (campagne « libelle »)
 function archiverCampagne(libelle,vider){
   var concernes=data.filter(aDesDonnees);
-  var date=new Date().toISOString().slice(0,10);
+  var date=aujourdhuiISO();
   concernes.forEach(function(p){
     var h=getHistorique(p);
     var snap={campagne:libelle,date:date,niveau:getNiveauGlobal(p)};
@@ -8780,7 +8792,7 @@ async function ajouterCarnetEntree(){
   var cat=catalogueSeances();
   var s=cat.find(function(x){return x.id===document.getElementById('seanceObjectif').value})||cat[0];
   var label=s?(type==='cardio'?(s.objectif+' — '+s.type):(s.qualite||s.effort||s.id)):type;
-  var entree={pompier_id:pompierId,date:new Date().toISOString().slice(0,10),type:type,objectif_id:s?s.id:null,objectif_label:label,rpe:rpe,duree_min:duree,charge_ua:Math.round(rpe*duree)};
+  var entree={pompier_id:pompierId,date:aujourdhuiISO(),type:type,objectif_id:s?s.id:null,objectif_label:label,rpe:rpe,duree_min:duree,charge_ua:Math.round(rpe*duree)};
   try{
     var res=await supabaseClient.from('carnet_seances').insert(entree).select();
     if(res.error)throw res.error;
@@ -9011,7 +9023,7 @@ function renderSeance(){
   if(s.vigilance)html+='<tr><td style="vertical-align:top"><b>Point de vigilance</b></td><td style="color:var(--warning)">'+s.vigilance+'</td></tr>';
   html+='</tbody></table></div>';
   if(garde&&type==="muscu"){
-    html+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;margin-top:16px">';
+    html+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:14px;margin-top:16px">';
     html+='<div class="stat-box" style="border:2px solid var(--danger);text-align:left">'
       +'<div style="font-weight:700;color:var(--danger);margin-bottom:8px">À proscrire pendant la garde</div>'
       +gardeExclusions.map(function(e){return '<div style="font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:6px">✕ <b style="color:var(--text)">'+e.quoi+'</b><br>'+e.pourquoi+'</div>'}).join("")
@@ -9025,7 +9037,7 @@ function renderSeance(){
 
   // ===== Règles à ne jamais oublier + Repères de récupération (toutes les séances de musculation) =====
   if(type==="muscu"){
-    html+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;margin-top:16px">';
+    html+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:14px;margin-top:16px">';
     html+='<div class="stat-box" style="text-align:left">'
       +'<div style="font-weight:700;margin-bottom:8px">⚠️ Règles à ne jamais oublier</div>'
       +'<div style="font-size:12px;color:var(--muted);line-height:1.6">'+REGLES_MUSCU.map(function(r){return "• "+r}).join("<br>")+'</div>'
