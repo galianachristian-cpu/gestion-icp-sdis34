@@ -401,6 +401,12 @@ body.tv-on{overflow:hidden}
 .tv-jauge .bdf-jauge{height:16px}
 .tv-rythme{font-size:3vh;font-weight:700;margin-top:1.4vh}.tv-rythme .ok{color:var(--success)}.tv-rythme .ko{color:var(--warning)}
 .tv-defi .etape-noel{font-size:2.4vh;padding:.6vh 1.2vw;margin-top:1.4vh}
+/* Défi de Noël sur la télé : la scène prend toute la place libre, le compteur se résume à sa ligne du haut */
+#modeTV .tv-defi.tv-ng{justify-content:flex-start}
+#modeTV .tv-ng .noel-scene{aspect-ratio:auto;flex:1 1 0;min-height:40vh;margin:1vh 0}
+#modeTV .tv-ng .dfs-cr .cr-l,#modeTV .tv-ng .dfs-cr .cr-sgt{display:none}
+#modeTV .tv-ng .dfs-cr{margin-top:1vh;padding:1.2vh 1.4vw}
+#modeTV .tv-ng .tv-chiffres{margin-top:1vh}#modeTV .tv-ng .tv-chiffres b{font-size:10vh}#modeTV .tv-ng .tv-chiffres .pct{font-size:7vh}#modeTV .tv-ng .tv-rythme{margin-top:.6vh}#modeTV .tv-ng .tv-humour{margin-top:.8vh}#modeTV .tv-ng .etape-noel{margin-top:.8vh}
 .tv-humour{font-size:2.6vh;font-style:italic;margin-top:1.4vh;opacity:.92}
 .tv-reco{font-size:2.4vh;margin-top:1.4vh;color:var(--accent)}
 .tv-carte{background:var(--surface);border:1px solid var(--border);border-radius:2vh;padding:2vh 1.4vw}
@@ -3582,7 +3588,7 @@ function renderTV(){
   var rythme=avenir?dfsEsc(dfsTexteAnnonce(d)):S.atteint?'🎉 Objectif atteint ! Bravo à tout le centre !'
     :S.pct>=attendu?'<span class="ok">🔥 En avance sur le rythme</span>'
     :'<span class="ko">⏱️ Il faut '+dfsRythme(reste/jr,d.unite)+' '+dfsEsc(d.unite)+' par jour pour réussir</span>';
-  var gauche='<div class="tv-defi bdf" style="--c:'+dfsEsc(d.couleur||"#ea580c")+'">'+(estNoel(d)?neigeHtml():'')
+  var gauche='<div class="tv-defi bdf'+(estNoel(d)&&!avenir&&!MOUVEMENT_REDUIT?' tv-ng':'')+'" style="--c:'+dfsEsc(d.couleur||"#ea580c")+'">'+(estNoel(d)?neigeHtml():'')
     +'<div class="tv-titre"><span class="tv-ic">'+iconeDefi(d)+'</span><div><div>'+dfsEsc(d.titre)+(estMovember(d)?MOUSTACHE:'')+'</div>'
     +'<small>Défi collectif du centre · du '+deb.toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+' au '+new Date(d.fin+"T00:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+'</small></div>'
     +'<span class="tv-pill">'+(avenir?'J-'+dfsJoursAvant(d):S.reste<=0?'dernier jour':'J-'+S.reste)+'</span></div>'
@@ -7945,7 +7951,7 @@ function SceneNoel(cv,IMG,opt){
   var fpsMax=opt.fpsMax||60,dernImg=0;
   function image(){if(!vivant)return;requestAnimationFrame(image);if(document.hidden||!cv.isConnected||!cv.offsetWidth)return;
     var tn=performance.now();if(tn-dernImg<1000/fpsMax-2)return;dernImg=tn;
-    if(tn-dernTaille>2000){dernTaille=tn;if(Math.abs(cv.getBoundingClientRect().width-W)>2)taille()}
+    if(tn-dernTaille>2000){dernTaille=tn;var rb=cv.getBoundingClientRect();if(Math.abs(rb.width-W)>2||Math.abs(rb.height-H)>2)taille()}
     const now=performance.now(),dt=Math.min(0.1,(now-avant)/1000),t=(now-t0)/1000;avant=now;
     pctAff+=(pct-pctAff)*Math.min(1,dt*1.2);
     fonds();g.drawImage(cCiel,0,0,W,H);cielAnime(t);if(gag&&gag.n==='traineau'){const G=GAGS.traineau;gag.t+=dt;G.dessin(Math.min(1,gag.t/G.dur),t);if(gag.t>G.dur)gag=null}
