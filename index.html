@@ -1222,9 +1222,11 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 .noel-tv{aspect-ratio:auto;height:30vh;flex-shrink:0;border-radius:2.4vh;margin:1.6vh 0 1vh}
 #tvRame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9600;background:#000}
 .carte-choix{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}.cc-boite{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px;max-width:340px;width:100%;display:flex;flex-direction:column;gap:10px;text-align:center}.cc-boite b{font-size:18px}.cc-boite p{margin:0;color:var(--muted)}.cc-boite .lien{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit}
-#tvCeremonie{position:fixed;inset:0;z-index:9650;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 20%,rgba(251,191,36,.35),transparent 60%),rgba(12,10,9,.985);animation:cerIn .8s ease}
-#tvCeremonie.fin{opacity:0;transition:opacity .8s}
-@keyframes cerIn{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
+#tvCeremonie{position:fixed;inset:0;z-index:9650;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 20%,rgba(251,191,36,.35),transparent 60%),#0c0a09}
+#tvCeremonie .cer{animation:cerIn .6s ease both}
+#tvCeremonie.fin .cer{opacity:0;transition:opacity .5s}
+@keyframes cerIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+body.tv-on.tv-souris-cachee,body.tv-on.tv-souris-cachee *{cursor:none!important}
 .cer{width:min(92vw,170vh);text-align:center;color:var(--text)}
 .cer-t small{display:block;font-size:3vh;color:#fbbf24;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
 .cer-t b{display:block;font-family:var(--titre);font-size:7.5vh;line-height:1.05;margin-top:.6vh}
@@ -3507,6 +3509,10 @@ function fetesTvHtml(){
   if(M)h+='<div class="tv-carte tv-fete mois"><span class="tv-fete-ic">🏅</span><div><small>'+titreDuMois(M.pid)+' '+deMois(M.mois)+'</small><b>'+dfsEsc(dfsNom(M.pid))+'</b><em>'+M.jours+' jours d\'entraînement</em></div></div>';
   return h;
 }
+// Souris cachée sur la télé : la flèche disparaît après 3 s sans bouger.
+var tvSourisT=null;
+function tvSouris(){document.body.classList.remove("tv-souris-cachee");clearTimeout(tvSourisT);tvSourisT=setTimeout(function(){document.body.classList.add("tv-souris-cachee")},3000)}
+["mousemove","mousedown","touchstart"].forEach(function(ev){document.addEventListener(ev,tvSouris,{passive:true})});tvSouris();
 setInterval(function(){if(!document.body.classList.contains("tv-on"))return;tvNuitTic();sgtTic();chargerMeteo();radioVeille();ceremonieTic()},30000);
 function radioVeille(){
   var garde=GARDE.voix&&!GARDE.voix.paused;if(sgtOcc||garde||tvEstNuit())return;
@@ -3799,7 +3805,7 @@ function ceremonieAfficher(d){
   document.body.appendChild(el);
   try{confettis(estNoel(d)?"flocon":estMovember(d)?"moustache":null);setTimeout(function(){confettis(null)},2500)}catch(e){}
   sgtDire(["clairon",S.atteint?"atteint-"+(1+hasard(2)):"general-"+(1+hasard(7))]);
-  clearTimeout(cerT);cerT=setTimeout(function(){el.classList.add("fin");setTimeout(function(){el.remove()},800)},45000);
+  clearTimeout(cerT);cerT=setTimeout(function(){el.classList.add("fin");setTimeout(function(){el.remove()},500)},45000);
   el.onclick=function(){el.remove();clearTimeout(cerT)};
 }
 // ===== RAME EN DIRECT sur le mode TV : dès qu'un téléphone diffuse une séance de rameur/SkiErg, la télé l'affiche =====
