@@ -1222,6 +1222,38 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 .noel-tv{aspect-ratio:auto;height:30vh;flex-shrink:0;border-radius:2.4vh;margin:1.6vh 0 1vh}
 #tvRame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9600;background:#000}
 .carte-choix{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}.cc-boite{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px;max-width:340px;width:100%;display:flex;flex-direction:column;gap:10px;text-align:center}.cc-boite b{font-size:18px}.cc-boite p{margin:0;color:var(--muted)}.cc-boite .lien{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit}
+/* Qui est à la salle ? */
+.sal-bloc{display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px 12px;border:1px solid var(--border);border-radius:14px;background:var(--surface2)}
+.sal-bloc.on{border-color:#16a34a;background:rgba(22,163,74,.12)}
+.sal-l{flex:1;min-width:0}.sal-l b{display:block;font-size:14px}.sal-l b small{font-weight:600;color:var(--muted)}.sal-l>small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.sal-qui{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px}.sal-p{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700}.sal-p small{color:var(--muted);font-weight:500}
+.sal-p .avatar-mini{width:22px!important;height:22px!important;font-size:9px!important}
+.sal-tv{border-color:rgba(22,163,74,.7)!important;box-shadow:0 0 2vh rgba(22,163,74,.3)}
+/* Photo de l'écran */
+#tab-defis .dfs-add{flex-wrap:wrap}#tab-defis .dfs-add .ocr-btn{flex:1 0 100%;white-space:nowrap}
+.sal-bloc .pbtn,.ocr-modal .pbtn,.ann-fin .pbtn{padding:10px 15px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.sal-bloc .pbtn.pri,.ann-fin .pbtn.pri{background:linear-gradient(135deg,#ef4444,#ea580c);border-color:transparent;color:#fff}
+.ocr-modal .prow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.ocr-modal h3{margin-bottom:4px}
+.ocr-modal{max-width:440px}.ocr-img{display:block;width:100%;max-height:38vh;object-fit:contain;border-radius:12px;background:#000;margin:8px 0}
+.ocr-choix{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.ocr-choix .pbtn{font-size:16px;font-weight:800}
+/* Mon année en histoire */
+.ann-ov{position:fixed;inset:0;z-index:9800;background:radial-gradient(ellipse at 50% 0%,rgba(234,88,12,.45),transparent 60%),linear-gradient(160deg,#7c2d12,#1c1917 55%,#0c0a09);color:#fafaf9;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none}
+.ann-barres{display:flex;gap:4px;padding:calc(10px + env(safe-area-inset-top)) 12px 0}.ann-barres i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.25);overflow:hidden}
+.ann-barres i b{display:block;height:100%;width:0;background:#fbbf24}.ann-barres i.fait b{width:100%}.ann-barres i.en b{animation:annBarre 5s linear forwards}
+@keyframes annBarre{to{width:100%}}
+.ann-x{position:absolute;top:calc(20px + env(safe-area-inset-top));right:12px;border:0;background:rgba(0,0,0,.3);color:#fff;width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer}
+.ann-zone{flex:1;display:flex;align-items:center;justify-content:center;padding:20px}
+.ann-slide{text-align:center;max-width:520px;animation:annIn .6s ease both}
+@keyframes annIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.ann-slide small{display:block;color:#fbbf24;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+.ann-xxl{display:block;font-family:var(--titre);font-size:min(30vw,150px);line-height:1;color:#fbbf24;margin-top:10px}
+.ann-xl{display:block;font-family:var(--titre);font-size:min(13vw,60px);line-height:1.05;margin-top:10px}
+.ann-l{display:block;font-family:var(--titre);font-size:min(8vw,36px);line-height:1.15;margin-top:10px}
+.ann-u{display:block;font-family:var(--titre);font-size:min(7vw,32px);margin-top:4px}
+.ann-slide p{margin-top:16px;font-size:16px;color:#e7e5e4;line-height:1.45}
+.ann-img{width:min(48vw,220px);height:auto;margin-bottom:10px}
+.ann-defis{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}.ann-defis img,.ann-defis svg{height:24px!important;width:auto!important;vertical-align:-6px;margin-right:4px}.ann-defis span{display:inline-flex;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:6px 12px;font-weight:700;font-size:14px}
+.ann-fin{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
 #tvCeremonie{position:fixed;inset:0;z-index:9650;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 20%,rgba(251,191,36,.35),transparent 60%),#0c0a09}
 #tvCeremonie .cer{animation:cerIn .6s ease both}
 #tvCeremonie.fin .cer{opacity:0;transition:opacity .5s}
@@ -3513,7 +3545,7 @@ function fetesTvHtml(){
 var tvSourisT=null;
 function tvSouris(){document.body.classList.remove("tv-souris-cachee");clearTimeout(tvSourisT);tvSourisT=setTimeout(function(){document.body.classList.add("tv-souris-cachee")},3000)}
 ["mousemove","mousedown","touchstart"].forEach(function(ev){document.addEventListener(ev,tvSouris,{passive:true})});tvSouris();
-setInterval(function(){if(!document.body.classList.contains("tv-on"))return;tvNuitTic();sgtTic();chargerMeteo();radioVeille();ceremonieTic()},30000);
+setInterval(function(){if(!document.body.classList.contains("tv-on"))return;tvNuitTic();sgtTic();chargerMeteo();radioVeille();ceremonieTic();presenceTvTic()},30000);
 function radioVeille(){
   var garde=GARDE.voix&&!GARDE.voix.paused;if(sgtOcc||garde||tvEstNuit())return;
   if(radioAudio&&radioAudio.volume<0.99)radioDucker(false);
@@ -3577,7 +3609,7 @@ function renderTV(){
   var hs=pannesOuvertes();
   if(hs.length)dernieres+='<div class="tv-carte tv-hs"><div class="tv-sec">⚠️ Hors service</div>'+hs.map(function(p){return '<div class="tv-l"><span class="n">🔧 '+dfsEsc(p.machine)+'</span><span class="v">'+(p.description?dfsEsc(p.description).slice(0,40):'en attente de réparation')+'</span></div>'}).join("")+'</div>';
   var qr='<div class="tv-qr">'+qrSvg(lienAjout())+'<div><b>Fini ta séance ?</b><span>Scanne avec ton téléphone<br>et ajoute ce que tu viens de faire.</span></div></div>';
-  el.innerHTML='<div class="tv">'+haut+'<div class="tv-corps"><div class="tv-g">'+gauche+'</div><div class="tv-d">'+aventTvHtml()+fetesTvHtml()+podium+dernieres+seanceDuJourHtml()+qr+'</div></div></div>';
+  el.innerHTML='<div class="tv">'+haut+'<div class="tv-corps"><div class="tv-g">'+gauche+'</div><div class="tv-d">'+aventTvHtml()+fetesTvHtml()+salleTvHtml()+podium+dernieres+seanceDuJourHtml()+qr+'</div></div></div>';
   if(estNoel(d)&&!avenir)noelBrancher("tv",noelPct(d,S));
   tvAjuster();
 }
@@ -4309,7 +4341,9 @@ function renderAccueilPerso(tab){
       cases.push('<button class="acc-case" onclick="switchTab(\'defis\')"><i class="em">'+(M.seances?"🔥":"💤")+'</i><span><small>Ma part du défi</small><b>'+(M.seances?dfsNum(M.v)+" "+dfsEsc(d.unite)+" · "+M.seances+" séance"+(M.seances>1?"s":""):"Pas encore de séance")+flammeHtml(p.id)+'</b></span></button>');}
     else if(d){cases.push('<button class="acc-case" onclick="switchTab(\'defis\')"><i class="em">⏳</i><span><small>Prochain défi</small><b>J-'+dfsJoursAvant(d)+' · '+dfsEsc(d.titre)+'</b></span></button>');}}catch(e){}
   try{var s=prochaineSession();if(s)cases.push('<div class="acc-case"><i class="em">📅</i><span><small>Prochaine session ICP</small><b>'+new Date(s.date+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"long"})+(s.heure?" · "+escAttr(s.heure):"")+(estInscrit(s.id,p.id)?" · ✔ inscrit":"")+'</b></span></div>');}catch(e){}
-  el.innerHTML='<div class="accueil"><div class="acc-salut">'+avatarMini(p.id,initialesDe(p.id))+'<span>'+salut+' <b>'+escAttr(qui)+'</b> 👋</span></div><div class="acc-cases">'+cases.join("")+'</div>'+notifPersoHtml(p)+annivPersoHtml(p)+'</div>';
+  try{var mA=new Date().getMonth();if(mA===11||mA===0){var anA=mA===0?new Date().getFullYear()-1:new Date().getFullYear();cases.push('<button class="acc-case" onclick="anneeStory('+p.id+','+anA+')"><i class="em">🎁</i><span><small>Rétrospective</small><b>Mon année '+anA+'</b></span></button>')}}catch(e){}
+  var salle="";try{if(tabAutorise("defis")&&dfsCharge)salle=presenceBlocHtml()}catch(e){}
+  el.innerHTML='<div class="accueil"><div class="acc-salut">'+avatarMini(p.id,initialesDe(p.id))+'<span>'+salut+' <b>'+escAttr(qui)+'</b> 👋</span></div><div class="acc-cases">'+cases.join("")+'</div>'+salle+notifPersoHtml(p)+annivPersoHtml(p)+'</div>';
 }
 // ===== FLAMME DE RÉGULARITÉ, BRAVOS, MOT DU SERGENT SUR LE NIVEAU =====
 // Flamme : nombre de semaines (lundi-dimanche) de suite avec au moins une séance notée, tous défis confondus.
@@ -4888,6 +4922,162 @@ async function dfsInfographieTrajet(id){
   var blob=await new Promise(function(ok){cv.toBlob(ok,"image/png")});
   if(blob)diffuserImage(blob,"Bilan_"+dfsIso(new Date())+".png",tr.titre);
 }
+// ===== QUI EST À LA SALLE ? (table salle_presence : chacun se signale lui-même, effacé tout seul après 90 min) =====
+// Visible sur l'accueil, dans Défis et sur la télé de la salle (carte affichée seulement s'il y a quelqu'un).
+var PRESENCE=[],presenceSig="";
+async function chargerPresence(){
+  try{var r=await supabaseClient.from("salle_presence").select("*").gt("jusqua",new Date().toISOString()).order("depuis");
+    if(r.error)throw r.error;PRESENCE=r.data||[];}catch(e){PRESENCE=[]}
+  var s=PRESENCE.map(function(x){return x.pompier_id+"@"+x.depuis}).join(",");var change=s!==presenceSig;presenceSig=s;return change;
+}
+function presenceMoi(){var m=dfsMoi();return m?PRESENCE.filter(function(x){return x.pompier_id===m.id})[0]||null:null}
+function depuisTxt(iso){var n=Math.max(0,Math.round((Date.now()-new Date(iso))/6e4));return n<1?"à l'instant":n<60?"depuis "+n+" min":"depuis "+Math.floor(n/60)+" h "+String(n%60).padStart(2,"0")}
+function presenceBlocHtml(){
+  var m=dfsMoi();if(!m)return "";var moi=presenceMoi(),autres=PRESENCE.filter(function(x){return x.pompier_id!==m.id});
+  var qui=autres.map(function(x){return '<span class="sal-p">'+avatarMini(x.pompier_id,initialesDe(x.pompier_id))+dfsEsc(dfsNom(x.pompier_id).split(" ")[0])+' <small>'+depuisTxt(x.depuis)+'</small></span>'}).join("");
+  return '<div class="sal-bloc'+(moi?' on':'')+'"><div class="sal-l"><b>🏋️ '+(moi?'Tu es à la salle <small>('+depuisTxt(moi.depuis)+')</small>':'Qui est à la salle ?')+'</b>'
+    +(qui?'<div class="sal-qui">'+qui+'</div>':'<small>'+(moi?'Personne d\'autre pour l\'instant. Les autres te voient, la télé aussi.':'Personne pour l\'instant. Tu y vas ? Préviens les autres !')+'</small>')+'</div>'
+    +(moi?'<button class="pbtn" onclick="presenceQuitter()">Je pars</button>':'<button class="pbtn pri" onclick="presenceArriver()">J\'y suis !</button>')+'</div>';
+}
+function presenceRafraichir(){try{renderAccueilPerso()}catch(e){}try{if(ongletCourant==="defis")renderDefis()}catch(e){}}
+async function presenceArriver(){
+  var m=dfsMoi();if(!m)return;var t=Date.now();
+  try{var r=await supabaseClient.from("salle_presence").upsert({pompier_id:m.id,depuis:new Date(t).toISOString(),jusqua:new Date(t+90*6e4).toISOString()},{onConflict:"pompier_id"});
+    if(r.error)throw r.error;await chargerPresence();presenceRafraichir();
+    showToast("🏋️ C'est noté ! Les autres te voient (télé comprise). Ça s'efface tout seul dans 1 h 30.","success");
+  }catch(e){showToast("Impossible : "+(e.message||e),"error")}
+}
+async function presenceQuitter(){
+  var m=dfsMoi();if(!m)return;
+  try{var r=await supabaseClient.from("salle_presence").delete().eq("pompier_id",m.id);if(r.error)throw r.error;
+    await chargerPresence();presenceRafraichir();showToast("👋 À la prochaine !","success");
+  }catch(e){showToast("Impossible : "+(e.message||e),"error")}
+}
+function salleTvHtml(){
+  if(!PRESENCE.length)return "";
+  return '<div class="tv-carte sal-tv"><div class="tv-sec">🏋️ À la salle en ce moment</div>'+PRESENCE.slice(0,4).map(function(x){
+    return '<div class="tv-l">'+avatarMini(x.pompier_id,initialesDe(x.pompier_id))+'<span class="n">'+dfsEsc(dfsNom(x.pompier_id).split(" ")[0])+'</span><span class="v">'+depuisTxt(x.depuis)+'</span></div>'}).join("")
+    +(PRESENCE.length>4?'<p class="tv-note">et '+(PRESENCE.length-4)+' de plus 💪</p>':'')+'</div>';
+}
+async function presenceTvTic(){if(await chargerPresence())renderTV()}
+
+// ===== PHOTO DE L'ÉCRAN DE LA MACHINE (défis en km ou en m) =====
+// On photographie l'écran du rameur ou du SkiErg ; Tesseract.js (chargé seulement à la demande, rien n'est envoyé
+// sur Internet : la lecture se fait dans le téléphone) cherche les nombres, et on touche le bon. Le chiffre reste modifiable.
+var OCR_LIB="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js",ocrWorker=null;
+function ocrBoutonHtml(d){return /^(km|m)$/i.test(String(d.unite||"").trim())?'<button class="pbtn ocr-btn" onclick="ocrPhoto('+d.id+')" title="Lire l\'écran de la machine en photo">📷 Photo de l\'écran</button>':""}
+function ocrPhoto(id){
+  var i=document.createElement("input");i.type="file";i.accept="image/*";i.setAttribute("capture","environment");
+  i.onchange=function(){if(i.files&&i.files[0])ocrLire(i.files[0],id)};i.click();
+}
+function ocrFenetre(html){
+  var o=document.getElementById("ocrFen");
+  if(!o){o=document.createElement("div");o.id="ocrFen";o.className="modal-overlay";o.onclick=function(e){if(e.target===o)o.remove()};document.body.appendChild(o)}
+  o.innerHTML='<div class="modal ocr-modal">'+html+'</div>';return o;
+}
+function ocrCharger(){
+  if(window.Tesseract)return Promise.resolve();
+  return new Promise(function(ok,ko){var s=document.createElement("script");s.src=OCR_LIB;s.onload=ok;s.onerror=function(){ko(new Error("lecteur indisponible (pas de réseau ?)"))};document.head.appendChild(s)});
+}
+// image réduite, en gris, contraste poussé : les chiffres des écrans LCD ressortent mieux
+function ocrPreparer(img){
+  var k=Math.min(1,1600/Math.max(img.width,img.height)),W=Math.round(img.width*k),H=Math.round(img.height*k);
+  var cv=document.createElement("canvas");cv.width=W;cv.height=H;var g=cv.getContext("2d");g.drawImage(img,0,0,W,H);
+  var im=g.getImageData(0,0,W,H),p=im.data,min=255,max=0,i,v;
+  for(i=0;i<p.length;i+=4){v=.3*p[i]+.59*p[i+1]+.11*p[i+2];p[i]=v;if(v<min)min=v;if(v>max)max=v}
+  var e=Math.max(1,max-min);for(i=0;i<p.length;i+=4){v=Math.max(0,Math.min(255,(p[i]-min)*255/e));p[i]=p[i+1]=p[i+2]=v}
+  g.putImageData(im,0,0);return cv;
+}
+// nombres trouvés dans le texte lu → propositions converties dans l'unité du défi
+function ocrPropositions(txt,unite){
+  var u=String(unite||"").trim().toLowerCase(),vus={},out=[];
+  (String(txt).match(/\d[\d .,:]*\d|\d/g)||[]).forEach(function(brut){
+    var s=brut.trim();if(/:/.test(s))return; // un temps (mm:ss), pas une distance
+    var n;
+    if(/^\d{1,3}( \d{3})+$/.test(s))n=parseFloat(s.replace(/ /g,""));
+    else{s=s.replace(/ /g,"");if(/^\d+[.,]\d{1,3}$/.test(s))n=parseFloat(s.replace(",","."));else if(/^\d+$/.test(s))n=parseFloat(s);else return}
+    if(!(n>0))return;
+    var dec=/[.,]/.test(s),val,lib;
+    if(u==="km"){if(!dec&&n>=100){val=Math.round(n/100)/10;lib=dfsNum(n)+" m → "+dfsNum(val)+" km"}else if(n<100){val=Math.round(n*10)/10;lib=dfsNum(val)+" km"}else return}
+    else{if(dec&&n<100){val=Math.round(n*1000);lib=dfsNum(n)+" km → "+dfsNum(val)+" m"}else{val=Math.round(n);lib=dfsNum(val)+" m"}}
+    if(!(val>0)||vus[val])return;vus[val]=1;out.push({v:val,lib:lib,n:n});
+  });
+  // les grands nombres d'abord : la distance est en général le plus gros chiffre de l'écran
+  return out.sort(function(a,b){return b.n-a.n}).slice(0,8);
+}
+async function ocrLire(fic,id){
+  var d=dfsListe.filter(function(x){return x.id===id})[0];if(!d)return;
+  var url=URL.createObjectURL(fic);
+  ocrFenetre('<h3>📷 Lecture de l\'écran…</h3><img class="ocr-img" src="'+url+'" alt=""><p class="note ocr-etat" id="ocrEtat">Préparation du lecteur (la première fois, quelques secondes)…</p>');
+  try{
+    var img=await new Promise(function(ok,ko){var i=new Image();i.onload=function(){ok(i)};i.onerror=function(){ko(new Error("photo illisible"))};i.src=url});
+    await ocrCharger();
+    var et=document.getElementById("ocrEtat");if(et)et.textContent="Je cherche les chiffres…";
+    if(!ocrWorker){ocrWorker=await Tesseract.createWorker("eng");await ocrWorker.setParameters({tessedit_char_whitelist:"0123456789.,: kmKM"})}
+    var cv=ocrPreparer(img),r=await ocrWorker.recognize(cv),props=ocrPropositions(r.data.text,d.unite);
+    if(!props.length){ // écran clair sur fond sombre : on retente en négatif
+      var g=cv.getContext("2d"),im=g.getImageData(0,0,cv.width,cv.height),p=im.data;for(var i=0;i<p.length;i+=4){p[i]=p[i+1]=p[i+2]=255-p[i]}g.putImageData(im,0,0);
+      r=await ocrWorker.recognize(cv);props=ocrPropositions(r.data.text,d.unite);
+    }
+    if(!document.getElementById("ocrFen"))return;
+    ocrFenetre('<h3>📷 Touche la distance</h3><img class="ocr-img" src="'+url+'" alt="">'
+      +(props.length?'<div class="ocr-choix">'+props.map(function(o){return '<button class="pbtn" onclick="ocrChoisir('+o.v+')">'+o.lib+'</button>'}).join("")+'</div><p class="note">Le chiffre ira dans la case : tu pourras le corriger avant d\'appuyer sur « Ajouter ».</p>'
+        :'<p class="note">Je n\'ai pas réussi à lire de distance 😕 Reprends la photo de plus près, bien en face, sans reflet. Sinon, tape le chiffre à la main.</p>')
+      +'<div class="prow"><button class="pbtn" onclick="document.getElementById(\'ocrFen\').remove();ocrPhoto('+id+')">🔁 Reprendre la photo</button><button class="pbtn" onclick="document.getElementById(\'ocrFen\').remove()">Fermer</button></div>');
+  }catch(e){ocrFenetre('<h3>📷 Lecture impossible</h3><p class="note">'+dfsEsc(e.message||String(e))+'. Tape le chiffre à la main.</p><div class="prow"><button class="pbtn" onclick="document.getElementById(\'ocrFen\').remove()">Fermer</button></div>')}
+}
+function ocrChoisir(v){
+  var f=document.getElementById("ocrFen");if(f)f.remove();
+  var i=document.getElementById("dfsVal");if(!i)return;i.value=String(v);i.focus();i.scrollIntoView({block:"center",behavior:"smooth"});
+  showToast("✅ "+dfsNum(v)+" dans la case : vérifie, puis « Ajouter »","success");
+}
+
+// ===== « MON ANNÉE » EN HISTOIRE (écrans qui défilent, comme une story, puis la carte à partager) =====
+function anneeSerie(pid,an){
+  var sem={};dfsContrib.forEach(function(x){if(x.pompier_id!==pid||x.date.slice(0,4)!==String(an))return;var d=new Date(x.date+"T12:00:00");d.setDate(d.getDate()-((d.getDay()+6)%7));sem[dfsIso(d)]=1});
+  var l=Object.keys(sem).sort(),best=0,cur=0,prev=null;
+  l.forEach(function(k){var t=new Date(k+"T12:00:00");cur=prev&&Math.round((t-prev)/864e5)===7?cur+1:1;if(cur>best)best=cur;prev=t});return best;
+}
+function anneeRang(pid,an,unite){
+  var par={};dfsContrib.forEach(function(x){if(x.date.slice(0,4)!==String(an)||EXCLUS_TITRES.indexOf(x.pompier_id)!==-1)return;var d=dfsListe.filter(function(z){return z.id===x.defi_id})[0];if(!d||d.unite!==unite)return;par[x.pompier_id]=(par[x.pompier_id]||0)+Number(x.valeur||0)});
+  var l=Object.keys(par).sort(function(a,b){return par[b]-par[a]});return {rang:l.indexOf(String(pid))+1,sur:l.length};
+}
+var annSt=null;
+async function anneeStory(pid,an){
+  var p=data.find(function(x){return x.id===pid});if(!p)return;
+  if(!dfsCharge)await chargerDefis(true);
+  var A=monAnnee(p,an),cles=Object.keys(A.parUnite).sort(function(a,b){return A.parUnite[b]-A.parUnite[a]}),u0=cles[0];
+  var jours={};dfsContrib.forEach(function(x){if(x.pompier_id===pid&&x.date.slice(0,4)===String(an))jours[x.date]=1});var nj=Object.keys(jours).length;
+  var serie=anneeSerie(pid,an),R=u0?anneeRang(pid,an,u0):{rang:0,sur:0},niv=getNiveauGlobal(p),c=COULEURS_NIVEAU[niv];
+  var img=function(n){return '<img class="ann-img" src="img/mascotte/grand/sergent-'+n+'.webp" alt="">'};
+  var S=[];
+  S.push(img(A.seances?"fete":"fier")+'<small>Ton année '+an+'</small><b class="ann-xl">'+dfsEsc(p.prenom)+'</b><p>On fait le point ? 🎬</p>');
+  if(u0)S.push('<small>Au compteur des défis du centre</small><b class="ann-xxl">'+dfsNum(A.parUnite[u0])+'</b><b class="ann-u">'+dfsEsc(u0)+'</b>'
+    +(cles.length>1?'<p>et aussi '+cles.slice(1).map(function(u){return dfsNum(A.parUnite[u])+' '+dfsEsc(u)}).join(" · ")+'</p>':'<p>pour l\'équipe, rien que ça.</p>'));
+  else S.push('<small>Cette année</small><b class="ann-xl">Pas encore de séance notée</b><p>L\'année prochaine, le Sergent-Chef t\'attend de pied ferme 😉</p>');
+  if(A.seances)S.push('<small>Ta régularité</small><b class="ann-xxl">'+nj+'</b><b class="ann-u">jour'+(nj>1?'s':'')+' d\'entraînement</b>'
+    +(serie>=2?'<p>🔥 Meilleure série : <b>'+serie+' semaines de suite</b></p>':'')+(A.meilleurMois?'<p>📅 Ton mois le plus actif : <b>'+A.meilleurMois+'</b></p>':''));
+  if(A.record)S.push('<small>Ton record de l\'année</small><b class="ann-xxl">'+dfsNum(A.record.x.valeur)+'</b><b class="ann-u">'+dfsEsc(A.record.d.unite)+' d\'un coup</b><p>'+new Date(A.record.x.date+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+' · '+dfsEsc(A.record.d.titre.replace(/ — .*/,""))+'</p>');
+  if(A.defis.length)S.push('<small>Tes défis</small><b class="ann-xl">'+A.defis.length+' défi'+(A.defis.length>1?'s':'')+'</b><div class="ann-defis">'+A.defis.map(function(d){return '<span>'+iconeDefi(d)+' '+dfsEsc(d.titre)+'</span>'}).join("")+'</div>'
+    +(R.rang&&R.rang<=5?'<p>🏅 <b>'+(R.rang===1?'N° 1':R.rang+'e')+' du centre</b> en '+dfsEsc(u0)+' sur '+R.sur+' participants</p>':R.sur?'<p>Tu fais partie des <b>'+R.sur+'</b> qui ont fait bouger le centre 💪</p>':''));
+  S.push(img(A.seances>=20?"fete":"fier")+'<small>Le mot du Sergent-Chef</small><b class="ann-l">« '+(A.seances>=20?"Une année de machine. Respect.":A.seances?"Bien. L'année prochaine, on double.":"L'année prochaine, je t'attends.")+' »</b>'
+    +(c&&niv!=="?"?'<p>🚦 Ton niveau ICP : <b style="color:'+c.hex+'">'+c.txt+'</b></p>':'')
+    +'<div class="ann-fin"><button class="pbtn pri" onclick="event.stopPropagation();carteAnnee('+pid+','+an+')">🖼️ Ma carte à partager</button><button class="pbtn" onclick="event.stopPropagation();anneeFermer()">Fermer</button></div>');
+  var o=document.createElement("div");o.id="annStory";o.className="ann-ov";
+  o.innerHTML='<div class="ann-barres">'+S.map(function(){return '<i><b></b></i>'}).join("")+'</div><button class="ann-x" onclick="event.stopPropagation();anneeFermer()">✕</button><div class="ann-zone"></div>';
+  document.body.appendChild(o);annSt={S:S,i:-1,t:null};
+  o.onclick=function(e){var x=e.clientX/window.innerWidth;anneeAller(annSt.i+(x<.3?-1:1))};
+  anneeAller(0);
+}
+function anneeAller(i){
+  var o=document.getElementById("annStory");if(!o||!annSt)return;i=Math.max(0,i);if(i>=annSt.S.length)return;
+  annSt.i=i;clearTimeout(annSt.t);
+  o.querySelector(".ann-zone").innerHTML='<div class="ann-slide">'+annSt.S[i]+'</div>';
+  o.querySelectorAll(".ann-barres i").forEach(function(b,k){b.className=k<i?"fait":k===i?"en":""});
+  if(i===2&&!MOUVEMENT_REDUIT)try{confettis()}catch(e){}
+  if(i<annSt.S.length-1)annSt.t=setTimeout(function(){anneeAller(i+1)},5000);
+}
+function anneeFermer(){var o=document.getElementById("annStory");if(o)o.remove();if(annSt)clearTimeout(annSt.t);annSt=null}
 // ===== « MON ANNÉE » (carte à partager, de décembre à fin janvier ; l'admin la voit toute l'année) =====
 function monAnnee(p,an){
   var deb=an+"-01-01",fin=an+"-12-31",mes=dfsContrib.filter(function(x){return x.pompier_id===p.id&&x.date>=deb&&x.date<=fin});
@@ -4902,7 +5092,7 @@ function monAnnee(p,an){
 function boutonAnneeHtml(p){
   var t=new Date(),m=t.getMonth();if(!isAdmin&&!(m===11||m===0))return "";
   var an=m===0?t.getFullYear()-1:t.getFullYear();
-  return '<button class="btn btn-sm btn-annee" onclick="carteAnnee('+p.id+','+an+')">🎁 Mon année '+an+' (carte à partager)</button>';
+  return '<button class="btn btn-sm btn-annee" onclick="anneeStory('+p.id+','+an+')">🎁 Mon année '+an+' (carte à partager)</button>';
 }
 async function carteAnnee(pid,an){
   var p=data.find(function(x){return x.id===pid});if(!p)return;
@@ -7576,7 +7766,7 @@ async function chargerDefis(force){
     dfsContrib=b.data||[];
     await chargerBravos();
     await chargerPannes();
-    await chargerDuels();await chargerPhotosSeances();
+    await chargerDuels();await chargerPhotosSeances();await chargerPresence();
     if(!casesChargees)chargerCases();
   }catch(e){
     dfsErreur=/defis/i.test(e.message||"")
@@ -7861,9 +8051,9 @@ function dfsCarte(d){
       +(titreHumour(d,maPart?maPart.v:0,moi.id)?'<div class="titre-moi">Ton grade : <b>'+titreHumour(d,maPart?maPart.v:0,moi.id)+'</b></div>':'')
       +'<div class="dfs-moi"><div class="dfs-mv"><b>'+dfsNum(maPart?maPart.v:0)+'</b><em>'+dfsEsc(d.unite)+'</em></div>'
       +'<div class="dfs-add"><input type="number" id="dfsVal" step="'+t.pas+'" min="0" placeholder="+ '+t.pas+'" inputmode="decimal">'
-      +'<button class="pbtn pri" onclick="dfsAjouter('+d.id+')">Ajouter</button></div></div>'
+      +'<button class="pbtn pri" onclick="dfsAjouter('+d.id+')">Ajouter</button>'+ocrBoutonHtml(d)+'</div></div>'
       +'<p class="note">Tu ajoutes ce que tu viens de faire : ça s\'additionne à ta part et au total du centre.</p>'
-      +dfsRecordHtml(d,moi.id)+dfsMesLignes(d,moi)
+      +dfsRecordHtml(d,moi.id)+dfsMesLignes(d,moi)+presenceBlocHtml()
       +'<div class="prow" style="margin-top:10px"><button class="pbtn" onclick="dfsCarteBilan('+d.id+')">🖼️ Ma carte du défi (à partager)</button></div></div>';
   }
   if(moi&&!dfsAVenir(d)&&!(d.actif&&d.fin>=dfsIso(new Date()))){var MB=dfsMonBilan(d,moi.id);
