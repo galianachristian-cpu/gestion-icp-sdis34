@@ -1237,7 +1237,7 @@ body.tv-on.tv-souris-cachee,body.tv-on.tv-souris-cachee *{cursor:none!important}
 .cer-m{width:22vw;max-width:40vh;animation:cerMonte 1s cubic-bezier(.2,1.4,.4,1) both}.cer-m.m1{animation-delay:.4s}.cer-m.m2{animation-delay:.8s}.cer-m.m0{animation-delay:1.3s}
 @keyframes cerMonte{from{opacity:0;transform:translateY(8vh)}to{opacity:1;transform:none}}
 .cer-av .avatar-mini{width:13vh!important;height:13vh!important;font-size:5vh!important;border-width:.5vh!important;margin:0 auto}
-.cer-n{font-family:var(--titre);font-size:4.6vh;margin-top:1vh}.cer-s{font-size:2.4vh;color:var(--muted)}
+.cer-n{font-family:var(--titre);font-size:4.6vh;margin-top:1vh}.cer-v{font-family:var(--titre);font-size:3.4vh;color:#fbbf24;font-weight:400}.cer-s{font-size:2.4vh;color:var(--muted)}
 .cer-marche{margin-top:1.2vh;border-radius:2vh 2vh 0 0;background:linear-gradient(180deg,#fbbf24,#b45309);display:flex;align-items:flex-start;justify-content:center;padding-top:1.5vh}
 .cer-m.m1 .cer-marche{background:linear-gradient(180deg,#e5e7eb,#6b7280)}.cer-m.m2 .cer-marche{background:linear-gradient(180deg,#f59e0b,#78350f)}
 .cer-marche .medaille{width:8vh;height:8vh}
@@ -3774,7 +3774,7 @@ function gardeTerminer(){
 
 
 // ===== CÉRÉMONIE DE FIN DE DÉFI (mode TV) : les 4 jours qui suivent la fin d'un défi, toutes les 15 min, 45 s de fête =====
-// Podium des plus réguliers sur tout le défi (jours d'activité, puis total), total du centre, participants, défi suivant.
+// Podium au total sur tout le défi (km, reps… puis jours d'activité en cas d'égalité), total du centre, participants, défi suivant.
 var cerDerniere=0,cerT=null;
 function cerDefi(){
   var t=dfsIso(new Date()),lim=new Date();lim.setDate(lim.getDate()-4);var l=dfsIso(lim);
@@ -3783,7 +3783,7 @@ function cerDefi(){
 function cerPodium(d){
   var par={};dfsContrib.forEach(function(x){if(x.defi_id!==d.id||EXCLUS_TITRES.indexOf(x.pompier_id)!==-1)return;
     var p=par[x.pompier_id]||(par[x.pompier_id]={pid:x.pompier_id,jours:{},v:0});p.jours[x.date]=1;p.v+=Number(x.valeur||0)});
-  return Object.keys(par).map(function(k){var p=par[k];return {pid:p.pid,jours:Object.keys(p.jours).length,v:p.v}}).sort(function(a,b){return (b.jours-a.jours)||(b.v-a.v)}).slice(0,3);
+  return Object.keys(par).map(function(k){var p=par[k];return {pid:p.pid,jours:Object.keys(p.jours).length,v:p.v}}).sort(function(a,b){return (b.v-a.v)||(b.jours-a.jours)}).slice(0,3);
 }
 function ceremonieTic(force){
   if(!document.body.classList.contains("tv-on")||tvEstNuit()||(typeof GARDE!=="undefined"&&GARDE.on)||(typeof rameCadre!=="undefined"&&rameCadre)||document.getElementById("tvCeremonie"))return;
@@ -3798,7 +3798,7 @@ function ceremonieAfficher(d){
   el.innerHTML='<div class="cer"><div class="cer-t"><small>🏆 Défi terminé</small><b>'+dfsEsc(d.titre)+'</b></div>'
     +'<div class="cer-chif"><b>'+dfsNum(S.total)+'</b><em>/ '+dfsNum(d.objectif)+' '+u+'</em><span class="'+(S.atteint?'ok':'')+'">'+(S.atteint?'✅ '+pct+' % : objectif atteint !':pct+' % de l\'objectif')+'</span></div>'
     +'<div class="cer-pod">'+ordre.map(function(i){var c=pod[i];if(!c)return '<div class="cer-m vide"></div>';
-      return '<div class="cer-m m'+i+'"><div class="cer-av">'+avatarMini(c.pid,initialesDe(c.pid))+'</div><div class="cer-n">'+dfsEsc(dfsNom(c.pid).split(" ")[0])+'</div><div class="cer-s">'+c.jours+' j · '+dfsNum(c.v)+' '+u+'</div>'
+      return '<div class="cer-m m'+i+'"><div class="cer-av">'+avatarMini(c.pid,initialesDe(c.pid))+'</div><div class="cer-n">'+dfsEsc(dfsNom(c.pid).split(" ")[0])+'</div><div class="cer-s"><b class="cer-v">'+dfsNum(c.v)+' '+u+'</b> · '+c.jours+' j</div>'
         +'<div class="cer-marche" style="height:'+haut[i]/12+'vh">'+MEDAILLES[i]+'</div></div>'}).join("")+'</div>'
     +'<div class="cer-pied">👥 '+S.classement.length+' participant'+(S.classement.length>1?'s':'')+' · merci à tout le centre !'
     +(suiv?'<br><span class="cer-suiv">➡️ Prochain défi : <b>'+dfsEsc(suiv.titre)+'</b>'+(dfsAVenir(suiv)?' · départ le '+new Date(suiv.debut+"T00:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"}):' · c\'est parti !')+'</span>':'')+'</div></div>';
