@@ -401,6 +401,12 @@ body.tv-on{overflow:hidden}
 .tv-jauge .bdf-jauge{height:16px}
 .tv-rythme{font-size:3vh;font-weight:700;margin-top:1.4vh}.tv-rythme .ok{color:var(--success)}.tv-rythme .ko{color:var(--warning)}
 .tv-defi .etape-noel{font-size:2.4vh;padding:.6vh 1.2vw;margin-top:1.4vh}
+/* Défi de Noël sur la télé : la scène prend toute la place libre, le compteur se résume à sa ligne du haut */
+#modeTV .tv-defi.tv-ng{justify-content:flex-start}
+#modeTV .tv-ng .noel-scene{aspect-ratio:auto;flex:1 1 0;min-height:40vh;margin:1vh 0}
+#modeTV .tv-ng .dfs-cr .cr-l,#modeTV .tv-ng .dfs-cr .cr-sgt{display:none}
+#modeTV .tv-ng .dfs-cr{margin-top:1vh;padding:1.2vh 1.4vw}
+#modeTV .tv-ng .tv-chiffres{margin-top:1vh}#modeTV .tv-ng .tv-chiffres b{font-size:10vh}#modeTV .tv-ng .tv-chiffres .pct{font-size:7vh}#modeTV .tv-ng .tv-rythme{margin-top:.6vh}#modeTV .tv-ng .tv-humour{margin-top:.8vh}#modeTV .tv-ng .etape-noel{margin-top:.8vh}
 .tv-humour{font-size:2.6vh;font-style:italic;margin-top:1.4vh;opacity:.92}
 .tv-reco{font-size:2.4vh;margin-top:1.4vh;color:var(--accent)}
 .tv-carte{background:var(--surface);border:1px solid var(--border);border-radius:2vh;padding:2vh 1.4vw}
@@ -795,7 +801,7 @@ input:focus,select:focus{outline:none;border-color:var(--primary)}
 .form-row{margin-bottom:12px}
 .form-row label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
 textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:12px;border-radius:8px;font-family:monospace;font-size:12px}
-.ergo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.ergo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
 .ergo-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px}
 .ergo-card h4{color:var(--accent);font-size:14px;margin-bottom:8px}
 .ergo-card table{font-size:11px}
@@ -1221,6 +1227,81 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 .tv-duo-t{min-width:0}.tv-duo-t>.tv{height:auto;min-height:0;display:revert}.tv-duo-t>.dfs-cr.tv{display:block}.tv-duo-t .tv-rythme{margin-top:0;font-size:2.6vh}
 .noel-tv{aspect-ratio:auto;height:30vh;flex-shrink:0;border-radius:2.4vh;margin:1.6vh 0 1vh}
 #tvRame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9600;background:#000}
+.carte-choix{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}.cc-boite{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px;max-width:340px;width:100%;display:flex;flex-direction:column;gap:10px;text-align:center}.cc-boite b{font-size:18px}.cc-boite p{margin:0;color:var(--muted)}.cc-boite .lien{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit}
+/* Qui est à la salle ? */
+.sal-bloc{display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px 12px;border:1px solid var(--border);border-radius:14px;background:var(--surface2)}
+.sal-bloc.on{border-color:#16a34a;background:rgba(22,163,74,.12)}
+.sal-l{flex:1;min-width:0}.sal-l b{display:block;font-size:14px}.sal-l b small{font-weight:600;color:var(--muted)}.sal-l>small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.sal-qui{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px}.sal-p{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700}.sal-p small{color:var(--muted);font-weight:500}
+.sal-p .avatar-mini{width:22px!important;height:22px!important;font-size:9px!important}
+.sal-tv{border-color:rgba(22,163,74,.7)!important;box-shadow:0 0 2vh rgba(22,163,74,.3)}
+/* Photo de l'écran */
+#tab-defis .dfs-add{flex-wrap:wrap}#tab-defis .dfs-add .ocr-btn{flex:1 0 100%;white-space:nowrap}
+.sal-bloc .pbtn,.ocr-modal .pbtn,.ann-fin .pbtn{padding:10px 15px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.sal-bloc .pbtn.pri,.ann-fin .pbtn.pri{background:linear-gradient(135deg,#ef4444,#ea580c);border-color:transparent;color:#fff}
+.ocr-modal .prow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.ocr-modal h3{margin-bottom:4px}
+.ocr-modal{max-width:440px}.ocr-img{display:block;width:100%;max-height:38vh;object-fit:contain;border-radius:12px;background:#000;margin:8px 0}
+.ocr-choix{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.ocr-choix .pbtn{font-size:16px;font-weight:800}
+/* Mon année en histoire */
+.ann-ov{position:fixed;inset:0;z-index:9800;background:radial-gradient(ellipse at 50% 0%,rgba(234,88,12,.45),transparent 60%),linear-gradient(160deg,#7c2d12,#1c1917 55%,#0c0a09);color:#fafaf9;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none}
+.ann-barres{display:flex;gap:4px;padding:calc(10px + env(safe-area-inset-top)) 12px 0}.ann-barres i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.25);overflow:hidden}
+.ann-barres i b{display:block;height:100%;width:0;background:#fbbf24}.ann-barres i.fait b{width:100%}.ann-barres i.en b{animation:annBarre 5s linear forwards}
+@keyframes annBarre{to{width:100%}}
+.ann-x{position:absolute;top:calc(20px + env(safe-area-inset-top));right:12px;border:0;background:rgba(0,0,0,.3);color:#fff;width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer}
+.ann-zone{flex:1;display:flex;align-items:center;justify-content:center;padding:20px}
+.ann-slide{text-align:center;max-width:520px;animation:annIn .6s ease both}
+@keyframes annIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.ann-slide small{display:block;color:#fbbf24;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+.ann-xxl{display:block;font-family:var(--titre);font-size:min(30vw,150px);line-height:1;color:#fbbf24;margin-top:10px}
+.ann-xl{display:block;font-family:var(--titre);font-size:min(13vw,60px);line-height:1.05;margin-top:10px}
+.ann-l{display:block;font-family:var(--titre);font-size:min(8vw,36px);line-height:1.15;margin-top:10px}
+.ann-u{display:block;font-family:var(--titre);font-size:min(7vw,32px);margin-top:4px}
+.ann-slide p{margin-top:16px;font-size:16px;color:#e7e5e4;line-height:1.45}
+.ann-img{width:min(48vw,220px);height:auto;margin-bottom:10px}
+.ann-defis{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}.ann-defis img,.ann-defis svg{height:24px!important;width:auto!important;vertical-align:-6px;margin-right:4px}.ann-defis span{display:inline-flex;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:6px 12px;font-weight:700;font-size:14px}
+.ann-fin{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+#tvCeremonie{position:fixed;inset:0;z-index:9650;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 20%,rgba(251,191,36,.35),transparent 60%),#0c0a09}
+#tvCeremonie .cer{animation:cerIn .6s ease both}
+#tvCeremonie.fin .cer{opacity:0;transition:opacity .5s}
+@keyframes cerIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+body.tv-on.tv-souris-cachee,body.tv-on.tv-souris-cachee *{cursor:none!important}
+.cer{width:min(92vw,170vh);text-align:center;color:var(--text)}
+.cer-t small{display:block;font-size:3vh;color:#fbbf24;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.cer-t b{display:block;font-family:var(--titre);font-size:7.5vh;line-height:1.05;margin-top:.6vh}
+.cer-chif{display:flex;align-items:baseline;justify-content:center;gap:1.4vw;margin-top:1.6vh}
+.cer-chif b{font-family:var(--titre);font-size:13vh;line-height:1;color:#fbbf24}.cer-chif em{font-style:normal;font-size:4vh;color:var(--muted)}
+.cer-chif span{font-family:var(--titre);font-size:4vh;margin-left:1.4vw}.cer-chif span.ok{color:#4ade80}
+.cer-pod{display:flex;align-items:flex-end;justify-content:center;gap:2vw;margin-top:3vh}
+.cer-m{width:22vw;max-width:40vh;animation:cerMonte 1s cubic-bezier(.2,1.4,.4,1) both}.cer-m.m1{animation-delay:.4s}.cer-m.m2{animation-delay:.8s}.cer-m.m0{animation-delay:1.3s}
+@keyframes cerMonte{from{opacity:0;transform:translateY(8vh)}to{opacity:1;transform:none}}
+.cer-av .avatar-mini{width:13vh!important;height:13vh!important;font-size:5vh!important;border-width:.5vh!important;margin:0 auto}
+.cer-n{font-family:var(--titre);font-size:4.6vh;margin-top:1vh}.cer-v{font-family:var(--titre);font-size:3.4vh;color:#fbbf24;font-weight:400}.cer-s{font-size:2.4vh;color:var(--muted)}
+.cer-marche{margin-top:1.2vh;border-radius:2vh 2vh 0 0;background:linear-gradient(180deg,#fbbf24,#b45309);display:flex;align-items:flex-start;justify-content:center;padding-top:1.5vh}
+.cer-m.m1 .cer-marche{background:linear-gradient(180deg,#e5e7eb,#6b7280)}.cer-m.m2 .cer-marche{background:linear-gradient(180deg,#f59e0b,#78350f)}
+.cer-marche .medaille{width:8vh;height:8vh}
+.cer-pied{margin-top:2.6vh;font-size:3vh}.cer-suiv{display:inline-block;margin-top:1.2vh;font-size:3.4vh;color:#fde68a}
+.tv-avent{border-color:rgba(251,191,36,.6)!important;background:linear-gradient(135deg,rgba(185,28,28,.35),rgba(21,128,61,.25))!important}.tv-av-l{display:flex;align-items:center;gap:1.2vw;font-size:2.4vh;line-height:1.35}.tv-av-em{font-size:6vh}
+.acc-notif{margin-top:10px;padding:12px 14px;border-radius:14px;border:1px solid rgba(239,68,68,.55);background:linear-gradient(135deg,rgba(239,68,68,.16),rgba(251,191,36,.08))}
+.acc-notif .an-t{font-family:var(--titre);font-size:18px;letter-spacing:.02em}.acc-notif p{margin:4px 0 6px;color:var(--muted);font-size:13.5px}
+.acc-notif ul{margin:0 0 10px;padding-left:4px;list-style:none;font-size:13.5px;line-height:1.6}
+.acc-notif .an-go{width:100%;background:linear-gradient(135deg,#ef4444,#ea580c);color:#fff;font-weight:800;font-size:15px;padding:12px;border:0;border-radius:12px}
+.acc-notif .an-ios{font-size:13.5px;line-height:1.45;background:rgba(0,0,0,.25);border-radius:10px;padding:8px 10px}
+.acc-notif .an-tard{display:block;margin:8px auto 0;background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:13px;cursor:pointer}
+.acc-notif small{display:block;text-align:center;color:var(--muted);font-size:11.5px;margin-top:4px}
+/* Télé de la salle : décor de Noël allégé (les halos et filtres animés ralentissent les petites télés) */
+body.tv-on .guirlande i{box-shadow:none!important;filter:none!important;animation:ampouleTV 1.6s ease-in-out infinite;will-change:opacity}
+@keyframes ampouleTV{0%,100%{opacity:1}50%{opacity:.35}}
+body.tv-on .neige i{display:none}
+#cardioEdit{flex-wrap:wrap;max-width:100%}#cardioEdit input{min-width:0}
+.filters select{max-width:100%}
+.ergo-card{overflow-x:auto;max-width:100%}
+@media (max-width:700px){
+.bdf.compact{padding:10px 12px}
+.bdf.compact .perso-zone,.bdf.compact .decor,.bdf.compact .bdf-humour,.bdf.compact .bdf-fil,.bdf.compact .etape-noel,.bdf.compact .dfs-bonus-l,.bdf.compact .bdf-sous,.bdf.compact .neige,.bdf.compact .j-bdec,.bdf.compact .j-lab,.bdf.compact .j-zl{display:none!important}
+.bdf.compact .bdf-jauge,.bdf.compact .bdf-jauge.avec-perso,.bdf.compact .bdf-jauge.avec-perso:has(.perso-arrivee){margin-top:8px;margin-bottom:0}
+.bdf.compact .bdf-chiffres{margin-top:4px}.bdf.compact .bdf-chiffres b{font-size:26px}
+.bdf.compact .bdf-bas{margin-top:8px}
+}
 </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.0/dist/umd/supabase.js"></script>
   <script src="trajets-fond.js"></script>
@@ -1408,7 +1489,7 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 <option value="tractions">🧗 Atelier : tractions</option>
 </select>
 <label class="case-terrain"><input type="checkbox" id="terrainAFaire" onchange="renderTerrain()"> À compléter seulement</label>
-<span id="terrainNavPompier" style="display:flex;gap:8px;align-items:center">
+<span id="terrainNavPompier" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:100%">
 <button class="btn btn-primary" onclick="terrainStep(-1)" aria-label="Pompier précédent">◀</button>
 <select id="terrainPompier" onchange="renderTerrain()" style="min-width:200px"></select>
 <button class="btn btn-primary" onclick="terrainStep(1)" aria-label="Pompier suivant">▶</button>
@@ -3103,7 +3184,9 @@ function renderBandeauDefi(){
     .map(function(x){return '<span>💪 '+dfsEsc(dfsNom(x.pompier_id).split(" ")[0])+' +'+dfsNum(x.valeur)+' '+dfsEsc(d.unite)+' · '+quandContrib(x)+'</span>'}).join("");
   var pod=avenir?[]:dfsPodium(d,0);
   if(pod.length)fil='<span>🏅 Le plus régulier cette semaine : <b>'+dfsEsc(dfsNom(pod[0].pid).split(" ")[0])+'</b> ('+pod[0].jours+' j)</span>'+fil;
-  el.innerHTML='<div class="bdf" style="--c:'+dfsEsc(d.couleur||"#ea580c")+'" onclick="if(!event.target.closest(\'.bdf-btn\'))switchTab(\'defis\')" title="Voir le défi">'
+  // sur téléphone, en dehors de l'accueil : bandeau compact (le contenu de l'onglet reste visible sans défiler)
+  var compact=typeof ongletCourant!=="undefined"&&ongletCourant!=="dashboard";
+  el.innerHTML='<div class="bdf'+(compact?' compact':'')+'" style="--c:'+dfsEsc(d.couleur||"#ea580c")+'" onclick="if(!event.target.closest(\'.bdf-btn\'))switchTab(\'defis\')" title="Voir le défi">'
     +(estNoel(d)?neigeHtml():'')+'<div class="bdf-haut"><span class="bdf-ic">'+iconeDefi(d)+'</span><div><div class="bdf-titre">'+dfsEsc(d.titre)+(estMovember(d)?MOUSTACHE:'')+'</div>'
     +'<div class="bdf-sous">Défi collectif du centre'+(S.classement.length?' · '+S.classement.length+' participant'+(S.classement.length>1?'s':''):'')+'</div></div>'
     +'<span class="bdf-pill">'+(avenir?'J-'+dfsJoursAvant(d)+' avant le départ':S.reste<=0?'dernier jour':'J-'+S.reste)+'</span></div>'
@@ -3147,6 +3230,7 @@ function qrSvg(t,cls){
 }
 var tvTimer=null,tvHorloge=null,tvVerrou=null,tvAuto=false,ajoutTraite=false;
 function ouvrirModeTV(){
+  try{arreterNeige()}catch(e){}
   var el=document.getElementById("modeTV");
   if(!el){el=document.createElement("div");el.id="modeTV";el.addEventListener("click",function(e){if(!e.target.closest(".tv-x"))tvPleinEcran()});document.body.appendChild(el);}
   el.classList.remove("hidden");document.body.classList.add("tv-on");
@@ -3157,7 +3241,8 @@ function ouvrirModeTV(){
   tvTimer=setInterval(function(){Promise.resolve(chargerDefis(true)).then(renderTV,renderTV)},30000);
   tvHorloge=setInterval(function(){var h=document.querySelector("#modeTV .tv-heure");if(h)h.textContent=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})},15000);
 }
-function fermerModeTV(){rameFermer();
+function fermerModeTV(){
+  setTimeout(function(){try{appliquerNoel()}catch(e){}},50);rameFermer();
   clearInterval(tvTimer);clearInterval(tvHorloge);
   var el=document.getElementById("modeTV");if(el){el.classList.add("hidden");el.innerHTML="";}
   if(radioAudio&&radioEtat!=='off'){var garde=radioVoulue();radioCouper();radioMemo(garde)}
@@ -3277,9 +3362,11 @@ async function afficheDuMois(){
 // ----- Le haut-parleur du Sergent-Chef -----
 var sgtFile=[],sgtOcc=false,sgtA=null,sgtGarde=null,radioVolTimer=null;
 function radioDucker(bas){
-  if(!radioAudio)return;clearInterval(radioVolTimer);var cible=bas?0.15:1;
+  if(!radioAudio)return;clearInterval(radioVolTimer);var cible=bas?0.15:radioCible();
   radioVolTimer=setInterval(function(){var v=radioAudio.volume,p=bas?-0.08:0.05;v=Math.max(0,Math.min(1,v+p));if((bas&&v<=cible)||(!bas&&v>=cible)){v=cible;clearInterval(radioVolTimer)}radioAudio.volume=v},40);
 }
+// Volume « normal » de la radio : pendant une Séance de garde, à fond pendant l'effort, plus bas pendant la récup et la pause
+function radioCible(){try{var S=GARDE.on&&GARDE.S;if(S&&!S.fini&&(S.phase==="recup"||S.pause))return 0.4}catch(e){}return 1}
 function tvSonPossible(){return document.body.classList.contains("tv-on")&&!tvEstNuit()}
 function sgtDire(seq){if(!tvSonPossible()||GARDE.on||!seq||sgtFile.length>3)return;sgtFile.push(seq);if(!sgtOcc)sgtSuivant()}
 // Lecture d'une annonce d'un seul tenant (Web Audio) : les morceaux (clairon, prénom, phrase) sont enchaînés sans coupure,
@@ -3460,7 +3547,11 @@ function fetesTvHtml(){
   if(M)h+='<div class="tv-carte tv-fete mois"><span class="tv-fete-ic">🏅</span><div><small>'+titreDuMois(M.pid)+' '+deMois(M.mois)+'</small><b>'+dfsEsc(dfsNom(M.pid))+'</b><em>'+M.jours+' jours d\'entraînement</em></div></div>';
   return h;
 }
-setInterval(function(){if(!document.body.classList.contains("tv-on"))return;tvNuitTic();sgtTic();chargerMeteo();radioVeille()},30000);
+// Souris cachée sur la télé : la flèche disparaît après 3 s sans bouger.
+var tvSourisT=null;
+function tvSouris(){document.body.classList.remove("tv-souris-cachee");clearTimeout(tvSourisT);tvSourisT=setTimeout(function(){document.body.classList.add("tv-souris-cachee")},3000)}
+["mousemove","mousedown","touchstart"].forEach(function(ev){document.addEventListener(ev,tvSouris,{passive:true})});tvSouris();
+setInterval(function(){if(!document.body.classList.contains("tv-on"))return;tvNuitTic();sgtTic();chargerMeteo();radioVeille();ceremonieTic();presenceTvTic()},30000);
 function radioVeille(){
   var garde=GARDE.voix&&!GARDE.voix.paused;if(sgtOcc||garde||tvEstNuit())return;
   if(radioAudio&&radioAudio.volume<0.99)radioDucker(false);
@@ -3474,6 +3565,11 @@ function tvAjuster(){
   });
 }
 window.addEventListener("resize",function(){if(document.body.classList.contains("tv-on"))tvAjuster()});
+// Case du jour du calendrier de l'Avent, en grand sur la télé de la salle (1er au 24 décembre)
+function aventTvHtml(){
+  var t=new Date();if(t.getMonth()!==11||t.getDate()>24||typeof AVENT==="undefined")return "";var j=t.getDate(),c=AVENT[j-1];
+  return '<div class="tv-carte tv-avent"><div class="tv-sec">🎁 Calendrier de l\'Avent · '+j+' décembre</div><div class="tv-av-l"><span class="tv-av-em">'+c[0]+'</span><span>'+dfsEsc(c[1])+'</span></div></div>';
+}
 function renderTV(){
   var el=document.getElementById("modeTV");if(!el||el.classList.contains("hidden"))return;
   var now=new Date(),d=dfsDefiDuBandeau();
@@ -3492,7 +3588,7 @@ function renderTV(){
   var rythme=avenir?dfsEsc(dfsTexteAnnonce(d)):S.atteint?'🎉 Objectif atteint ! Bravo à tout le centre !'
     :S.pct>=attendu?'<span class="ok">🔥 En avance sur le rythme</span>'
     :'<span class="ko">⏱️ Il faut '+dfsRythme(reste/jr,d.unite)+' '+dfsEsc(d.unite)+' par jour pour réussir</span>';
-  var gauche='<div class="tv-defi bdf" style="--c:'+dfsEsc(d.couleur||"#ea580c")+'">'+(estNoel(d)?neigeHtml():'')
+  var gauche='<div class="tv-defi bdf'+(estNoel(d)&&!avenir&&!MOUVEMENT_REDUIT?' tv-ng':'')+'" style="--c:'+dfsEsc(d.couleur||"#ea580c")+'">'+(estNoel(d)?neigeHtml():'')
     +'<div class="tv-titre"><span class="tv-ic">'+iconeDefi(d)+'</span><div><div>'+dfsEsc(d.titre)+(estMovember(d)?MOUSTACHE:'')+'</div>'
     +'<small>Défi collectif du centre · du '+deb.toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+' au '+new Date(d.fin+"T00:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+'</small></div>'
     +'<span class="tv-pill">'+(avenir?'J-'+dfsJoursAvant(d):S.reste<=0?'dernier jour':'J-'+S.reste)+'</span></div>'
@@ -3519,7 +3615,7 @@ function renderTV(){
   var hs=pannesOuvertes();
   if(hs.length)dernieres+='<div class="tv-carte tv-hs"><div class="tv-sec">⚠️ Hors service</div>'+hs.map(function(p){return '<div class="tv-l"><span class="n">🔧 '+dfsEsc(p.machine)+'</span><span class="v">'+(p.description?dfsEsc(p.description).slice(0,40):'en attente de réparation')+'</span></div>'}).join("")+'</div>';
   var qr='<div class="tv-qr">'+qrSvg(lienAjout())+'<div><b>Fini ta séance ?</b><span>Scanne avec ton téléphone<br>et ajoute ce que tu viens de faire.</span></div></div>';
-  el.innerHTML='<div class="tv">'+haut+'<div class="tv-corps"><div class="tv-g">'+gauche+'</div><div class="tv-d">'+fetesTvHtml()+podium+dernieres+seanceDuJourHtml()+qr+'</div></div></div>';
+  el.innerHTML='<div class="tv">'+haut+'<div class="tv-corps"><div class="tv-g">'+gauche+'</div><div class="tv-d">'+aventTvHtml()+fetesTvHtml()+salleTvHtml()+podium+dernieres+seanceDuJourHtml()+qr+'</div></div></div>';
   if(estNoel(d)&&!avenir)noelBrancher("tv",noelPct(d,S));
   tvAjuster();
 }
@@ -3580,6 +3676,7 @@ function gardeOuvrir(){
 }
 function gardeRegle(k,v){GARDE.R[k]=v;gardeSauver();gardeOuvrir()}
 function gardeFermer(){
+  if(GARDE.radioAuto){GARDE.radioAuto=false;radioCouper()}
   if(GARDE.Rsauve){GARDE.R=GARDE.Rsauve;GARDE.Rsauve=null}
   GARDE.on=false;clearInterval(GARDE.tic);clearInterval(GARDE.retour);GARDE.S=null;gardeTaire();
   var el=gardeEl();el.classList.add("hidden");el.innerHTML="";renderTV();
@@ -3640,6 +3737,7 @@ function gardeBulle(t){var b=document.getElementById("gdBulle");if(!b)return;b.t
 function gardePick(a){return a[Math.floor(Math.random()*a.length)]}
 // ----- déroulé -----
 function gardeDemarrer(){
+  GARDE.radioAuto=false;if(radioEtat==="off"&&!tvEstNuit()){GARDE.radioAuto=true;radioJouer()}
   gardeBip(1,0.01);var p=gardePlan();
   GARDE.S={P:p.P,rec:p.rec,tours:p.tours,i:0,phase:"effort",reste:p.P[0].d,total:p.P[0].d,pause:false,t0:Date.now(),fini:false};
   var R=GARDE.R;
@@ -3654,6 +3752,7 @@ function gardeDemarrer(){
   clearInterval(GARDE.tic);GARDE.tic=setInterval(gardeSeconde,1000);
 }
 function gardeEntrer(annonce){
+  if(!annonce)setTimeout(function(){radioDucker(false)},50);
   var S=GARDE.S,it=S.P[S.i],e=it.ex,rec=S.phase==="recup",$=function(i){return document.getElementById(i)};
   $("gdVid").src=gardeVid(e.k);
   $("gdEtape").textContent=rec?"Récupération · "+it.etape:it.etape;$("gdNom").textContent=e.n;$("gdAide").textContent=e.aide;
@@ -3694,7 +3793,7 @@ function gardeSuite(){
     annonce=[S.i===S.P.length-1?"dernier":"go-"+(1+Math.floor(Math.random()*3)),"s"+S.P[S.i].d]}
   gardeEntrer(annonce);
 }
-function gardePause(){var S=GARDE.S;if(!S||S.fini)return;S.pause=!S.pause;
+function gardePause(){var S=GARDE.S;if(!S||S.fini)return;S.pause=!S.pause;radioDucker(false);
   document.getElementById("gdPause").textContent=S.pause?"▶ Reprendre":"⏸ Pause";document.getElementById("gdScene").classList.toggle("pause",S.pause);
   document.getElementById("gdVoile").textContent=S.pause?"Pause":"Prochain exercice";var v=document.getElementById("gdVid");try{S.pause?v.pause():v.play()}catch(e){}}
 function gardeArreter(){if(confirm("Arrêter la séance ?"))gardeFermer()}
@@ -3711,6 +3810,42 @@ function gardeTerminer(){
   var n=60;clearInterval(GARDE.retour);GARDE.retour=setInterval(function(){n--;var r=document.getElementById("gdRetour");if(r)r.textContent="Retour au mode TV dans "+n+" s";if(n<=0)gardeFermer()},1000);
 }
 
+
+// ===== CÉRÉMONIE DE FIN DE DÉFI (mode TV) : les 4 jours qui suivent la fin d'un défi, toutes les 15 min, 45 s de fête =====
+// Podium au total sur tout le défi (km, reps… puis jours d'activité en cas d'égalité), total du centre, participants, défi suivant.
+var cerDerniere=0,cerT=null;
+function cerDefi(){
+  var t=dfsIso(new Date()),lim=new Date();lim.setDate(lim.getDate()-4);var l=dfsIso(lim);
+  return dfsListe.filter(function(d){return d.fin<t&&d.fin>=l&&dfsStats(d).contribs.length}).sort(function(a,b){return b.fin.localeCompare(a.fin)})[0]||null;
+}
+function cerPodium(d){
+  var par={};dfsContrib.forEach(function(x){if(x.defi_id!==d.id||EXCLUS_TITRES.indexOf(x.pompier_id)!==-1)return;
+    var p=par[x.pompier_id]||(par[x.pompier_id]={pid:x.pompier_id,jours:{},v:0});p.jours[x.date]=1;p.v+=Number(x.valeur||0)});
+  return Object.keys(par).map(function(k){var p=par[k];return {pid:p.pid,jours:Object.keys(p.jours).length,v:p.v}}).sort(function(a,b){return (b.v-a.v)||(b.jours-a.jours)}).slice(0,3);
+}
+function ceremonieTic(force){
+  if(!document.body.classList.contains("tv-on")||tvEstNuit()||(typeof GARDE!=="undefined"&&GARDE.on)||(typeof rameCadre!=="undefined"&&rameCadre)||document.getElementById("tvCeremonie"))return;
+  if(!force&&Date.now()-cerDerniere<15*60e3)return;
+  var d=cerDefi();if(!d)return;cerDerniere=Date.now();ceremonieAfficher(d);
+}
+function ceremonieAfficher(d){
+  var S=dfsStats(d),pod=cerPodium(d),pct=Math.round(100*S.total/Number(d.objectif)),u=dfsEsc(d.unite);
+  var suiv=dfsListe.filter(function(x){return x.id!==d.id&&x.debut>=d.fin&&x.fin>=dfsIso(new Date())}).sort(function(a,b){return a.debut.localeCompare(b.debut)})[0];
+  var ordre=[1,0,2],haut=[300,230,180];
+  var el=document.createElement("div");el.id="tvCeremonie";
+  el.innerHTML='<div class="cer"><div class="cer-t"><small>🏆 Défi terminé</small><b>'+dfsEsc(d.titre)+'</b></div>'
+    +'<div class="cer-chif"><b>'+dfsNum(S.total)+'</b><em>/ '+dfsNum(d.objectif)+' '+u+'</em><span class="'+(S.atteint?'ok':'')+'">'+(S.atteint?'✅ '+pct+' % : objectif atteint !':pct+' % de l\'objectif')+'</span></div>'
+    +'<div class="cer-pod">'+ordre.map(function(i){var c=pod[i];if(!c)return '<div class="cer-m vide"></div>';
+      return '<div class="cer-m m'+i+'"><div class="cer-av">'+avatarMini(c.pid,initialesDe(c.pid))+'</div><div class="cer-n">'+dfsEsc(dfsNom(c.pid).split(" ")[0])+'</div><div class="cer-s"><b class="cer-v">'+dfsNum(c.v)+' '+u+'</b> · '+c.jours+' j</div>'
+        +'<div class="cer-marche" style="height:'+haut[i]/12+'vh">'+MEDAILLES[i]+'</div></div>'}).join("")+'</div>'
+    +'<div class="cer-pied">👥 '+S.classement.length+' participant'+(S.classement.length>1?'s':'')+' · merci à tout le centre !'
+    +(suiv?'<br><span class="cer-suiv">➡️ Prochain défi : <b>'+dfsEsc(suiv.titre)+'</b>'+(dfsAVenir(suiv)?' · départ le '+new Date(suiv.debut+"T00:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"}):' · c\'est parti !')+'</span>':'')+'</div></div>';
+  document.body.appendChild(el);
+  try{confettis(estNoel(d)?"flocon":estMovember(d)?"moustache":null);setTimeout(function(){confettis(null)},2500)}catch(e){}
+  sgtDire(["clairon",S.atteint?"atteint-"+(1+hasard(2)):"general-"+(1+hasard(7))]);
+  clearTimeout(cerT);cerT=setTimeout(function(){el.classList.add("fin");setTimeout(function(){el.remove()},500)},45000);
+  el.onclick=function(){el.remove();clearTimeout(cerT)};
+}
 // ===== RAME EN DIRECT sur le mode TV : dès qu'un téléphone diffuse une séance de rameur/SkiErg, la télé l'affiche =====
 // Canal Supabase Realtime « rame-salle » (rien n'est enregistré). La scène est rame.html?ecran dans un cadre plein écran ;
 // à la fin (ou si la liaison est perdue), elle prévient la télé qui revient au défi.
@@ -4041,26 +4176,79 @@ function dfsMonBilan(d,pid){
   var rangReg=0;Lr.forEach(function(c,i){if(c.pid===pid)rangReg=i+1});
   return {S:S,v:v,seances:mes.length,jours:Object.keys(jours).length,rang:rang,rangReg:rangReg,participants:S.classement.length,part:S.total>0?Math.round(100*v/S.total):0};
 }
-async function dfsCarteBilan(id){
+// Carte du défi : on choisit d'abord la photo (profil, une photo du téléphone, ou aucune), puis on dessine selon le thème du défi
+function dfsCarteBilan(id){
   var d=dfsListe.filter(function(x){return x.id===id})[0],moi=dfsMoi();if(!d||!moi)return;
   var M=dfsMonBilan(d,moi.id);
   if(!M.seances){showToast("Fais d'abord une séance : ta carte se remplira toute seule 💪","info");return}
-  showToast("Création de ta carte…","info");
-  try{await document.fonts.load("700 40px Oswald");await document.fonts.load("600 24px Inter");}catch(e){}
-  var W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;var g=cv.getContext("2d");
-  var C=d.couleur||"#ea580c",AC="#fbbf24",TX="#fafaf9",MU="#d6d3d1";
+  var el=document.createElement("div");el.className="carte-choix";
+  el.innerHTML='<div class="cc-boite"><b>🖼️ Ta carte du défi</b><p>Tu veux une photo sur ta carte ?</p>'
+    +(PHOTOS[moi.id]?'<button class="btn" data-c="profil">👤 Ma photo de profil</button>':'')
+    +'<button class="btn" data-c="choisir">📷 Choisir une photo</button><button class="btn" data-c="sans">Sans photo</button><button class="lien" data-c="x">Annuler</button>'
+    +'<input type="file" accept="image/*" hidden></div>';
+  document.body.appendChild(el);var fin=function(){el.remove()},inp=el.querySelector("input");
+  var lancer=function(src){fin();(src?chargerImageCarte(src):Promise.resolve(null)).then(function(img){dfsCarteDessin(d,moi,M,img)})};
+  el.onclick=function(e){var c=e.target.dataset&&e.target.dataset.c;if(e.target===el||c==="x")return fin();
+    if(c==="profil")lancer(PHOTOS[moi.id]);if(c==="sans")lancer(null);if(c==="choisir")inp.click()};
+  inp.onchange=function(){var f=inp.files&&inp.files[0];if(!f)return;var u=URL.createObjectURL(f);lancer(u);setTimeout(function(){URL.revokeObjectURL(u)},60000)};
+}
+// photo ronde, cadrée au centre, bordure dorée
+function cartePhotoRonde(g,img,cx,cy,R,bord){
+  var s=Math.min(img.naturalWidth||img.width,img.naturalHeight||img.height),sx=((img.naturalWidth||img.width)-s)/2,sy=((img.naturalHeight||img.height)-s)/2;
+  g.save();g.beginPath();g.arc(cx,cy,R,0,7);g.clip();g.drawImage(img,sx,sy,s,s,cx-R,cy-R,2*R,2*R);g.restore();
+  g.strokeStyle=bord;g.lineWidth=10;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();
+}
+// décor selon le thème : Noël (nuit, aurore, neige, chalet), Movember (mer, vagues, phare), sinon le décor classique
+async function carteDecor(g,W,H,d,th,C){
+  var R=(function(){var x=7;return function(){x=(x*16807)%2147483647;return x/2147483647}})();
+  if(th==="noel"){
+    var gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,"#060b1f");gr.addColorStop(.55,"#173066");gr.addColorStop(1,"#5b7fc0");g.fillStyle=gr;g.fillRect(0,0,W,H);
+    g.save();g.globalCompositeOperation="lighter";[["rgba(60,255,170,",.10,0],["rgba(120,170,255,",.17,1.7],["rgba(170,110,255,",.06,3.1]].forEach(function(a){
+      for(var i=0;i<60;i++){var u=i/59,x=u*W,y=H*(a[1]+.05*Math.sin(u*5+a[2])),h=H*.16,lg=g.createLinearGradient(0,y,0,y+h);lg.addColorStop(0,a[0]+"0)");lg.addColorStop(.4,a[0]+(.16*(.5+.5*Math.sin(u*9+a[2])))+")");lg.addColorStop(1,a[0]+"0)");g.fillStyle=lg;g.fillRect(x,y,W/59+1,h)}});g.restore();
+    for(var i=0;i<130;i++){g.fillStyle="rgba(255,255,255,"+(.3+R()*.7)+")";g.beginPath();g.arc(R()*W,R()*H*.6,.6+R()*1.8,0,7);g.fill()}
+    g.fillStyle="#fffbe8";g.beginPath();g.arc(W-120,330,38,0,7);g.fill();
+    g.fillStyle="#eef4ff";g.beginPath();g.moveTo(0,H-48);g.bezierCurveTo(W*.3,H-70,W*.7,H-30,W,H-60);g.lineTo(W,H);g.lineTo(0,H);g.fill();
+    var sap=await chargerImageCarte("img/defis/sapins.webp"),mai=await chargerImageCarte("img/defis/maison.webp");
+    if(sap){g.drawImage(sap,10,H-170,130,130)}
+    if(mai){g.save();g.shadowColor="rgba(255,200,90,.9)";g.shadowBlur=24;g.drawImage(mai,W-175,H-150,150,120);g.restore()}
+    g.font="26px sans-serif";g.fillStyle="rgba(255,255,255,.8)";for(var k=0;k<36;k++){var fx=R()<.5?40+R()*70:W-110+R()*70;g.fillText("❄",fx,120+R()*(H-320))}
+    return {cadre:"rgba(255,255,255,.55)",ac:"#fde68a",bas:"#1e3a8a"};
+  }
+  if(th==="movember"){
+    var gm=g.createLinearGradient(0,0,0,H);gm.addColorStop(0,"#0b1d33");gm.addColorStop(.6,"#0f3b5f");gm.addColorStop(1,"#0a5a8a");g.fillStyle=gm;g.fillRect(0,0,W,H);
+    g.strokeStyle="rgba(255,255,255,.12)";g.lineWidth=3;for(var y=H*.7;y<H;y+=34){g.beginPath();for(var x=0;x<=W;x+=20)g.lineTo(x,y+8*Math.sin(x/60+y));g.stroke()}
+    var ph=await chargerImageCarte("img/defis/phare.webp"),mo=await chargerImageCarte("img/defis/moustache.webp");
+    if(ph)g.drawImage(ph,W-150,H-235,100,176);if(mo){g.globalAlpha=.18;g.drawImage(mo,W/2-300,40,600,240);g.globalAlpha=1}
+    return {cadre:"rgba(251,191,36,.55)",ac:"#fbbf24"};
+  }
   g.fillStyle="#0c0a09";g.fillRect(0,0,W,H);
   var rg=g.createRadialGradient(W/2,300,60,W/2,300,900);rg.addColorStop(0,C);rg.addColorStop(.55,"rgba(28,25,23,.95)");rg.addColorStop(1,"#0c0a09");
   g.globalAlpha=.85;g.fillStyle=rg;g.fillRect(0,0,W,H);g.globalAlpha=1;
-  g.strokeStyle="rgba(251,191,36,.55)";g.lineWidth=4;rectArrondi(g,30,30,W-60,H-60,44);g.stroke();
+  return {cadre:"rgba(251,191,36,.55)",ac:"#fbbf24"};
+}
+// image du personnage selon le thème (et selon qu'on soit homme ou femme)
+function carteMascotte(d,th,atteint,pid){
+  if(th==="noel")return atteint?"img/defis/traineau-chefs.webp":(sexeDe(pid)==="F"?"img/defis/sergente-merenoel.webp":"img/defis/sergent-perenoel.webp");
+  if(th==="movember")return "img/defis/rameur.webp";
+  return "img/mascotte/grand/sergent-"+(atteint?"fete":"fier")+".webp";
+}
+async function dfsCarteDessin(d,moi,M,photo){
+  showToast("Création de ta carte…","info");
+  try{await document.fonts.load("700 40px Oswald");await document.fonts.load("600 24px Inter");}catch(e){}
+  var W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;var g=cv.getContext("2d");
+  var C=d.couleur||"#ea580c",TX="#fafaf9",MU="#d6d3d1",TH=themeHumour(d);
+  var DC=await carteDecor(g,W,H,d,TH,C),AC=DC.ac;
+  g.strokeStyle=DC.cadre;g.lineWidth=4;rectArrondi(g,30,30,W-60,H-60,44);g.stroke();
   var fini=d.fin<dfsIso(new Date());
   g.textAlign="center";g.fillStyle=AC;g.font="600 34px Oswald, sans-serif";g.letterSpacing="6px";
   g.fillText(fini?"DÉFI TERMINÉ":"DÉFI EN COURS",W/2,104);g.letterSpacing="0px";
   g.fillStyle=TX;g.font="700 62px Oswald, sans-serif";
   var tl=lignesTexte(g,d.titre.toUpperCase(),W-160).slice(0,2);tl.forEach(function(l,i){g.fillText(l,W/2,178+i*68)});
   var y0=178+tl.length*68;
-  var img=await chargerImageCarte("img/mascotte/grand/sergent-"+(M.S.atteint?"fete":"fier")+".webp");
-  if(img){var T=430;g.drawImage(img,W/2-T/2,y0-10,T,T);}
+  var img=await chargerImageCarte(carteMascotte(d,TH,M.S.atteint,moi.id));
+  var dessinePerso=function(im,cx,top,T){var r=im.naturalWidth/im.naturalHeight,w=r>=1?T:T*r,h=r>=1?T/r:T;g.drawImage(im,cx-w/2,top+(T-h)-20,w,h)};
+  if(photo){cartePhotoRonde(g,photo,W/2-70,y0+200,190,AC);if(img)dessinePerso(img,W/2+210,y0+150,260)}
+  else if(img)dessinePerso(img,W/2,y0-10,430);
   var y=y0+440;
   g.fillStyle=TX;g.font="700 58px Oswald, sans-serif";g.fillText((moi.prenom+" "+moi.nom).toUpperCase(),W/2,y);
   var th=themeHumour(d),titre=titreHumour(d,M.v,moi.id);
@@ -4076,14 +4264,17 @@ async function dfsCarteBilan(id){
     g.fillStyle="rgba(255,255,255,.08)";rectArrondi(g,x,y,cw,150,24);g.fill();g.strokeStyle="rgba(255,255,255,.18)";g.lineWidth=2;g.stroke();
     g.fillStyle=TX;g.font="700 56px Oswald, sans-serif";g.fillText(c[0],x+cw/2,y+72);
     g.fillStyle=MU;g.font="500 22px Inter, sans-serif";lignesTexte(g,c[1],cw-20).forEach(function(l,k){g.fillText(l,x+cw/2,y+106+k*26)});});
-  y+=196;
+  y+=172;
+  // ses badges (jusqu'à 4), entre les cases et la jauge
+  try{var bg=badgesDefis({id:moi.id}).slice(-4);if(bg.length){g.font="600 22px Inter, sans-serif";var tx=bg.join("   ·   ");while(g.measureText(tx).width>W-260&&bg.length>1){bg.shift();tx=bg.join("   ·   ")}
+    var bw=g.measureText(tx).width+48;g.fillStyle="rgba(0,0,0,.35)";rectArrondi(g,W/2-bw/2,y,bw,44,22);g.fill();g.fillStyle=AC;g.fillText(tx,W/2,y+30);y+=66}}catch(e){}
   // jauge du centre
-  var jw=W-200,pc=Math.min(1,M.S.total/Number(d.objectif));
+  var jw=W-200-(TH?60:0),pc=Math.min(1,M.S.total/Number(d.objectif));
   g.fillStyle="rgba(255,255,255,.12)";rectArrondi(g,100,y,jw,26,13);g.fill();
   var gr=g.createLinearGradient(100,0,100+jw,0);gr.addColorStop(0,C);gr.addColorStop(1,AC);g.fillStyle=gr;rectArrondi(g,100,y,Math.max(26,jw*pc),26,13);g.fill();
   g.fillStyle=TX;g.font="600 30px Inter, sans-serif";
   g.fillText("Le centre : "+dfsNum(M.S.total)+" / "+dfsNum(d.objectif)+" "+d.unite+(M.S.atteint?"  ·  objectif atteint 🎉":""),W/2,y+72);
-  g.fillStyle=MU;g.font="500 24px Inter, sans-serif";g.fillText(M.participants+" participant"+(M.participants>1?"s":"")+" · CIS Cruzy-Quarante · SDIS 34",W/2,H-70);
+  g.fillStyle=DC.bas||MU;g.font="500 24px Inter, sans-serif";g.fillText(M.participants+" participant"+(M.participants>1?"s":"")+" · CIS Cruzy-Quarante · SDIS 34",W/2,H-52);
   var blob=await new Promise(function(ok){cv.toBlob(ok,"image/png")});
   if(blob)diffuserImage(blob,"Mon_defi_"+d.titre.replace(/[^A-Za-z0-9]+/g,"_")+".png","Mon défi : "+d.titre);
 }
@@ -4123,6 +4314,25 @@ async function annivPersoEnvoyer(v){
     showToast("🎂 C'est noté ! Le Sergent-Chef a mis un rappel. Il n'oublie jamais rien.","success");renderAccueilPerso();try{renderFiche()}catch(e){}}
   catch(e){showToast("Impossible : "+(e.message||e),"error")}
 }
+// Notifications pas activées sur cet appareil : un mot perso du Sergent-Chef (ou de la Sergente-Chef) pour donner envie
+var notifPlusTard=function(){try{return Date.now()<+(localStorage.getItem("icp_notif_plus_tard")||0)}catch(e){return false}};
+function notifPlusTardFaire(){try{localStorage.setItem("icp_notif_plus_tard",String(Date.now()+5*864e5))}catch(e){}renderAccueilPerso()}
+function estIOS(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)}
+function notifPersoHtml(p){
+  if(!pushDispo()&&!estIOS())return "";
+  if(!pushCharge){pushCharger().then(function(){renderAccueilPerso()});return ""}
+  if(pushAbo||notifPlusTard())return "";
+  var F=sexeDe(p.id)==="F",prete=F?"prête":"prêt",x=Math.floor(Date.now()/864e5)%3;
+  var accroche=[p.prenom+", "+(F?"la Sergente-Chef":"le Sergent-Chef")+" n'arrive pas à te joindre 📟",p.prenom+", tu rates des nouvelles du centre 📣",p.prenom+", ton bip est éteint 🚒"][x];
+  var installer=estIOS()&&!navigator.standalone;
+  return '<div class="acc-notif"><div class="an-t">'+accroche+'</div>'
+    +'<p>Active les notifications : pas de spam, juste ce qui compte pour toi.</p>'
+    +'<ul><li>📈 <b>Ton bilan du mois</b>, rien que pour toi, le 1er à 9 h</li><li>🏅 Les paliers du défi du centre, et quand c\'est gagné</li><li>🎂 Les anniversaires des collègues</li><li>🥊 Quand quelqu\'un te lance un duel</li><li>📅 La session ICP, une semaine avant</li></ul>'
+    +(installer?'<div class="an-ios">🍏 <b>Sur iPhone</b>, une étape avant : ajoute l\'appli à l\'écran d\'accueil (bouton <b>Partager</b> <span style="font-size:15px">⬆️</span> puis <b>« Sur l\'écran d\'accueil »</b>), ouvre-la depuis la nouvelle icône, et reviens ici.</div>'
+      :'<button class="btn an-go" onclick="pushActiver().then(function(){renderAccueilPerso()})">🔔 Oui, je suis '+prete+' à être '+(F?"prévenue":"prévenu")+'</button>')
+    +'<button class="an-tard" onclick="notifPlusTardFaire()">Plus tard</button>'
+    +'<small>Tu règles l\'heure et les jours des rappels de séance dans <b>Programme</b>, et tu peux tout couper quand tu veux.</small></div>';
+}
 function renderAccueilPerso(tab){
   var el=document.getElementById("accueilPerso");if(!el)return;
   tab=tab||ongletCourant;
@@ -4137,7 +4347,9 @@ function renderAccueilPerso(tab){
       cases.push('<button class="acc-case" onclick="switchTab(\'defis\')"><i class="em">'+(M.seances?"🔥":"💤")+'</i><span><small>Ma part du défi</small><b>'+(M.seances?dfsNum(M.v)+" "+dfsEsc(d.unite)+" · "+M.seances+" séance"+(M.seances>1?"s":""):"Pas encore de séance")+flammeHtml(p.id)+'</b></span></button>');}
     else if(d){cases.push('<button class="acc-case" onclick="switchTab(\'defis\')"><i class="em">⏳</i><span><small>Prochain défi</small><b>J-'+dfsJoursAvant(d)+' · '+dfsEsc(d.titre)+'</b></span></button>');}}catch(e){}
   try{var s=prochaineSession();if(s)cases.push('<div class="acc-case"><i class="em">📅</i><span><small>Prochaine session ICP</small><b>'+new Date(s.date+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"long"})+(s.heure?" · "+escAttr(s.heure):"")+(estInscrit(s.id,p.id)?" · ✔ inscrit":"")+'</b></span></div>');}catch(e){}
-  el.innerHTML='<div class="accueil"><div class="acc-salut">'+avatarMini(p.id,initialesDe(p.id))+'<span>'+salut+' <b>'+escAttr(qui)+'</b> 👋</span></div><div class="acc-cases">'+cases.join("")+'</div>'+annivPersoHtml(p)+'</div>';
+  try{var mA=new Date().getMonth();if(mA===11||mA===0){var anA=mA===0?new Date().getFullYear()-1:new Date().getFullYear();cases.push('<button class="acc-case" onclick="anneeStory('+p.id+','+anA+')"><i class="em">🎁</i><span><small>Rétrospective</small><b>Mon année '+anA+'</b></span></button>')}}catch(e){}
+  var salle="";try{if(tabAutorise("defis")&&dfsCharge)salle=presenceBlocHtml()}catch(e){}
+  el.innerHTML='<div class="accueil"><div class="acc-salut">'+avatarMini(p.id,initialesDe(p.id))+'<span>'+salut+' <b>'+escAttr(qui)+'</b> 👋</span></div><div class="acc-cases">'+cases.join("")+'</div>'+salle+notifPersoHtml(p)+annivPersoHtml(p)+'</div>';
 }
 // ===== FLAMME DE RÉGULARITÉ, BRAVOS, MOT DU SERGENT SUR LE NIVEAU =====
 // Flamme : nombre de semaines (lundi-dimanche) de suite avec au moins une séance notée, tous défis confondus.
@@ -4326,21 +4538,22 @@ function appliquerNoel(){
 function neigeVoulue(){try{return localStorage.getItem("icp_neige")!=="0"}catch(e){return true}}
 function basculerNeige(){try{localStorage.setItem("icp_neige",neigeVoulue()?"0":"1")}catch(e){}appliquerNoel()}
 function demarrerNeige(){
-  if(neigeAnim||MOUVEMENT_REDUIT)return;
+  // sur la télé de la salle : pas de neige plein écran (la scène du défi a déjà la sienne, et la télé est peu puissante)
+  if(neigeAnim||MOUVEMENT_REDUIT||document.body.classList.contains("tv-on"))return;
   var c=document.createElement("canvas");c.id="neigeGlobale";c.setAttribute("aria-hidden","true");document.body.appendChild(c);
-  var ctx=c.getContext("2d"),W,H,dpr=Math.min(2,window.devicePixelRatio||1);
+  var tv=document.body.classList.contains("tv-on"),ctx=c.getContext("2d"),W,H,dpr=tv?1:Math.min(2,window.devicePixelRatio||1);
   var taille=function(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)};taille();
   addEventListener("resize",taille);
-  var N=innerWidth<700?32:55,fl=[];
+  var N=tv?22:innerWidth<700?32:55,pas=tv?66:33,fl=[];
   for(var i=0;i<N;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+1,v:Math.random()*.6+.35,o:Math.random()*Math.PI*2,a:Math.random()*.5+.45});
   var dernier=0;
   neigeAnim={c:c,id:0,taille:taille};
   (function boucle(t){
     if(!neigeAnim)return;
     neigeAnim.id=requestAnimationFrame(boucle);
-    if(document.hidden||t-dernier<33)return;dernier=t;
+    if(document.hidden||t-dernier<pas)return;var k=dernier?Math.min(3,(t-dernier)/33):1;dernier=t;
     ctx.clearRect(0,0,W,H);
-    fl.forEach(function(f){f.y+=f.v;f.o+=.012;f.x+=Math.sin(f.o)*.45;
+    fl.forEach(function(f){f.y+=f.v*k;f.o+=.012*k;f.x+=Math.sin(f.o)*.45*k;
       if(f.y>H+6){f.y=-6;f.x=Math.random()*W}
       ctx.globalAlpha=f.a;ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();});
   })(0);
@@ -4715,6 +4928,162 @@ async function dfsInfographieTrajet(id){
   var blob=await new Promise(function(ok){cv.toBlob(ok,"image/png")});
   if(blob)diffuserImage(blob,"Bilan_"+dfsIso(new Date())+".png",tr.titre);
 }
+// ===== QUI EST À LA SALLE ? (table salle_presence : chacun se signale lui-même, effacé tout seul après 90 min) =====
+// Visible sur l'accueil, dans Défis et sur la télé de la salle (carte affichée seulement s'il y a quelqu'un).
+var PRESENCE=[],presenceSig="";
+async function chargerPresence(){
+  try{var r=await supabaseClient.from("salle_presence").select("*").gt("jusqua",new Date().toISOString()).order("depuis");
+    if(r.error)throw r.error;PRESENCE=r.data||[];}catch(e){PRESENCE=[]}
+  var s=PRESENCE.map(function(x){return x.pompier_id+"@"+x.depuis}).join(",");var change=s!==presenceSig;presenceSig=s;return change;
+}
+function presenceMoi(){var m=dfsMoi();return m?PRESENCE.filter(function(x){return x.pompier_id===m.id})[0]||null:null}
+function depuisTxt(iso){var n=Math.max(0,Math.round((Date.now()-new Date(iso))/6e4));return n<1?"à l'instant":n<60?"depuis "+n+" min":"depuis "+Math.floor(n/60)+" h "+String(n%60).padStart(2,"0")}
+function presenceBlocHtml(){
+  var m=dfsMoi();if(!m)return "";var moi=presenceMoi(),autres=PRESENCE.filter(function(x){return x.pompier_id!==m.id});
+  var qui=autres.map(function(x){return '<span class="sal-p">'+avatarMini(x.pompier_id,initialesDe(x.pompier_id))+dfsEsc(dfsNom(x.pompier_id).split(" ")[0])+' <small>'+depuisTxt(x.depuis)+'</small></span>'}).join("");
+  return '<div class="sal-bloc'+(moi?' on':'')+'"><div class="sal-l"><b>🏋️ '+(moi?'Tu es à la salle <small>('+depuisTxt(moi.depuis)+')</small>':'Qui est à la salle ?')+'</b>'
+    +(qui?'<div class="sal-qui">'+qui+'</div>':'<small>'+(moi?'Personne d\'autre pour l\'instant. Les autres te voient, la télé aussi.':'Personne pour l\'instant. Tu y vas ? Préviens les autres !')+'</small>')+'</div>'
+    +(moi?'<button class="pbtn" onclick="presenceQuitter()">Je pars</button>':'<button class="pbtn pri" onclick="presenceArriver()">J\'y suis !</button>')+'</div>';
+}
+function presenceRafraichir(){try{renderAccueilPerso()}catch(e){}try{if(ongletCourant==="defis")renderDefis()}catch(e){}}
+async function presenceArriver(){
+  var m=dfsMoi();if(!m)return;var t=Date.now();
+  try{var r=await supabaseClient.from("salle_presence").upsert({pompier_id:m.id,depuis:new Date(t).toISOString(),jusqua:new Date(t+90*6e4).toISOString()},{onConflict:"pompier_id"});
+    if(r.error)throw r.error;await chargerPresence();presenceRafraichir();
+    showToast("🏋️ C'est noté ! Les autres te voient (télé comprise). Ça s'efface tout seul dans 1 h 30.","success");
+  }catch(e){showToast("Impossible : "+(e.message||e),"error")}
+}
+async function presenceQuitter(){
+  var m=dfsMoi();if(!m)return;
+  try{var r=await supabaseClient.from("salle_presence").delete().eq("pompier_id",m.id);if(r.error)throw r.error;
+    await chargerPresence();presenceRafraichir();showToast("👋 À la prochaine !","success");
+  }catch(e){showToast("Impossible : "+(e.message||e),"error")}
+}
+function salleTvHtml(){
+  if(!PRESENCE.length)return "";
+  return '<div class="tv-carte sal-tv"><div class="tv-sec">🏋️ À la salle en ce moment</div>'+PRESENCE.slice(0,4).map(function(x){
+    return '<div class="tv-l">'+avatarMini(x.pompier_id,initialesDe(x.pompier_id))+'<span class="n">'+dfsEsc(dfsNom(x.pompier_id).split(" ")[0])+'</span><span class="v">'+depuisTxt(x.depuis)+'</span></div>'}).join("")
+    +(PRESENCE.length>4?'<p class="tv-note">et '+(PRESENCE.length-4)+' de plus 💪</p>':'')+'</div>';
+}
+async function presenceTvTic(){if(await chargerPresence())renderTV()}
+
+// ===== PHOTO DE L'ÉCRAN DE LA MACHINE (défis en km ou en m) =====
+// On photographie l'écran du rameur ou du SkiErg ; Tesseract.js (chargé seulement à la demande, rien n'est envoyé
+// sur Internet : la lecture se fait dans le téléphone) cherche les nombres, et on touche le bon. Le chiffre reste modifiable.
+var OCR_LIB="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js",ocrWorker=null;
+function ocrBoutonHtml(d){return /^(km|m)$/i.test(String(d.unite||"").trim())?'<button class="pbtn ocr-btn" onclick="ocrPhoto('+d.id+')" title="Lire l\'écran de la machine en photo">📷 Photo de l\'écran</button>':""}
+function ocrPhoto(id){
+  var i=document.createElement("input");i.type="file";i.accept="image/*";i.setAttribute("capture","environment");
+  i.onchange=function(){if(i.files&&i.files[0])ocrLire(i.files[0],id)};i.click();
+}
+function ocrFenetre(html){
+  var o=document.getElementById("ocrFen");
+  if(!o){o=document.createElement("div");o.id="ocrFen";o.className="modal-overlay";o.onclick=function(e){if(e.target===o)o.remove()};document.body.appendChild(o)}
+  o.innerHTML='<div class="modal ocr-modal">'+html+'</div>';return o;
+}
+function ocrCharger(){
+  if(window.Tesseract)return Promise.resolve();
+  return new Promise(function(ok,ko){var s=document.createElement("script");s.src=OCR_LIB;s.onload=ok;s.onerror=function(){ko(new Error("lecteur indisponible (pas de réseau ?)"))};document.head.appendChild(s)});
+}
+// image réduite, en gris, contraste poussé : les chiffres des écrans LCD ressortent mieux
+function ocrPreparer(img){
+  var k=Math.min(1,1600/Math.max(img.width,img.height)),W=Math.round(img.width*k),H=Math.round(img.height*k);
+  var cv=document.createElement("canvas");cv.width=W;cv.height=H;var g=cv.getContext("2d");g.drawImage(img,0,0,W,H);
+  var im=g.getImageData(0,0,W,H),p=im.data,min=255,max=0,i,v;
+  for(i=0;i<p.length;i+=4){v=.3*p[i]+.59*p[i+1]+.11*p[i+2];p[i]=v;if(v<min)min=v;if(v>max)max=v}
+  var e=Math.max(1,max-min);for(i=0;i<p.length;i+=4){v=Math.max(0,Math.min(255,(p[i]-min)*255/e));p[i]=p[i+1]=p[i+2]=v}
+  g.putImageData(im,0,0);return cv;
+}
+// nombres trouvés dans le texte lu → propositions converties dans l'unité du défi
+function ocrPropositions(txt,unite){
+  var u=String(unite||"").trim().toLowerCase(),vus={},out=[];
+  (String(txt).match(/\d[\d .,:]*\d|\d/g)||[]).forEach(function(brut){
+    var s=brut.trim();if(/:/.test(s))return; // un temps (mm:ss), pas une distance
+    var n;
+    if(/^\d{1,3}( \d{3})+$/.test(s))n=parseFloat(s.replace(/ /g,""));
+    else{s=s.replace(/ /g,"");if(/^\d+[.,]\d{1,3}$/.test(s))n=parseFloat(s.replace(",","."));else if(/^\d+$/.test(s))n=parseFloat(s);else return}
+    if(!(n>0))return;
+    var dec=/[.,]/.test(s),val,lib;
+    if(u==="km"){if(!dec&&n>=100){val=Math.round(n/100)/10;lib=dfsNum(n)+" m → "+dfsNum(val)+" km"}else if(n<100){val=Math.round(n*10)/10;lib=dfsNum(val)+" km"}else return}
+    else{if(dec&&n<100){val=Math.round(n*1000);lib=dfsNum(n)+" km → "+dfsNum(val)+" m"}else{val=Math.round(n);lib=dfsNum(val)+" m"}}
+    if(!(val>0)||vus[val])return;vus[val]=1;out.push({v:val,lib:lib,n:n});
+  });
+  // les grands nombres d'abord : la distance est en général le plus gros chiffre de l'écran
+  return out.sort(function(a,b){return b.n-a.n}).slice(0,8);
+}
+async function ocrLire(fic,id){
+  var d=dfsListe.filter(function(x){return x.id===id})[0];if(!d)return;
+  var url=URL.createObjectURL(fic);
+  ocrFenetre('<h3>📷 Lecture de l\'écran…</h3><img class="ocr-img" src="'+url+'" alt=""><p class="note ocr-etat" id="ocrEtat">Préparation du lecteur (la première fois, quelques secondes)…</p>');
+  try{
+    var img=await new Promise(function(ok,ko){var i=new Image();i.onload=function(){ok(i)};i.onerror=function(){ko(new Error("photo illisible"))};i.src=url});
+    await ocrCharger();
+    var et=document.getElementById("ocrEtat");if(et)et.textContent="Je cherche les chiffres…";
+    if(!ocrWorker){ocrWorker=await Tesseract.createWorker("eng");await ocrWorker.setParameters({tessedit_char_whitelist:"0123456789.,: kmKM"})}
+    var cv=ocrPreparer(img),r=await ocrWorker.recognize(cv),props=ocrPropositions(r.data.text,d.unite);
+    if(!props.length){ // écran clair sur fond sombre : on retente en négatif
+      var g=cv.getContext("2d"),im=g.getImageData(0,0,cv.width,cv.height),p=im.data;for(var i=0;i<p.length;i+=4){p[i]=p[i+1]=p[i+2]=255-p[i]}g.putImageData(im,0,0);
+      r=await ocrWorker.recognize(cv);props=ocrPropositions(r.data.text,d.unite);
+    }
+    if(!document.getElementById("ocrFen"))return;
+    ocrFenetre('<h3>📷 Touche la distance</h3><img class="ocr-img" src="'+url+'" alt="">'
+      +(props.length?'<div class="ocr-choix">'+props.map(function(o){return '<button class="pbtn" onclick="ocrChoisir('+o.v+')">'+o.lib+'</button>'}).join("")+'</div><p class="note">Le chiffre ira dans la case : tu pourras le corriger avant d\'appuyer sur « Ajouter ».</p>'
+        :'<p class="note">Je n\'ai pas réussi à lire de distance 😕 Reprends la photo de plus près, bien en face, sans reflet. Sinon, tape le chiffre à la main.</p>')
+      +'<div class="prow"><button class="pbtn" onclick="document.getElementById(\'ocrFen\').remove();ocrPhoto('+id+')">🔁 Reprendre la photo</button><button class="pbtn" onclick="document.getElementById(\'ocrFen\').remove()">Fermer</button></div>');
+  }catch(e){ocrFenetre('<h3>📷 Lecture impossible</h3><p class="note">'+dfsEsc(e.message||String(e))+'. Tape le chiffre à la main.</p><div class="prow"><button class="pbtn" onclick="document.getElementById(\'ocrFen\').remove()">Fermer</button></div>')}
+}
+function ocrChoisir(v){
+  var f=document.getElementById("ocrFen");if(f)f.remove();
+  var i=document.getElementById("dfsVal");if(!i)return;i.value=String(v);i.focus();i.scrollIntoView({block:"center",behavior:"smooth"});
+  showToast("✅ "+dfsNum(v)+" dans la case : vérifie, puis « Ajouter »","success");
+}
+
+// ===== « MON ANNÉE » EN HISTOIRE (écrans qui défilent, comme une story, puis la carte à partager) =====
+function anneeSerie(pid,an){
+  var sem={};dfsContrib.forEach(function(x){if(x.pompier_id!==pid||x.date.slice(0,4)!==String(an))return;var d=new Date(x.date+"T12:00:00");d.setDate(d.getDate()-((d.getDay()+6)%7));sem[dfsIso(d)]=1});
+  var l=Object.keys(sem).sort(),best=0,cur=0,prev=null;
+  l.forEach(function(k){var t=new Date(k+"T12:00:00");cur=prev&&Math.round((t-prev)/864e5)===7?cur+1:1;if(cur>best)best=cur;prev=t});return best;
+}
+function anneeRang(pid,an,unite){
+  var par={};dfsContrib.forEach(function(x){if(x.date.slice(0,4)!==String(an)||EXCLUS_TITRES.indexOf(x.pompier_id)!==-1)return;var d=dfsListe.filter(function(z){return z.id===x.defi_id})[0];if(!d||d.unite!==unite)return;par[x.pompier_id]=(par[x.pompier_id]||0)+Number(x.valeur||0)});
+  var l=Object.keys(par).sort(function(a,b){return par[b]-par[a]});return {rang:l.indexOf(String(pid))+1,sur:l.length};
+}
+var annSt=null;
+async function anneeStory(pid,an){
+  var p=data.find(function(x){return x.id===pid});if(!p)return;
+  if(!dfsCharge)await chargerDefis(true);
+  var A=monAnnee(p,an),cles=Object.keys(A.parUnite).sort(function(a,b){return A.parUnite[b]-A.parUnite[a]}),u0=cles[0];
+  var jours={};dfsContrib.forEach(function(x){if(x.pompier_id===pid&&x.date.slice(0,4)===String(an))jours[x.date]=1});var nj=Object.keys(jours).length;
+  var serie=anneeSerie(pid,an),R=u0?anneeRang(pid,an,u0):{rang:0,sur:0},niv=getNiveauGlobal(p),c=COULEURS_NIVEAU[niv];
+  var img=function(n){return '<img class="ann-img" src="img/mascotte/grand/sergent-'+n+'.webp" alt="">'};
+  var S=[];
+  S.push(img(A.seances?"fete":"fier")+'<small>Ton année '+an+'</small><b class="ann-xl">'+dfsEsc(p.prenom)+'</b><p>On fait le point ? 🎬</p>');
+  if(u0)S.push('<small>Au compteur des défis du centre</small><b class="ann-xxl">'+dfsNum(A.parUnite[u0])+'</b><b class="ann-u">'+dfsEsc(u0)+'</b>'
+    +(cles.length>1?'<p>et aussi '+cles.slice(1).map(function(u){return dfsNum(A.parUnite[u])+' '+dfsEsc(u)}).join(" · ")+'</p>':'<p>pour l\'équipe, rien que ça.</p>'));
+  else S.push('<small>Cette année</small><b class="ann-xl">Pas encore de séance notée</b><p>L\'année prochaine, le Sergent-Chef t\'attend de pied ferme 😉</p>');
+  if(A.seances)S.push('<small>Ta régularité</small><b class="ann-xxl">'+nj+'</b><b class="ann-u">jour'+(nj>1?'s':'')+' d\'entraînement</b>'
+    +(serie>=2?'<p>🔥 Meilleure série : <b>'+serie+' semaines de suite</b></p>':'')+(A.meilleurMois?'<p>📅 Ton mois le plus actif : <b>'+A.meilleurMois+'</b></p>':''));
+  if(A.record)S.push('<small>Ton record de l\'année</small><b class="ann-xxl">'+dfsNum(A.record.x.valeur)+'</b><b class="ann-u">'+dfsEsc(A.record.d.unite)+' d\'un coup</b><p>'+new Date(A.record.x.date+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+' · '+dfsEsc(A.record.d.titre.replace(/ — .*/,""))+'</p>');
+  if(A.defis.length)S.push('<small>Tes défis</small><b class="ann-xl">'+A.defis.length+' défi'+(A.defis.length>1?'s':'')+'</b><div class="ann-defis">'+A.defis.map(function(d){return '<span>'+iconeDefi(d)+' '+dfsEsc(d.titre)+'</span>'}).join("")+'</div>'
+    +(R.rang&&R.rang<=5?'<p>🏅 <b>'+(R.rang===1?'N° 1':R.rang+'e')+' du centre</b> en '+dfsEsc(u0)+' sur '+R.sur+' participants</p>':R.sur?'<p>Tu fais partie des <b>'+R.sur+'</b> qui ont fait bouger le centre 💪</p>':''));
+  S.push(img(A.seances>=20?"fete":"fier")+'<small>Le mot du Sergent-Chef</small><b class="ann-l">« '+(A.seances>=20?"Une année de machine. Respect.":A.seances?"Bien. L'année prochaine, on double.":"L'année prochaine, je t'attends.")+' »</b>'
+    +(c&&niv!=="?"?'<p>🚦 Ton niveau ICP : <b style="color:'+c.hex+'">'+c.txt+'</b></p>':'')
+    +'<div class="ann-fin"><button class="pbtn pri" onclick="event.stopPropagation();carteAnnee('+pid+','+an+')">🖼️ Ma carte à partager</button><button class="pbtn" onclick="event.stopPropagation();anneeFermer()">Fermer</button></div>');
+  var o=document.createElement("div");o.id="annStory";o.className="ann-ov";
+  o.innerHTML='<div class="ann-barres">'+S.map(function(){return '<i><b></b></i>'}).join("")+'</div><button class="ann-x" onclick="event.stopPropagation();anneeFermer()">✕</button><div class="ann-zone"></div>';
+  document.body.appendChild(o);annSt={S:S,i:-1,t:null};
+  o.onclick=function(e){var x=e.clientX/window.innerWidth;anneeAller(annSt.i+(x<.3?-1:1))};
+  anneeAller(0);
+}
+function anneeAller(i){
+  var o=document.getElementById("annStory");if(!o||!annSt)return;i=Math.max(0,i);if(i>=annSt.S.length)return;
+  annSt.i=i;clearTimeout(annSt.t);
+  o.querySelector(".ann-zone").innerHTML='<div class="ann-slide">'+annSt.S[i]+'</div>';
+  o.querySelectorAll(".ann-barres i").forEach(function(b,k){b.className=k<i?"fait":k===i?"en":""});
+  if(i===2&&!MOUVEMENT_REDUIT)try{confettis()}catch(e){}
+  if(i<annSt.S.length-1)annSt.t=setTimeout(function(){anneeAller(i+1)},5000);
+}
+function anneeFermer(){var o=document.getElementById("annStory");if(o)o.remove();if(annSt)clearTimeout(annSt.t);annSt=null}
 // ===== « MON ANNÉE » (carte à partager, de décembre à fin janvier ; l'admin la voit toute l'année) =====
 function monAnnee(p,an){
   var deb=an+"-01-01",fin=an+"-12-31",mes=dfsContrib.filter(function(x){return x.pompier_id===p.id&&x.date>=deb&&x.date<=fin});
@@ -4729,7 +5098,7 @@ function monAnnee(p,an){
 function boutonAnneeHtml(p){
   var t=new Date(),m=t.getMonth();if(!isAdmin&&!(m===11||m===0))return "";
   var an=m===0?t.getFullYear()-1:t.getFullYear();
-  return '<button class="btn btn-sm btn-annee" onclick="carteAnnee('+p.id+','+an+')">🎁 Mon année '+an+' (carte à partager)</button>';
+  return '<button class="btn btn-sm btn-annee" onclick="anneeStory('+p.id+','+an+')">🎁 Mon année '+an+' (carte à partager)</button>';
 }
 async function carteAnnee(pid,an){
   var p=data.find(function(x){return x.id===pid});if(!p)return;
@@ -6043,7 +6412,7 @@ function cloturerCampagne(){
 // Copie les valeurs en cours dans l'historique de chaque pompier (campagne « libelle »)
 function archiverCampagne(libelle,vider){
   var concernes=data.filter(aDesDonnees);
-  var date=new Date().toISOString().slice(0,10);
+  var date=aujourdhuiISO();
   concernes.forEach(function(p){
     var h=getHistorique(p);
     var snap={campagne:libelle,date:date,niveau:getNiveauGlobal(p)};
@@ -7377,6 +7746,18 @@ function dfsNum(v){var n=Math.round(v*10)/10,t=(n%1===0?n.toFixed(0):n.toFixed(1
 function dfsRythme(v,unite){return /^(km|minutes?|min)$/i.test(unite||"")?dfsNum(v):dfsNum(Math.ceil(v-1e-9))}
 function dfsIso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 
+// Connexion expirée (télé allumée plusieurs jours, coupure réseau au mauvais moment) : on la renouvelle ;
+// si c'est impossible, la télé se recharge (au plus une fois toutes les 10 minutes) pour retrouver sa connexion
+async function connexionReparee(){
+  try{var s=await supabaseClient.auth.getSession();if(s&&s.data&&s.data.session){var r=await supabaseClient.auth.refreshSession();return !r.error}
+    var k=+(localStorage.getItem("icp_recharge_cnx")||0);
+    if(document.body.classList.contains("tv-on")&&Date.now()-k>10*60e3){localStorage.setItem("icp_recharge_cnx",String(Date.now()));setTimeout(function(){location.reload()},1500)}
+  }catch(e){}
+  return false;
+}
+// La télé reste allumée des jours entiers : un rechargement chaque nuit à 4 h (mode nuit) libère la mémoire et prend la dernière version
+setInterval(function(){try{var d=new Date();if(!document.body.classList.contains("tv-on")||d.getHours()!==4)return;var j=dfsIso(d);
+  if(localStorage.getItem("icp_recharge_nuit")===j)return;localStorage.setItem("icp_recharge_nuit",j);location.reload()}catch(e){}},5*60e3);
 async function chargerDefis(force){
   if(dfsCharge&&!force)return;
   dfsCharge=true;dfsErreur="";
@@ -7384,12 +7765,14 @@ async function chargerDefis(force){
     var a=await supabaseClient.from("defis").select("*").order("actif",{ascending:false}).order("fin",{ascending:false});
     if(a.error)throw a.error;
     dfsListe=a.data||[];
+    // liste vide sans erreur : la connexion a sans doute expiré (la base ne montre les défis qu'aux comptes connectés)
+    if(!dfsListe.length&&await connexionReparee()){a=await supabaseClient.from("defis").select("*").order("actif",{ascending:false}).order("fin",{ascending:false});if(!a.error)dfsListe=a.data||[]}
     var b=await supabaseClient.from("defis_contrib").select("*").order("date",{ascending:false});
     if(b.error)throw b.error;
     dfsContrib=b.data||[];
     await chargerBravos();
     await chargerPannes();
-    await chargerDuels();await chargerPhotosSeances();
+    await chargerDuels();await chargerPhotosSeances();await chargerPresence();
     if(!casesChargees)chargerCases();
   }catch(e){
     dfsErreur=/defis/i.test(e.message||"")
@@ -7438,10 +7821,10 @@ function dfsTexteAnnonce(d){
 // le long de la piste selon le total du défi. Des gags passent de temps en temps (engins du centre déguisés, traîneau…).
 // Canvas 2D (léger pour la télé de la salle). Usage : const s=SceneNoel(canvas,IMG,{dire:f}); s.avancer(pct); s.gag('fpt');
 function SceneNoel(cv,IMG,opt){
-  opt=opt||{};const g=cv.getContext('2d');let W=0,H=0,dpr=1,t0=performance.now(),pct=0,pctAff=0,vivant=true;
+  opt=opt||{};let g=cv.getContext('2d');let W=0,H=0,dpr=1,t0=performance.now(),pct=0,pctAff=0,vivant=true;
   const R=(()=>{let s=1234567;return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}})();   // hasard fixe : le décor ne bouge pas d'une fois à l'autre
   const etoiles=[...Array(140)].map(()=>({x:R(),y:R()*0.55,r:0.4+R()*1.3,p:R()*6}));
-  const flocons=[...Array(170)].map(()=>({x:R(),y:R(),z:0.3+R()*0.7,p:R()*6}));
+  const flocons=[...Array(opt.flocons||170)].map(()=>({x:R(),y:R(),z:0.3+R()*0.7,p:R()*6}));
   // montagnes : deux chaînes (lointaine bleutée, proche plus claire), sommets enneigés
   const chaine=(n,base,amp)=>{const L=[];for(let i=0;i<=n;i++){const x=i/n;L.push([x,base-amp*(0.35+0.65*Math.abs(Math.sin(i*1.7+R()*2)))*(0.6+R()*0.5)])}return L};
   const loin=chaine(9,0.58,0.30),proche=chaine(7,0.66,0.22);
@@ -7449,26 +7832,34 @@ function SceneNoel(cv,IMG,opt){
   // la piste : une courbe du coin gauche jusqu'au village à droite
   const piste=u=>{const x=0.06+u*0.80,y=0.86-0.13*u+0.035*Math.sin(u*Math.PI*2.2);return[x,y]};
   const DECORS=[[0.25,'rennes',0.17],[0.5,'montagnes',0.20],[0.75,'sapins',0.16]];
-  let filante=null;
+  let filante=null,aurore=null,auroreT=-1;
   let gag=null,gagSuivant=opt.premierGag||14,bulle=null,feux=[],eclats=[];
-  function taille(){const r=cv.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);W=Math.max(10,r.width);H=Math.max(10,r.height);cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)}
+  function taille(){const r=cv.getBoundingClientRect();dpr=opt.dpr||Math.min(2,window.devicePixelRatio||1);W=Math.max(10,r.width);H=Math.max(10,r.height);cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)}
   const img=(n,x,y,h,o={})=>{const I=IMG[n];if(!I||!I.complete||!I.naturalWidth)return 0;const w=h*I.naturalWidth/I.naturalHeight;g.save();g.translate(x,y);if(o.rot)g.rotate(o.rot);if(o.flip)g.scale(-1,1);g.globalAlpha=o.a==null?1:o.a;
     if(o.ombre){g.shadowColor=o.ombre;g.shadowBlur=o.flou||18}g.drawImage(I,-w/2,-h,w,h);g.restore();return w};
-  function ciel(t){
+  function cielFixe(){
     const gr=g.createLinearGradient(0,0,0,H*0.7);gr.addColorStop(0,'#060b1f');gr.addColorStop(0.45,'#13265a');gr.addColorStop(1,'#5b7fc0');g.fillStyle=gr;g.fillRect(0,0,W,H);
-    // aurore boréale : trois voiles qui ondulent
+    etoiles.forEach(e=>{g.fillStyle='rgba(255,255,255,'+(0.35+0.4*Math.abs(Math.sin(e.p)))+')';g.beginPath();g.arc(e.x*W,e.y*H,e.r,0,7);g.fill()});
+    // la lune et son halo
+    const lx=W*0.86,ly=H*0.17,lr=H*0.065;const hl=g.createRadialGradient(lx,ly,lr*0.6,lx,ly,lr*4);hl.addColorStop(0,'rgba(255,250,220,.35)');hl.addColorStop(1,'rgba(255,250,220,0)');g.fillStyle=hl;g.fillRect(lx-lr*4,ly-lr*4,lr*8,lr*8);
+    g.fillStyle='#fffbe8';g.beginPath();g.arc(lx,ly,lr,0,7);g.fill();g.fillStyle='rgba(200,195,170,.35)';[[-.3,-.2,.22],[.25,.15,.16],[.05,.35,.1]].forEach(([a,b,c])=>{g.beginPath();g.arc(lx+a*lr,ly+b*lr,c*lr,0,7);g.fill()});
+  }
+  function cielAnime(t){
+    // aurore boréale : trois voiles qui ondulent, dessinés 4 fois par seconde dans un calque (moins de calcul à chaque image)
+    if(!aurore||aurore.width!==Math.ceil(W/2)||t-auroreT>0.25){aurore=aurore||document.createElement('canvas');aurore.width=Math.ceil(W/2);aurore.height=Math.ceil(H/2);auroreT=t;
+      const G=g;g=aurore.getContext('2d');g.setTransform(.5,0,0,.5,0,0);g.clearRect(0,0,W,H);
     g.save();g.globalCompositeOperation='lighter';
     [['rgba(60,255,170,',0.10,0.0],['rgba(80,200,255,',0.16,1.7],['rgba(170,110,255,',0.07,3.1]].forEach(([c,y0,ph],k)=>{
       for(let i=0;i<46;i++){const u=i/45,x=u*W,yy=H*(y0+0.07*Math.sin(u*5+t*0.25+ph)+0.03*Math.sin(u*13-t*0.4)),hh=H*(0.16+0.06*Math.sin(u*7+t*0.3+k));
         const a=0.13*(0.5+0.5*Math.sin(u*9+t*0.5+ph));const lg=g.createLinearGradient(0,yy,0,yy+hh);lg.addColorStop(0,c+'0)');lg.addColorStop(0.35,c+a+')');lg.addColorStop(1,c+'0)');
         g.fillStyle=lg;g.fillRect(x-W/90,yy,W/45+1,hh)}});
     g.restore();
+      g=G;}
+    g.save();g.globalCompositeOperation='lighter';g.drawImage(aurore,0,0,W,H);g.restore();
     if(!filante&&Math.random()<0.004)filante={x:0.2+R()*0.6,y:0.05+R()*0.2,t:0};
     if(filante){filante.t+=0.016;const k=filante.t/0.9,x=(filante.x+k*0.25)*W,y=(filante.y+k*0.12)*H;const lg=g.createLinearGradient(x,y,x-W*0.08,y-H*0.04);lg.addColorStop(0,'rgba(255,255,255,'+(1-k)+')');lg.addColorStop(1,'rgba(255,255,255,0)');g.strokeStyle=lg;g.lineWidth=2;g.beginPath();g.moveTo(x,y);g.lineTo(x-W*0.08,y-H*0.04);g.stroke();if(k>=1)filante=null}
-    etoiles.forEach(e=>{const a=0.35+0.65*Math.abs(Math.sin(t*1.3+e.p));g.fillStyle='rgba(255,255,255,'+a+')';g.beginPath();g.arc(e.x*W,e.y*H,e.r,0,7);g.fill()});
-    // la lune et son halo
-    const lx=W*0.86,ly=H*0.17,lr=H*0.065;const hl=g.createRadialGradient(lx,ly,lr*0.6,lx,ly,lr*4);hl.addColorStop(0,'rgba(255,250,220,.35)');hl.addColorStop(1,'rgba(255,250,220,0)');g.fillStyle=hl;g.fillRect(lx-lr*4,ly-lr*4,lr*8,lr*8);
-    g.fillStyle='#fffbe8';g.beginPath();g.arc(lx,ly,lr,0,7);g.fill();g.fillStyle='rgba(200,195,170,.35)';[[-.3,-.2,.22],[.25,.15,.16],[.05,.35,.1]].forEach(([a,b,c])=>{g.beginPath();g.arc(lx+a*lr,ly+b*lr,c*lr,0,7);g.fill()});
+    // quelques étoiles qui scintillent (les autres sont dans le décor fixe)
+    for(let q=0;q<24;q++){const e=etoiles[(q*7+Math.floor(t*0.5))%etoiles.length],a=Math.abs(Math.sin(t*1.3+e.p));g.fillStyle='rgba(255,255,255,'+a+')';g.beginPath();g.arc(e.x*W,e.y*H,e.r*1.3,0,7);g.fill()}
   }
   function montagnes(){
     const tracer=(L,c1,c2,neige)=>{g.beginPath();g.moveTo(0,H);L.forEach(([x,y],i)=>{const px=x*W,py=y*H;if(!i)g.lineTo(px,py);else{const[x0,y0]=L[i-1];g.quadraticCurveTo((x0*W+px)/2,Math.min(y0,y)*H-H*0.02,px,py)}});g.lineTo(W,H);g.closePath();
@@ -7478,24 +7869,27 @@ function SceneNoel(cv,IMG,opt){
     tracer(loin,'#3b5a92','#22345e','rgba(235,242,255,.85)');
     tracer(proche,'#5f7fb5','#2f4676','rgba(245,250,255,.95)');
   }
-  function sol(t){
+  function sol(){
     // grande pente enneigée, bleutée dans l'ombre
     g.beginPath();g.moveTo(0,H*0.70);g.bezierCurveTo(W*0.3,H*0.64,W*0.65,H*0.72,W,H*0.62);g.lineTo(W,H);g.lineTo(0,H);g.closePath();
     const gr=g.createLinearGradient(0,H*0.62,0,H);gr.addColorStop(0,'#eef4ff');gr.addColorStop(1,'#a9bfe6');g.fillStyle=gr;g.fill();
-    // scintillements de la neige
-    for(let i=0;i<60;i++){const x=(i*97.13%1)*W,y=H*(0.72+((i*53.7)%1)*0.26),a=Math.max(0,Math.sin(t*2+i*1.7));g.fillStyle='rgba(255,255,255,'+(a*0.9)+')';g.fillRect(x,y,1.6,1.6)}
-    sapins.forEach(s=>img('sapins',s.x*W,s.y*H,H*0.12*s.s,{a:0.95}));
   }
+  function scintille(t){
+    for(let i=0;i<60;i++){const x=(i*97.13%1)*W,y=H*(0.72+((i*53.7)%1)*0.26),a=Math.max(0,Math.sin(t*2+i*1.7));g.fillStyle='rgba(255,255,255,'+(a*0.9)+')';g.fillRect(x,y,1.6,1.6)}
+  }
+  function sapinsFixe(){sapins.forEach(s=>img('sapins',s.x*W,s.y*H,H*0.12*s.s,{a:0.95}))}
+  function pisteFixe(){const n=80;g.lineCap='round';g.setLineDash([H*0.012,H*0.016]);g.strokeStyle='rgba(90,120,170,.45)';g.lineWidth=H*0.007;g.beginPath();for(let i=0;i<=n;i++){const[x,y]=piste(i/n);i?g.lineTo(x*W,y*H):g.moveTo(x*W,y*H)}g.stroke();g.setLineDash([])}
   function trace(){
     // la piste (pointillés) et la partie déjà faite (trace bleutée bien marquée)
     const n=80;g.lineCap='round';
-    g.setLineDash([H*0.012,H*0.016]);g.strokeStyle='rgba(90,120,170,.45)';g.lineWidth=H*0.007;g.beginPath();for(let i=0;i<=n;i++){const[x,y]=piste(i/n);i?g.lineTo(x*W,y*H):g.moveTo(x*W,y*H)}g.stroke();g.setLineDash([]);
     const u=Math.min(1,pctAff/100);g.strokeStyle='rgba(56,110,200,.55)';g.lineWidth=H*0.012;g.beginPath();for(let i=0;i<=n*u;i++){const[x,y]=piste(i/n);i?g.lineTo(x*W,y*H):g.moveTo(x*W,y*H)}g.stroke();
   }
-  function decors(t){
+  function decorsFixe(){
     DECORS.forEach(([u,n,h])=>{const[x,y]=piste(u);const ok=pctAff/100>=u;img(n,x*W,y*H-H*0.02,H*h,{a:ok?1:0.55,ombre:ok?'rgba(255,230,120,.8)':null})});
     // le village d'arrivée : chalet illuminé, fumée de cheminée
     const[x,y]=piste(1);const hm=H*0.24;img('maison',x*W+W*0.04,y*H,hm,{ombre:'rgba(255,200,90,.9)',flou:28});
+  }
+  function fumee(t){const[x,y]=piste(1);const hm=H*0.24;
     for(let i=0;i<6;i++){const k=((t*0.25+i/6)%1);g.fillStyle='rgba(230,235,245,'+(0.5*(1-k))+')';g.beginPath();g.arc(x*W+W*0.065+Math.sin(t+i)*6*k,y*H-hm*0.9-k*H*0.12,H*0.012*(1+k*2),0,7);g.fill()}
   }
   function skieur(t){
@@ -7548,13 +7942,20 @@ function SceneNoel(cv,IMG,opt){
     g.save();g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=12;g.fillStyle='rgba(255,255,255,.96)';g.beginPath();g.roundRect(x+h*1.1,y+h*0.18,w,h*0.64,h*0.3);g.fill();g.restore();g.fillStyle='#111';g.fillText(bulle.txt,x+h*1.1+H*0.025,y+h*0.6,W*0.58);g.globalAlpha=1}
   function feuArtifice(){const x=W*(0.55+Math.random()*0.4),y=H*(0.12+Math.random()*0.25),c=['rgba(251,191,36,A)','rgba(244,63,94,A)','rgba(96,165,250,A)','rgba(74,222,128,A)'][Math.floor(Math.random()*4)];
     for(let i=0;i<40;i++){const a=i/40*6.283,v=40+Math.random()*70;feux.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,v:1,c})}}
-  let avant=performance.now();
+  // deux calques dessinés une seule fois (et redessinés si la taille ou les étapes atteintes changent)
+  let cCiel=null,cTerre=null,cleFond='';
+  function calque(dessin){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(W*dpr));c.height=Math.max(1,Math.round(H*dpr));const G=g;g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);dessin();g=G;return c}
+  function fonds(){const cle=W+'x'+H+':'+DECORS.filter(d=>pctAff/100>=d[0]).length+':'+[...Object.values(IMG)].filter(i=>i.complete&&i.naturalWidth).length;
+    if(cle===cleFond)return;cleFond=cle;cCiel=calque(cielFixe);cTerre=calque(()=>{montagnes();sol();sapinsFixe();pisteFixe();decorsFixe()})}
+  let avant=performance.now(),dernTaille=0;
+  var fpsMax=opt.fpsMax||60,dernImg=0;
   function image(){if(!vivant)return;requestAnimationFrame(image);if(document.hidden||!cv.isConnected||!cv.offsetWidth)return;
-    if(Math.abs(cv.getBoundingClientRect().width-W)>2)taille();
+    var tn=performance.now();if(tn-dernImg<1000/fpsMax-2)return;dernImg=tn;
+    if(tn-dernTaille>2000){dernTaille=tn;var rb=cv.getBoundingClientRect();if(Math.abs(rb.width-W)>2||Math.abs(rb.height-H)>2)taille()}
     const now=performance.now(),dt=Math.min(0.1,(now-avant)/1000),t=(now-t0)/1000;avant=now;
     pctAff+=(pct-pctAff)*Math.min(1,dt*1.2);
-    ciel(t);if(gag&&gag.n==='traineau'){const G=GAGS.traineau;gag.t+=dt;G.dessin(Math.min(1,gag.t/G.dur),t);if(gag.t>G.dur)gag=null}
-    montagnes();sol(t);trace();decors(t);
+    fonds();g.drawImage(cCiel,0,0,W,H);cielAnime(t);if(gag&&gag.n==='traineau'){const G=GAGS.traineau;gag.t+=dt;G.dessin(Math.min(1,gag.t/G.dur),t);if(gag.t>G.dur)gag=null}
+    g.drawImage(cTerre,0,0,W,H);scintille(t);trace();fumee(t);
     if(gag&&gag.n!=='traineau'){const G=GAGS[gag.n];gag.t+=dt;G.dessin(Math.min(1,gag.t/G.dur),t);if(gag.t>G.dur)gag=null}
     skieur(t);particules(dt);neige(dt,t);dessinerBulle(dt);
     if(pctAff>=99.5&&Math.random()<dt*0.9)feuArtifice();
@@ -7579,7 +7980,7 @@ function noelBrancher(cle,pct){
   var place=document.querySelector('[data-noel="'+cle+'"]');if(!place||MOUVEMENT_REDUIT)return;
   var S=NOEL_SCENES[cle];
   if(!S||S.coach!==noelCoach()){if(S)S.sc.arreter();var cv=document.createElement("canvas");
-    S=NOEL_SCENES[cle]={cv:cv,coach:noelCoach(),sc:null};place.appendChild(cv);S.sc=SceneNoel(cv,noelImages(),{skieur:S.coach,premierGag:cle==="tv"?12:20,intervalle:cle==="tv"?32:45})}
+    S=NOEL_SCENES[cle]={cv:cv,coach:noelCoach(),sc:null};place.appendChild(cv);S.sc=SceneNoel(cv,noelImages(),{skieur:S.coach,premierGag:cle==="tv"?12:20,intervalle:cle==="tv"?32:45,fpsMax:cle==="tv"?24:45,dpr:cle==="tv"?1:0,flocons:cle==="tv"?90:170})}
   else if(S.cv.parentNode!==place)place.appendChild(S.cv);
   S.sc.taille();S.sc.avancer(Math.max(0,pct));
 }
@@ -7656,9 +8057,9 @@ function dfsCarte(d){
       +(titreHumour(d,maPart?maPart.v:0,moi.id)?'<div class="titre-moi">Ton grade : <b>'+titreHumour(d,maPart?maPart.v:0,moi.id)+'</b></div>':'')
       +'<div class="dfs-moi"><div class="dfs-mv"><b>'+dfsNum(maPart?maPart.v:0)+'</b><em>'+dfsEsc(d.unite)+'</em></div>'
       +'<div class="dfs-add"><input type="number" id="dfsVal" step="'+t.pas+'" min="0" placeholder="+ '+t.pas+'" inputmode="decimal">'
-      +'<button class="pbtn pri" onclick="dfsAjouter('+d.id+')">Ajouter</button></div></div>'
+      +'<button class="pbtn pri" onclick="dfsAjouter('+d.id+')">Ajouter</button>'+ocrBoutonHtml(d)+'</div></div>'
       +'<p class="note">Tu ajoutes ce que tu viens de faire : ça s\'additionne à ta part et au total du centre.</p>'
-      +dfsRecordHtml(d,moi.id)+dfsMesLignes(d,moi)
+      +dfsRecordHtml(d,moi.id)+dfsMesLignes(d,moi)+presenceBlocHtml()
       +'<div class="prow" style="margin-top:10px"><button class="pbtn" onclick="dfsCarteBilan('+d.id+')">🖼️ Ma carte du défi (à partager)</button></div></div>';
   }
   if(moi&&!dfsAVenir(d)&&!(d.actif&&d.fin>=dfsIso(new Date()))){var MB=dfsMonBilan(d,moi.id);
@@ -8593,7 +8994,7 @@ async function ajouterCarnetEntree(){
   var cat=catalogueSeances();
   var s=cat.find(function(x){return x.id===document.getElementById('seanceObjectif').value})||cat[0];
   var label=s?(type==='cardio'?(s.objectif+' — '+s.type):(s.qualite||s.effort||s.id)):type;
-  var entree={pompier_id:pompierId,date:new Date().toISOString().slice(0,10),type:type,objectif_id:s?s.id:null,objectif_label:label,rpe:rpe,duree_min:duree,charge_ua:Math.round(rpe*duree)};
+  var entree={pompier_id:pompierId,date:aujourdhuiISO(),type:type,objectif_id:s?s.id:null,objectif_label:label,rpe:rpe,duree_min:duree,charge_ua:Math.round(rpe*duree)};
   try{
     var res=await supabaseClient.from('carnet_seances').insert(entree).select();
     if(res.error)throw res.error;
@@ -8824,7 +9225,7 @@ function renderSeance(){
   if(s.vigilance)html+='<tr><td style="vertical-align:top"><b>Point de vigilance</b></td><td style="color:var(--warning)">'+s.vigilance+'</td></tr>';
   html+='</tbody></table></div>';
   if(garde&&type==="muscu"){
-    html+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;margin-top:16px">';
+    html+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:14px;margin-top:16px">';
     html+='<div class="stat-box" style="border:2px solid var(--danger);text-align:left">'
       +'<div style="font-weight:700;color:var(--danger);margin-bottom:8px">À proscrire pendant la garde</div>'
       +gardeExclusions.map(function(e){return '<div style="font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:6px">✕ <b style="color:var(--text)">'+e.quoi+'</b><br>'+e.pourquoi+'</div>'}).join("")
@@ -8838,7 +9239,7 @@ function renderSeance(){
 
   // ===== Règles à ne jamais oublier + Repères de récupération (toutes les séances de musculation) =====
   if(type==="muscu"){
-    html+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;margin-top:16px">';
+    html+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:14px;margin-top:16px">';
     html+='<div class="stat-box" style="text-align:left">'
       +'<div style="font-weight:700;margin-bottom:8px">⚠️ Règles à ne jamais oublier</div>'
       +'<div style="font-size:12px;color:var(--muted);line-height:1.6">'+REGLES_MUSCU.map(function(r){return "• "+r}).join("<br>")+'</div>'

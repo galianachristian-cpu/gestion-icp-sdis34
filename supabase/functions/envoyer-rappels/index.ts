@@ -8,6 +8,7 @@
 // Anniversaire : tout le centre est prévenu à 8 h.
 // Relance du Sergent-Chef : à l'heure réglée par l'admin (reglages_icp « relance »), les pompiers qui ont déjà
 // participé mais n'ont rien fait depuis N jours reçoivent un petit mot (au plus une fois tous les N jours).
+// Bilan du mois : le 1er à 9 h, chaque abonné qui a participé reçoit ses propres chiffres du mois écoulé.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.47.10";
 import webpush from "npm:web-push@3.6.7";
@@ -236,6 +237,46 @@ Deno.serve(async (req: Request) => {
         }
       }
     }
+    // ----- Bilan du mois : le 1er du mois à 9 h, chacun reçoit SES chiffres du mois écoulé (rien n'est montré aux autres) -----
+    let bilans = 0;
+    if (!essai && parts.day === "01" && minutes >= 9 * 60 && minutes < 10 * 60) {
+      const cle = `bilan_${parts.year}-${parts.month}`;
+      const { data: dj } = await sb.from("secrets_internes").select("valeur").eq("nom", "dernier_bilan_mois").maybeSingle();
+      if ((dj?.valeur ?? "") !== cle) {
+        if (dj) await sb.from("secrets_internes").update({ valeur: cle }).eq("nom", "dernier_bilan_mois");
+        else await sb.from("secrets_internes").insert({ nom: "dernier_bilan_mois", valeur: cle });
+        const deb = new Date(`${aujourdhui}T12:00:00Z`); deb.setUTCMonth(deb.getUTCMonth() - 1);
+        const mDeb = deb.toISOString().slice(0, 7) + "-01", mFin = aujourdhui;
+        const nomMois = new Intl.DateTimeFormat("fr-FR", { month: "long", timeZone: "UTC" }).format(deb);
+        const pids = [...new Set((abos ?? []).map((a: { pompier_id: number }) => a.pompier_id))];
+        if (pids.length) {
+          const { data: cs } = await sb.from("defis_contrib").select("pompier_id,date,valeur,defi_id").in("pompier_id", pids).gte("date", mDeb).lt("date", mFin);
+          const { data: df } = await sb.from("defis").select("id,unite");
+          const { data: pp } = await sb.from("pompiers").select("id,prenom").in("id", pids);
+          const unite: Record<number, string> = {}; (df ?? []).forEach((d: { id: number; unite: string }) => { unite[d.id] = d.unite; });
+          for (const pid of pids) {
+            const mes = (cs ?? []).filter((x: { pompier_id: number }) => x.pompier_id === pid);
+            if (!mes.length) continue;                       // rien ce mois-ci : la relance s'en occupe déjà
+            const jours = new Set(mes.map((x: { date: string }) => String(x.date))).size;
+            const tot: Record<string, number> = {};
+            mes.forEach((x: { defi_id: number; valeur: number }) => { const u = unite[x.defi_id] || ""; tot[u] = (tot[u] || 0) + Number(x.valeur || 0); });
+            const chiffres = Object.entries(tot).map(([u, v]) => `${String(Math.round(v * 10) / 10).replace(".", ",")} ${u}`).join(" + ");
+            const prenom = (pp ?? []).find((x: { id: number }) => x.id === pid)?.prenom ?? "";
+            const mot = jours >= 12 ? "Régularité de machine. Le Sergent-Chef range son sifflet : rien à redire." : jours >= 6 ? "Beau mois ! On garde ce rythme, et on vise un ou deux jours de plus." : "C'est un début. Ce mois-ci, on vise une séance de plus par semaine.";
+            const charge = JSON.stringify({
+              titre: `📈 ${prenom}, ton mois de ${nomMois}`,
+              corps: `${mes.length} séance${mes.length > 1 ? "s" : ""} sur ${jours} jour${jours > 1 ? "s" : ""} · ${chiffres}. ${mot}`,
+              url: "https://galianachristian-cpu.github.io/gestion-icp-sdis34/",
+            });
+            for (const a of (abos ?? []).filter((x: { pompier_id: number }) => x.pompier_id === pid)) {
+              try { await webpush.sendNotification({ endpoint: a.endpoint, keys: { p256dh: a.p256dh, auth: a.auth } }, charge); envoyes++; }
+              catch (e) { const code = (e as { statusCode?: number }).statusCode; if (code === 404 || code === 410) { await sb.from("push_abos").delete().eq("id", a.id); retires++; } }
+            }
+            bilans++;
+          }
+        }
+      }
+    }
     // ----- Anniversaires : à 8 h, tout le centre est prévenu (une fois par jour) -----
     let anniversaires = 0;
     if (!essai && minutes >= 8 * 60 && minutes < 9 * 60) {
@@ -258,7 +299,7 @@ Deno.serve(async (req: Request) => {
         }
       }
     }
-    return Response.json({ heure: `${parts.hour}:${parts.minute}`, jour, abonnes: (abos ?? []).length, concernes: vus, envoyes, retires, defis: defisEnvoyes, sessions: sessionsEnvoyees, pannes: pannesEnvoyees, duels: duelsEnvoyes, anniversaires, relances });
+    return Response.json({ heure: `${parts.hour}:${parts.minute}`, jour, abonnes: (abos ?? []).length, concernes: vus, envoyes, retires, defis: defisEnvoyes, sessions: sessionsEnvoyees, pannes: pannesEnvoyees, duels: duelsEnvoyes, anniversaires, relances, bilans });
   } catch (e) {
     return Response.json({ erreur: (e as Error).message }, { status: 500 });
   }
