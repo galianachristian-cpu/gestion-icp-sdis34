@@ -1225,6 +1225,29 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 .trajet-tv{width:100%;height:auto;margin:0;border-radius:2vh}
 .tv-duo{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:1.4vw;align-items:center;margin:1vh 0 0}
 .tv-duo-t{min-width:0}.tv-duo-t>.tv{height:auto;min-height:0;display:revert}.tv-duo-t>.dfs-cr.tv{display:block}.tv-duo-t .tv-rythme{margin-top:0;font-size:2.6vh}
+
+/* Mode TV sur téléphone en portrait : une seule colonne qu'on fait défiler, barre du haut sur deux lignes */
+@media (orientation:portrait) and (max-width:700px){
+#modeTV{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+#modeTV>.tv{height:auto;min-height:100vh;padding:12px 12px 28px;gap:12px}
+#modeTV .tv-haut{flex-wrap:wrap;gap:8px 10px}
+#modeTV .tv-logo{width:44px;height:44px}
+#modeTV .tv-centre{font-size:16px;letter-spacing:.06em}#modeTV .tv-jour{font-size:12px}
+#modeTV .tv-heure{font-size:30px;margin-left:auto}#modeTV .tv-radio+.tv-heure,#modeTV .tv-noel+.tv-radio{margin-left:auto}
+#modeTV .tv-x{width:32px;height:32px;font-size:14px}
+#modeTV .tv-noel{font-size:12px;padding:4px 10px;margin-left:0}
+#modeTV .tv-haut .tv-meteo{display:none}
+#modeTV .tv-garde-btn{font-size:13px;padding:6px 12px;margin-left:0}
+#modeTV .tv-radio{margin-left:0;order:9;width:100%}#modeTV .tv-radio .tv-rp{min-width:0;flex:1}
+#modeTV .tv-corps{display:flex;flex-direction:column;gap:12px}
+#modeTV .tv-g,#modeTV .tv-d{overflow:visible}#modeTV .tv-d{display:flex;flex-direction:column;gap:10px}
+#modeTV .tv-defi.bdf{padding:14px;overflow:visible;flex:none}
+#modeTV .tv-duo{grid-template-columns:minmax(0,1fr);gap:10px}#modeTV .tv-duo-t .tv-rythme{font-size:14px}
+#modeTV .tv-jauge{zoom:1}
+#modeTV .tv-l{font-size:13px}#modeTV .tv-sec{font-size:12px}#modeTV .tv-l .avatar-mini{width:22px;height:22px;font-size:10px}
+#modeTV .tv-rythme{font-size:14px}#modeTV .tv-humour{font-size:13px}
+#modeTV .tv-qr{order:0}#modeTV .tv-qr .qr{width:96px;height:96px}#modeTV .tv-qr b{font-size:16px}#modeTV .tv-qr span{font-size:12px}
+}
 .noel-tv{aspect-ratio:auto;height:30vh;flex-shrink:0;border-radius:2.4vh;margin:1.6vh 0 1vh}
 #tvRame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9600;background:#000}
 .carte-choix{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}.cc-boite{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px;max-width:340px;width:100%;display:flex;flex-direction:column;gap:10px;text-align:center}.cc-boite b{font-size:18px}.cc-boite p{margin:0;color:var(--muted)}.cc-boite .lien{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit}
