@@ -1331,6 +1331,9 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 .anm-tl .b{height:3.4vh;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}.anm-tl .b i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--primary),var(--accent));animation:anmJauge 1.6s cubic-bezier(.2,.8,.2,1) both}
 .anm-tl b{font-family:var(--titre);font-size:5vh;color:var(--accent);text-align:right;font-variant-numeric:tabular-nums}.anm-tl b small{font-size:2.6vh;color:var(--muted)}
 .anm-tl:first-child .n,.anm-tl:first-child b{font-size:6vh}
+.anm-sv-ic{font-size:14vh;line-height:1;margin-top:3vh;animation:anmPop 1.2s cubic-bezier(.2,1.6,.4,1) both}
+.anm-sv{font-family:var(--titre);font-size:7.5vh;line-height:1.25;color:#fff;max-width:150vh;margin:3vh auto 0}
+.anm-sv-cat{display:inline-block;margin-top:4vh;padding:.8vh 2.4vw;border-radius:99px;border:1px solid rgba(251,191,36,.4);color:var(--accent);font-size:2.8vh;letter-spacing:.14em;text-transform:uppercase}
 .anm-qr{display:inline-flex;align-items:center;gap:2vw;margin-top:4vh;font-size:3vh;color:var(--muted)}.anm-qr .qr{width:16vh;height:16vh}
 .anm-cit{font-family:var(--titre);font-size:9vh;line-height:1.2;font-weight:600;color:#fff;max-width:150vh;margin:0 auto;text-shadow:0 0 3vh rgba(234,88,12,.55)}
 .anm-cit span{display:inline-block;animation:anmMot .7s cubic-bezier(.2,.9,.3,1.3) both}
@@ -1362,7 +1365,7 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 .anm-reg .anm-l{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;margin:8px 0;font-size:15px;text-align:left}.anm-reg .anm-l input[type=checkbox]{width:18px;height:18px;flex:none;margin:0}.anm-reg .anm-l select{margin-left:auto;width:auto;min-width:110px}
 .anm-liste{margin-top:10px;border-top:1px solid var(--border);padding-top:6px}.anm-lg{display:flex;align-items:center;gap:8px}.anm-lg .anm-l{flex:1}
 .anm-note{font-size:12px;color:var(--muted);margin:10px 0 0}
-@media (orientation:portrait){.anm-tl{grid-template-columns:5vh 5vh 1fr 12vh;gap:2vw}.anm-tl .b{display:none}.anm-tl .n,.anm-tl:first-child .n{font-size:3vh}.anm-tl b,.anm-tl:first-child b{font-size:3vh}.anm-tl .avatar-mini{width:5vh!important;height:5vh!important}.anm-corps{align-items:flex-start;overflow-y:auto;padding:9vh 4vw 4vh}.anm-coin{font-size:1.8vh}.anm-titre{font-size:5vh}.anm-sur{font-size:2.4vh}.anm-aide,.anm-obj{font-size:2.4vh}.anm-obj small{font-size:2.2vh}.anm-chrono b{font-size:12vh}.anm-chrono small{font-size:2.4vh}.anm-ex{grid-template-columns:1fr;text-align:center}.anm-ex-d video{max-height:34vh}.anm-cit{font-size:6vh}.anm-geant b{font-size:16vh}.anm-titre.geant{font-size:9vh}.anm-pod{gap:2vw}.anm-av .avatar-mini{width:11vh!important;height:11vh!important}}
+@media (orientation:portrait){.anm-sv{font-size:4.2vh}.anm-sv-ic{font-size:9vh}.anm-tl{grid-template-columns:5vh 5vh 1fr 12vh;gap:2vw}.anm-tl .b{display:none}.anm-tl .n,.anm-tl:first-child .n{font-size:3vh}.anm-tl b,.anm-tl:first-child b{font-size:3vh}.anm-tl .avatar-mini{width:5vh!important;height:5vh!important}.anm-corps{align-items:flex-start;overflow-y:auto;padding:9vh 4vw 4vh}.anm-coin{font-size:1.8vh}.anm-titre{font-size:5vh}.anm-sur{font-size:2.4vh}.anm-aide,.anm-obj{font-size:2.4vh}.anm-obj small{font-size:2.2vh}.anm-chrono b{font-size:12vh}.anm-chrono small{font-size:2.4vh}.anm-ex{grid-template-columns:1fr;text-align:center}.anm-ex-d video{max-height:34vh}.anm-cit{font-size:6vh}.anm-geant b{font-size:16vh}.anm-titre.geant{font-size:9vh}.anm-pod{gap:2vw}.anm-av .avatar-mini{width:11vh!important;height:11vh!important}}
 @media (prefers-reduced-motion:reduce){#tvAnim *{animation:none!important}}
 body.tv-on.tv-souris-cachee,body.tv-on.tv-souris-cachee *{cursor:none!important}
 .cer{width:min(92vw,170vh);text-align:center;color:var(--text)}
@@ -3955,6 +3958,7 @@ var ANIM_TYPES=[
   {id:"citation",nom:"🔥 Citation motivante"},
   {id:"exercice",nom:"⏱️ Exercice du jour"},
   {id:"bravos",nom:"🎉 Anniversaires et bravos"},
+  {id:"saviez",nom:"💡 Le saviez-vous ?"},
   {id:"veille",nom:"🚒 Écran de veille SDIS 34"}
 ];
 var ANIM_CITATIONS=[
@@ -3982,6 +3986,33 @@ var ANIM_CITATIONS=[
   "Ton ICP ne se prépare pas la veille. Il se construit toute l'année.",
   "Sois fier du chemin, pas seulement de l'arrivée.",
   "Ici, personne ne lâche personne."
+];
+// Le saviez-vous ? : conseils santé et récupération, sobres et reconnus (3 par passage, à tour de rôle)
+var ANIM_SAVIEZ=[
+  ["💧","Hydratation","Perdre 2 % de son poids en eau, c'est déjà moins de force et moins d'endurance. Pour 80 kg, ça fait 1,6 litre seulement."],
+  ["💧","Hydratation","La soif arrive quand on manque déjà d'eau. On boit avant, pendant et après l'effort, par petites gorgées."],
+  ["🚽","Hydratation","Le meilleur indicateur est gratuit : une urine claire, c'est bien hydraté. Foncée, il faut boire."],
+  ["🔥","Hydratation","Sous la tenue de feu, on peut perdre plus d'un litre de sueur par heure. Après une intervention, on recharge en eau."],
+  ["😴","Sommeil","Un adulte a besoin de 7 à 9 heures de sommeil. C'est la première des récupérations, et elle est gratuite."],
+  ["😴","Sommeil","C'est pendant le sommeil profond que le corps répare les muscles. Moins de sommeil, moins de progrès."],
+  ["⏰","Sommeil","Après une nuit de garde, une sieste de 20 minutes recharge sans rendre vaseux. Au-delà de 30 minutes, on se réveille groggy."],
+  ["☕","Sommeil","Le café agit pendant plusieurs heures. Pour bien dormir, on évite d'en reprendre en fin d'après-midi."],
+  ["📱","Sommeil","La lumière des écrans retarde l'endormissement. On les pose une demi-heure avant de dormir."],
+  ["🔥","Échauffement","10 minutes d'échauffement font monter la température des muscles : ils sont plus forts, plus souples et se blessent moins."],
+  ["🤸","Étirements","Avant l'effort : échauffement dynamique (montées de genoux, rotations). Les étirements longs et tenus, c'est plutôt après."],
+  ["🧘","Retour au calme","5 à 10 minutes d'effort léger en fin de séance aident le cœur et la respiration à redescendre en douceur."],
+  ["🛌","Récupération","Un muscle travaillé dur a besoin d'environ 48 heures avant d'être resollicité à fond. On alterne les groupes musculaires."],
+  ["🦵","Récupération","Les courbatures arrivent 24 à 72 heures après l'effort. C'est normal : ce sont de petites lésions qui se réparent, pas de l'acide lactique."],
+  ["🥚","Alimentation","Après la séance, un apport de protéines (laitage, œufs, viande, légumineuses) aide les muscles à se reconstruire."],
+  ["🍝","Alimentation","Les glucides sont le carburant des efforts intenses. Avant une grosse séance, on ne part pas le ventre vide."],
+  ["🍺","Récupération","L'alcool déshydrate, abîme la qualité du sommeil et ralentit la réparation des muscles. Pas idéal après la séance."],
+  ["📦","Dos","Pour soulever une charge : pieds écartés, dos droit, charge près du corps, et ce sont les jambes qui poussent."],
+  ["🧱","Dos","Le gainage protège le dos pendant le port de charges et le relevage. Quelques minutes par jour suffisent."],
+  ["🌬️","Respiration","On ne bloque pas sa respiration pendant l'effort : on souffle pendant la poussée, on inspire en revenant."],
+  ["❤️","Cardio","Une fréquence cardiaque au repos qui baisse au fil des mois, c'est le signe d'un cœur plus efficace."],
+  ["🗓️","Régularité","Trois séances moyennes par semaine valent mieux qu'une grosse séance de temps en temps. Le corps progresse avec la régularité."],
+  ["🏃","Activité","L'OMS recommande au moins 150 minutes d'activité modérée par semaine. Soit 30 minutes, 5 jours sur 7."],
+  ["☀️","Chaleur","Le corps s'habitue à la chaleur en une à deux semaines. Aux premières chaleurs, on lève le pied et on boit plus."]
 ];
 var ANIM_REPS={jambes:"12 à 15 répétitions par série",haut:"8 à 12 répétitions par série",abdos:"15 à 20 répétitions par série",dos:"12 à 15 répétitions par série",cardio:"à fond pendant l'effort"};
 var ANIM_TENUS=["chaise","gainage","gainage_lateral","hollow"];
@@ -4126,6 +4157,12 @@ function animHtmlBravos(){
     +'<div class="anm-sur">'+dfsEsc(x.t)+'</div><h1 class="anm-titre geant">'+dfsEsc(x.b)+'</h1><div class="anm-sous grand">'+dfsEsc(x.s)+'</div></div>'}).join("");
   return {fond:"doux",html:h,phases:L.length,confettis:true};
 }
+function animHtmlSaviez(){
+  var L=ANIM_SAVIEZ,k=Math.floor(Date.now()/36e5),h="";  // change chaque heure
+  for(var i=0;i<3;i++){var c=L[(k*3+i)%L.length];
+    h+='<div class="anm-ph" data-ph="'+i+'"><div class="anm-sur">💡 Le saviez-vous ?</div><div class="anm-sv-ic">'+c[0]+'</div><div class="anm-sv">'+dfsEsc(c[2])+'</div><div class="anm-sv-cat">'+dfsEsc(c[1])+'</div></div>'}
+  return {fond:"doux",html:h,phases:3};
+}
 function animHtmlVeille(){
   var now=new Date();
   return {fond:"veille",html:'<div class="anm-veille"><img src="icons/logo.webp" alt="" class="anm-logo"><div class="anm-v-t">SDIS <b>34</b></div><div class="anm-v-c">CIS CRUZY-QUARANTE</div>'
@@ -4134,7 +4171,7 @@ function animHtmlVeille(){
 }
 function animAfficher(id){
   animFermer(true);
-  var r=animReglages(),f={defi:animHtmlDefi,citation:animHtmlCitation,exercice:animHtmlExercice,bravos:animHtmlBravos,veille:animHtmlVeille}[id];
+  var r=animReglages(),f={defi:animHtmlDefi,citation:animHtmlCitation,exercice:animHtmlExercice,bravos:animHtmlBravos,saviez:animHtmlSaviez,veille:animHtmlVeille}[id];
   var c=f&&f();if(!c)return false;
   var dur=Math.max(30,Number(r.duree||2)*60)*1000;
   var el=document.createElement("div");el.id="tvAnim";el.className="anm-"+id;
