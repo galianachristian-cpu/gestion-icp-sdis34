@@ -1323,6 +1323,14 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 .anm-pm b{font-family:var(--titre);font-size:5vh;display:flex;align-items:center;gap:1vh}.anm-pm b .medaille{height:5vh}
 .anm-pm span{font-size:3vh;color:var(--muted)}
 .anm-av .avatar-mini{width:18vh!important;height:18vh!important;font-size:7vh!important;border-width:.6vh!important}
+.anm-top{display:flex;flex-direction:column;gap:1.6vh;margin:4vh auto 0;max-width:130vh;text-align:left}
+.anm-tl{display:grid;grid-template-columns:7vh 7vh 26vh 1fr 22vh;align-items:center;gap:1.6vw;animation:anmIn .7s cubic-bezier(.2,.9,.3,1) both}
+.anm-tl .r{font-family:var(--titre);font-size:4.4vh;text-align:center;color:var(--muted)}.anm-tl .r .medaille{height:6vh}
+.anm-tl .avatar-mini{width:7vh!important;height:7vh!important;font-size:2.8vh!important}
+.anm-tl .n{font-family:var(--titre);font-size:4.6vh;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.anm-tl .b{height:3.4vh;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}.anm-tl .b i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--primary),var(--accent));animation:anmJauge 1.6s cubic-bezier(.2,.8,.2,1) both}
+.anm-tl b{font-family:var(--titre);font-size:5vh;color:var(--accent);text-align:right;font-variant-numeric:tabular-nums}.anm-tl b small{font-size:2.6vh;color:var(--muted)}
+.anm-tl:first-child .n,.anm-tl:first-child b{font-size:6vh}
 .anm-qr{display:inline-flex;align-items:center;gap:2vw;margin-top:4vh;font-size:3vh;color:var(--muted)}.anm-qr .qr{width:16vh;height:16vh}
 .anm-cit{font-family:var(--titre);font-size:9vh;line-height:1.2;font-weight:600;color:#fff;max-width:150vh;margin:0 auto;text-shadow:0 0 3vh rgba(234,88,12,.55)}
 .anm-cit span{display:inline-block;animation:anmMot .7s cubic-bezier(.2,.9,.3,1.3) both}
@@ -1354,7 +1362,7 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 .anm-reg .anm-l{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;margin:8px 0;font-size:15px;text-align:left}.anm-reg .anm-l input[type=checkbox]{width:18px;height:18px;flex:none;margin:0}.anm-reg .anm-l select{margin-left:auto;width:auto;min-width:110px}
 .anm-liste{margin-top:10px;border-top:1px solid var(--border);padding-top:6px}.anm-lg{display:flex;align-items:center;gap:8px}.anm-lg .anm-l{flex:1}
 .anm-note{font-size:12px;color:var(--muted);margin:10px 0 0}
-@media (orientation:portrait){.anm-corps{align-items:flex-start;overflow-y:auto;padding:9vh 4vw 4vh}.anm-coin{font-size:1.8vh}.anm-titre{font-size:5vh}.anm-sur{font-size:2.4vh}.anm-aide,.anm-obj{font-size:2.4vh}.anm-obj small{font-size:2.2vh}.anm-chrono b{font-size:12vh}.anm-chrono small{font-size:2.4vh}.anm-ex{grid-template-columns:1fr;text-align:center}.anm-ex-d video{max-height:34vh}.anm-cit{font-size:6vh}.anm-geant b{font-size:16vh}.anm-titre.geant{font-size:9vh}.anm-pod{gap:2vw}.anm-av .avatar-mini{width:11vh!important;height:11vh!important}}
+@media (orientation:portrait){.anm-tl{grid-template-columns:5vh 5vh 1fr 12vh;gap:2vw}.anm-tl .b{display:none}.anm-tl .n,.anm-tl:first-child .n{font-size:3vh}.anm-tl b,.anm-tl:first-child b{font-size:3vh}.anm-tl .avatar-mini{width:5vh!important;height:5vh!important}.anm-corps{align-items:flex-start;overflow-y:auto;padding:9vh 4vw 4vh}.anm-coin{font-size:1.8vh}.anm-titre{font-size:5vh}.anm-sur{font-size:2.4vh}.anm-aide,.anm-obj{font-size:2.4vh}.anm-obj small{font-size:2.2vh}.anm-chrono b{font-size:12vh}.anm-chrono small{font-size:2.4vh}.anm-ex{grid-template-columns:1fr;text-align:center}.anm-ex-d video{max-height:34vh}.anm-cit{font-size:6vh}.anm-geant b{font-size:16vh}.anm-titre.geant{font-size:9vh}.anm-pod{gap:2vw}.anm-av .avatar-mini{width:11vh!important;height:11vh!important}}
 @media (prefers-reduced-motion:reduce){#tvAnim *{animation:none!important}}
 body.tv-on.tv-souris-cachee,body.tv-on.tv-souris-cachee *{cursor:none!important}
 .cer{width:min(92vw,170vh);text-align:center;color:var(--text)}
@@ -4066,15 +4074,21 @@ function animHtmlDefi(){
     +'<div class="anm-geant"><b class="anm-cpt" data-n="'+escAttr(avenir?0:S.total)+'">0</b><em>/ '+dfsNum(d.objectif)+' '+u+'</em></div>'
     +'<div class="anm-jauge" style="--p:'+Math.min(100,pct)+'%"><i></i><span>'+pct+' %</span></div>'
     +'<div class="anm-sous">'+(avenir?'⏳ Départ dans '+dfsJoursAvant(d)+' jour'+(dfsJoursAvant(d)>1?'s':''):S.atteint?'🎉 Objectif atteint ! On vise le palier bonus':'📅 Encore '+jr+' jour'+(jr>1?'s':'')+' pour y arriver')+'</div></div>';
-  var p2='<div class="anm-ph" data-ph="1"><div class="anm-sur">🏅 Les plus réguliers</div><h1 class="anm-titre">'+dfsEsc(d.titre)+'</h1>'
+  // classement au total sur tout le défi (ceux qui ont fait le plus de km, de reps…)
+  var top=avenir?[]:S.classement.filter(function(c){return EXCLUS_TITRES.indexOf(c.pid)===-1}).slice(0,5),mx=top.length?top[0].v:1;
+  var pK='<div class="anm-ph" data-ph="1"><div class="anm-sur">🏆 Le plus de '+u+' depuis le départ</div><h1 class="anm-titre">'+dfsEsc(d.titre)+'</h1>'
+    +(top.length?'<div class="anm-top">'+top.map(function(c,i){return '<div class="anm-tl" style="animation-delay:'+(.2+i*.25)+'s"><span class="r">'+(i<3?MEDAILLES[i]:(i+1))+'</span>'+avatarMini(c.pid,initialesDe(c.pid))
+      +'<span class="n">'+dfsEsc(prenomDe(c.pid))+'</span><span class="b"><i style="width:'+Math.max(4,Math.round(100*c.v/mx))+'%;animation-delay:'+(.5+i*.25)+'s"></i></span><b>'+dfsNum(c.v)+' <small>'+u+'</small></b></div>'}).join("")+'</div>'
+      :'<div class="anm-sous grand">Personne n\'a encore ouvert le compteur.<br>Qui sera le premier ?</div>')+'</div>';
+  var p2='<div class="anm-ph" data-ph="2"><div class="anm-sur">🏅 Les plus réguliers</div><h1 class="anm-titre">'+dfsEsc(d.titre)+'</h1>'
     +(pod.length?'<div class="anm-pod">'+pod.map(function(c,i){return '<div class="anm-pm" style="animation-delay:'+(.3+i*.35)+'s"><div class="anm-av">'+avatarMini(c.pid,initialesDe(c.pid))+'</div><b>'+MEDAILLES[i]+' '+dfsEsc(prenomDe(c.pid))+'</b><span>'+c.jours+' j · '+dfsNum(c.v)+' '+u+'</span></div>'}).join("")+'</div>'
       :'<div class="anm-sous grand">La place est libre cette semaine.<br>Qui la prend ?</div>')+'</div>';
-  var p3='<div class="anm-ph" data-ph="2"><div class="anm-sur">💪 Ce qu\'il reste à faire</div>'
+  var p3='<div class="anm-ph" data-ph="3"><div class="anm-sur">💪 Ce qu\'il reste à faire</div>'
     +(avenir?'<div class="anm-geant"><b>J-'+dfsJoursAvant(d)+'</b></div><div class="anm-sous grand">'+dfsEsc(dfsTexteAnnonce(d))+'</div>'
      :S.atteint?'<div class="anm-geant"><b>+'+dfsNum(S.total-Number(d.objectif))+'</b><em>'+u+' au-delà de l\'objectif</em></div><div class="anm-sous grand">Chaque séance compte encore. On ne lâche rien !</div>'
      :'<div class="anm-geant"><b>'+dfsRythme(reste/jr,d.unite)+'</b><em>'+u+' par jour</em></div><div class="anm-sous grand">pendant '+jr+' jour'+(jr>1?'s':'')+' pour atteindre '+dfsNum(d.objectif)+' '+u+'.<br>À plusieurs, ça passe !</div>')
     +'<div class="anm-qr">'+qrSvg(lienAjout())+'<span>Fini ta séance ? Scanne et ajoute-la.</span></div></div>';
-  return {fond:"doux",html:p1+p2+p3,phases:3};
+  return {fond:"doux",html:p1+pK+p2+p3,phases:4};
 }
 function animHtmlCitation(){
   var L=ANIM_CITATIONS,k=ANIM.tour,h="";
