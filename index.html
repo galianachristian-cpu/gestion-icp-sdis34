@@ -1334,6 +1334,11 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 .anm-sv-ic{font-size:14vh;line-height:1;margin-top:3vh;animation:anmPop 1.2s cubic-bezier(.2,1.6,.4,1) both}
 .anm-sv{font-family:var(--titre);font-size:7.5vh;line-height:1.25;color:#fff;max-width:150vh;margin:3vh auto 0}
 .anm-sv-cat{display:inline-block;margin-top:4vh;padding:.8vh 2.4vw;border-radius:99px;border:1px solid rgba(251,191,36,.4);color:var(--accent);font-size:2.8vh;letter-spacing:.14em;text-transform:uppercase}
+.anm-cd{display:flex;justify-content:center;gap:2.4vw;margin-top:4vh}
+.anm-cd div{min-width:22vh;padding:2vh 1.4vw;border-radius:3vh;background:rgba(255,255,255,.05);border:.3vh solid rgba(234,88,12,.5);box-shadow:0 0 4vh rgba(234,88,12,.2)}
+.anm-cd b{display:block;font-family:var(--titre);font-size:17vh;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums;text-shadow:0 0 4vh rgba(251,191,36,.45)}
+.anm-cd div:first-child b{color:#fff}
+.anm-cd small{font-size:2.8vh;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .anm-qr{display:inline-flex;align-items:center;gap:2vw;margin-top:4vh;font-size:3vh;color:var(--muted)}.anm-qr .qr{width:16vh;height:16vh}
 .anm-cit{font-family:var(--titre);font-size:9vh;line-height:1.2;font-weight:600;color:#fff;max-width:150vh;margin:0 auto;text-shadow:0 0 3vh rgba(234,88,12,.55)}
 .anm-cit span{display:inline-block;animation:anmMot .7s cubic-bezier(.2,.9,.3,1.3) both}
@@ -1365,7 +1370,7 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 .anm-reg .anm-l{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;margin:8px 0;font-size:15px;text-align:left}.anm-reg .anm-l input[type=checkbox]{width:18px;height:18px;flex:none;margin:0}.anm-reg .anm-l select{margin-left:auto;width:auto;min-width:110px}
 .anm-liste{margin-top:10px;border-top:1px solid var(--border);padding-top:6px}.anm-lg{display:flex;align-items:center;gap:8px}.anm-lg .anm-l{flex:1}
 .anm-note{font-size:12px;color:var(--muted);margin:10px 0 0}
-@media (orientation:portrait){.anm-sv{font-size:4.2vh}.anm-sv-ic{font-size:9vh}.anm-tl{grid-template-columns:5vh 5vh 1fr 12vh;gap:2vw}.anm-tl .b{display:none}.anm-tl .n,.anm-tl:first-child .n{font-size:3vh}.anm-tl b,.anm-tl:first-child b{font-size:3vh}.anm-tl .avatar-mini{width:5vh!important;height:5vh!important}.anm-corps{align-items:flex-start;overflow-y:auto;padding:9vh 4vw 4vh}.anm-coin{font-size:1.8vh}.anm-titre{font-size:5vh}.anm-sur{font-size:2.4vh}.anm-aide,.anm-obj{font-size:2.4vh}.anm-obj small{font-size:2.2vh}.anm-chrono b{font-size:12vh}.anm-chrono small{font-size:2.4vh}.anm-ex{grid-template-columns:1fr;text-align:center}.anm-ex-d video{max-height:34vh}.anm-cit{font-size:6vh}.anm-geant b{font-size:16vh}.anm-titre.geant{font-size:9vh}.anm-pod{gap:2vw}.anm-av .avatar-mini{width:11vh!important;height:11vh!important}}
+@media (orientation:portrait){.anm-cd{gap:2vw}.anm-cd div{min-width:0;flex:1;padding:1.4vh 1vw}.anm-cd b{font-size:6vh}.anm-cd small{font-size:1.4vh}.anm-sv{font-size:4.2vh}.anm-sv-ic{font-size:9vh}.anm-tl{grid-template-columns:5vh 5vh 1fr 12vh;gap:2vw}.anm-tl .b{display:none}.anm-tl .n,.anm-tl:first-child .n{font-size:3vh}.anm-tl b,.anm-tl:first-child b{font-size:3vh}.anm-tl .avatar-mini{width:5vh!important;height:5vh!important}.anm-corps{align-items:flex-start;overflow-y:auto;padding:9vh 4vw 4vh}.anm-coin{font-size:1.8vh}.anm-titre{font-size:5vh}.anm-sur{font-size:2.4vh}.anm-aide,.anm-obj{font-size:2.4vh}.anm-obj small{font-size:2.2vh}.anm-chrono b{font-size:12vh}.anm-chrono small{font-size:2.4vh}.anm-ex{grid-template-columns:1fr;text-align:center}.anm-ex-d video{max-height:34vh}.anm-cit{font-size:6vh}.anm-geant b{font-size:16vh}.anm-titre.geant{font-size:9vh}.anm-pod{gap:2vw}.anm-av .avatar-mini{width:11vh!important;height:11vh!important}}
 @media (prefers-reduced-motion:reduce){#tvAnim *{animation:none!important}}
 body.tv-on.tv-souris-cachee,body.tv-on.tv-souris-cachee *{cursor:none!important}
 .cer{width:min(92vw,170vh);text-align:center;color:var(--text)}
@@ -3959,6 +3964,7 @@ var ANIM_TYPES=[
   {id:"exercice",nom:"⏱️ Exercice du jour"},
   {id:"bravos",nom:"🎉 Anniversaires et bravos"},
   {id:"saviez",nom:"💡 Le saviez-vous ?"},
+  {id:"rebours",nom:"⏳ Compte à rebours"},
   {id:"veille",nom:"🚒 Écran de veille SDIS 34"}
 ];
 var ANIM_CITATIONS=[
@@ -4064,6 +4070,7 @@ function animBravos(){
 function animDispo(id){
   if(id==="defi"){var d=dfsDefiDuBandeau();return !!d}
   if(id==="bravos")return animBravos().length>0;
+  if(id==="rebours")return animRebours().length>0;
   return true;
 }
 // Particules sur un canvas (braises qui montent, étincelles) ; une seule boucle, arrêtée à la fermeture
@@ -4163,6 +4170,37 @@ function animHtmlSaviez(){
     h+='<div class="anm-ph" data-ph="'+i+'"><div class="anm-sur">💡 Le saviez-vous ?</div><div class="anm-sv-ic">'+c[0]+'</div><div class="anm-sv">'+dfsEsc(c[2])+'</div><div class="anm-sv-cat">'+dfsEsc(c[1])+'</div></div>'}
   return {fond:"doux",html:h,phases:3};
 }
+// Compte à rebours : seulement si une session ICP est programmée ; on y ajoute la fin (ou le départ) du défi en cours.
+// Le compte écran ne passe pas forcément par le chargement des sessions : on les relit nous-mêmes (date seulement).
+var animSessions=null,animSessionsT=0;
+function animChargerSessions(){
+  if(Date.now()-animSessionsT<30*60e3||typeof supabaseClient==="undefined")return;animSessionsT=Date.now();
+  try{Promise.resolve(supabaseClient.from("sessions_icp").select("date,heure,lieu").gte("date",dfsIso(new Date())).order("date")).then(function(r){if(r&&!r.error)animSessions=r.data||[]},function(){})}catch(e){}
+}
+function animRebours(){
+  var t=dfsIso(new Date()),L=[];
+  var S=(animSessions&&animSessions.length?animSessions:(typeof sessionsIcp!=="undefined"?sessionsIcp:[])).filter(function(x){return x&&x.date&&x.date>=t}).sort(function(a,b){return a.date.localeCompare(b.date)})[0];
+  if(S){var h=/^\d{1,2}[:h]\d{2}/.test(S.heure||"")?S.heure.replace("h",":").slice(0,5):"08:00";
+    L.push({ic:"📋",t:"Prochaine session ICP",cible:S.date+"T"+(h.length===4?"0"+h:h)+":00",s:new Date(S.date+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+(S.heure?" · "+S.heure:"")+(S.lieu?" · "+S.lieu:""),m:"Rameur, Luc Léger, souplesse, pompes, tractions : on se prépare !"})}
+  if(!S)return L;  // pas de session ICP programmée : l'animation est sautée
+  var d=dfsDefiDuBandeau();
+  if(d&&!dfsAVenir(d))L.push({ic:iconeDefi(d),t:"Fin du défi « "+d.titre+" »",cible:d.fin+"T23:59:59",s:"Le "+new Date(d.fin+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+" à minuit",m:dfsStats(d).atteint?"Objectif atteint : chaque km de plus compte pour le bonus !":"Il reste "+dfsNum(Math.max(0,Number(d.objectif)-dfsStats(d).total))+" "+(d.unite||"")+" à faire. Tout le monde s'y met !"});
+  else if(d&&dfsAVenir(d))L.push({ic:iconeDefi(d),t:"Départ du défi « "+d.titre+" »",cible:d.debut+"T00:00:00",s:"Le "+new Date(d.debut+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}),m:"Préparez vos baskets !"});
+  return L;
+}
+function animHtmlRebours(){
+  var L=animRebours();if(!L.length)return null;
+  var h=L.map(function(x,i){return '<div class="anm-ph" data-ph="'+i+'"><div class="anm-sur">⏳ Compte à rebours</div><h1 class="anm-titre">'+(x.ic.charAt(0)==="<"?x.ic:dfsEsc(x.ic))+' '+dfsEsc(x.t)+'</h1>'
+    +'<div class="anm-cd" data-cible="'+escAttr(x.cible)+'">'+["jours","heures","min","s"].map(function(u){return '<div><b>--</b><small>'+u+'</small></div>'}).join("")+'</div>'
+    +'<div class="anm-sous grand">'+dfsEsc(x.s)+'</div><div class="anm-sous">'+dfsEsc(x.m)+'</div></div>'}).join("");
+  return {fond:"braises",html:h,phases:L.length,rebours:true};
+}
+function animReboursMaj(){
+  document.querySelectorAll("#tvAnim .anm-cd").forEach(function(el){
+    var r=Math.max(0,Math.floor((new Date(el.getAttribute("data-cible"))-Date.now())/1000)),v=[Math.floor(r/86400),Math.floor(r%86400/3600),Math.floor(r%3600/60),r%60];
+    el.querySelectorAll("b").forEach(function(b,i){var t=i?String(v[i]).padStart(2,"0"):String(v[i]);if(b.textContent!==t)b.textContent=t});
+  });
+}
 function animHtmlVeille(){
   var now=new Date();
   return {fond:"veille",html:'<div class="anm-veille"><img src="icons/logo.webp" alt="" class="anm-logo"><div class="anm-v-t">SDIS <b>34</b></div><div class="anm-v-c">CIS CRUZY-QUARANTE</div>'
@@ -4171,7 +4209,7 @@ function animHtmlVeille(){
 }
 function animAfficher(id){
   animFermer(true);
-  var r=animReglages(),f={defi:animHtmlDefi,citation:animHtmlCitation,exercice:animHtmlExercice,bravos:animHtmlBravos,saviez:animHtmlSaviez,veille:animHtmlVeille}[id];
+  var r=animReglages(),f={defi:animHtmlDefi,citation:animHtmlCitation,exercice:animHtmlExercice,bravos:animHtmlBravos,saviez:animHtmlSaviez,rebours:animHtmlRebours,veille:animHtmlVeille}[id];
   var c=f&&f();if(!c)return false;
   var dur=Math.max(30,Number(r.duree||2)*60)*1000;
   var el=document.createElement("div");el.id="tvAnim";el.className="anm-"+id;
@@ -4189,6 +4227,7 @@ function animAfficher(id){
       var cpt=el.querySelector('.anm-ph.on .anm-cpt');if(cpt)animCompte(cpt);
       if(c.confettis){try{confettis()}catch(e){}}}}
     if(c.exercice)animChrono(t);
+    if(c.rebours)animReboursMaj();
     if(Date.now()>=ANIM.fin||animBloquee())animFermer();
   }
   tic();ANIM.t=setInterval(tic,250);
@@ -4210,6 +4249,7 @@ function animFermer(vite){
 function animTic(){
   var r=animReglages();
   if(!document.body.classList.contains("tv-on")){ANIM.prochaine=0;return}
+  animChargerSessions();
   if(!ANIM.prochaine){ANIM.prochaine=Date.now()+Number(r.tous||10)*60e3;return}
   if(!r.on||ANIM.el||Date.now()<ANIM.prochaine||animBloquee()||tvAlerteOcc)return;
   var L=ANIM_TYPES.map(function(x){return x.id}).filter(function(id){return (r.off||[]).indexOf(id)===-1});
