@@ -1339,6 +1339,13 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 .anm-cd b{display:block;font-family:var(--titre);font-size:17vh;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums;text-shadow:0 0 4vh rgba(251,191,36,.45)}
 .anm-cd div:first-child b{color:#fff}
 .anm-cd small{font-size:2.8vh;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.anm-gp{display:flex;align-items:center;gap:4vw;text-align:left;max-width:180vh}
+.anm-gp-sgt{height:50vh;border-radius:3vh;filter:drop-shadow(0 0 5vh rgba(234,88,12,.45));animation:anmPop 1.2s cubic-bezier(.2,1.4,.4,1) both}
+.anm-gp .anm-sur{font-size:2.8vh}.anm-gp-j{font-size:8.5vh;margin-top:1.6vh;white-space:nowrap}.anm-gp-h{font-family:var(--titre);font-size:15vh;line-height:1;color:var(--accent);text-shadow:0 0 5vh rgba(251,191,36,.5)}
+.anm-cd.petit{justify-content:flex-start;gap:1.4vw;margin-top:3vh}.anm-cd.petit div{min-width:13vh;padding:1.2vh 1vw;text-align:center}.anm-cd.petit b{font-size:8vh}.anm-cd.petit small{font-size:2vh}
+.gp-carte{display:flex;align-items:center;gap:12px;border-color:color-mix(in srgb,var(--primary) 50%,var(--border))}.gp-ic{font-size:32px}.gp-carte small{display:block;color:var(--accent);font-weight:700}.gp-carte b{display:block;font-size:18px}.gp-carte em{display:block;font-style:normal;color:var(--muted);font-size:13px}
+.gp-admin .gp-champs{flex-wrap:wrap;gap:10px}.gp-admin .gp-champs label{display:flex;align-items:center;gap:6px}.gp-admin .prow{margin-top:8px}
+.pbtn.gp-wa{background:#25d366;color:#fff;border-color:#25d366}
 .anm-qr{display:inline-flex;align-items:center;gap:2vw;margin-top:4vh;font-size:3vh;color:var(--muted)}.anm-qr .qr{width:16vh;height:16vh}
 .anm-cit{font-family:var(--titre);font-size:9vh;line-height:1.2;font-weight:600;color:#fff;max-width:150vh;margin:0 auto;text-shadow:0 0 3vh rgba(234,88,12,.55)}
 .anm-cit span{display:inline-block;animation:anmMot .7s cubic-bezier(.2,.9,.3,1.3) both}
@@ -1370,7 +1377,7 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 .anm-reg .anm-l{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;margin:8px 0;font-size:15px;text-align:left}.anm-reg .anm-l input[type=checkbox]{width:18px;height:18px;flex:none;margin:0}.anm-reg .anm-l select{margin-left:auto;width:auto;min-width:110px}
 .anm-liste{margin-top:10px;border-top:1px solid var(--border);padding-top:6px}.anm-lg{display:flex;align-items:center;gap:8px}.anm-lg .anm-l{flex:1}
 .anm-note{font-size:12px;color:var(--muted);margin:10px 0 0}
-@media (orientation:portrait){.anm-cd{gap:2vw}.anm-cd div{min-width:0;flex:1;padding:1.4vh 1vw}.anm-cd b{font-size:6vh}.anm-cd small{font-size:1.4vh}.anm-sv{font-size:4.2vh}.anm-sv-ic{font-size:9vh}.anm-tl{grid-template-columns:5vh 5vh 1fr 12vh;gap:2vw}.anm-tl .b{display:none}.anm-tl .n,.anm-tl:first-child .n{font-size:3vh}.anm-tl b,.anm-tl:first-child b{font-size:3vh}.anm-tl .avatar-mini{width:5vh!important;height:5vh!important}.anm-corps{align-items:flex-start;overflow-y:auto;padding:9vh 4vw 4vh}.anm-coin{font-size:1.8vh}.anm-titre{font-size:5vh}.anm-sur{font-size:2.4vh}.anm-aide,.anm-obj{font-size:2.4vh}.anm-obj small{font-size:2.2vh}.anm-chrono b{font-size:12vh}.anm-chrono small{font-size:2.4vh}.anm-ex{grid-template-columns:1fr;text-align:center}.anm-ex-d video{max-height:34vh}.anm-cit{font-size:6vh}.anm-geant b{font-size:16vh}.anm-titre.geant{font-size:9vh}.anm-pod{gap:2vw}.anm-av .avatar-mini{width:11vh!important;height:11vh!important}}
+@media (orientation:portrait){.anm-gp{flex-direction:column;text-align:center}.anm-gp-sgt{height:24vh}.anm-gp-j{font-size:5vh;white-space:normal}.anm-gp-h{font-size:10vh}.anm-cd.petit{justify-content:center}.anm-cd.petit b{font-size:5vh}.anm-cd{gap:2vw}.anm-cd div{min-width:0;flex:1;padding:1.4vh 1vw}.anm-cd b{font-size:6vh}.anm-cd small{font-size:1.4vh}.anm-sv{font-size:4.2vh}.anm-sv-ic{font-size:9vh}.anm-tl{grid-template-columns:5vh 5vh 1fr 12vh;gap:2vw}.anm-tl .b{display:none}.anm-tl .n,.anm-tl:first-child .n{font-size:3vh}.anm-tl b,.anm-tl:first-child b{font-size:3vh}.anm-tl .avatar-mini{width:5vh!important;height:5vh!important}.anm-corps{align-items:flex-start;overflow-y:auto;padding:9vh 4vw 4vh}.anm-coin{font-size:1.8vh}.anm-titre{font-size:5vh}.anm-sur{font-size:2.4vh}.anm-aide,.anm-obj{font-size:2.4vh}.anm-obj small{font-size:2.2vh}.anm-chrono b{font-size:12vh}.anm-chrono small{font-size:2.4vh}.anm-ex{grid-template-columns:1fr;text-align:center}.anm-ex-d video{max-height:34vh}.anm-cit{font-size:6vh}.anm-geant b{font-size:16vh}.anm-titre.geant{font-size:9vh}.anm-pod{gap:2vw}.anm-av .avatar-mini{width:11vh!important;height:11vh!important}}
 @media (prefers-reduced-motion:reduce){#tvAnim *{animation:none!important}}
 body.tv-on.tv-souris-cachee,body.tv-on.tv-souris-cachee *{cursor:none!important}
 .cer{width:min(92vw,170vh);text-align:center;color:var(--text)}
@@ -3965,6 +3972,7 @@ var ANIM_TYPES=[
   {id:"bravos",nom:"🎉 Anniversaires et bravos"},
   {id:"saviez",nom:"💡 Le saviez-vous ?"},
   {id:"rebours",nom:"⏳ Compte à rebours"},
+  {id:"garde",nom:"🚒 Prochaine séance de garde"},
   {id:"veille",nom:"🚒 Écran de veille SDIS 34"}
 ];
 var ANIM_CITATIONS=[
@@ -4071,6 +4079,7 @@ function animDispo(id){
   if(id==="defi"){var d=dfsDefiDuBandeau();return !!d}
   if(id==="bravos")return animBravos().length>0;
   if(id==="rebours")return animRebours().length>0;
+  if(id==="garde")return !!gardeProchaine();
   return true;
 }
 // Particules sur un canvas (braises qui montent, étincelles) ; une seule boucle, arrêtée à la fermeture
@@ -4174,7 +4183,8 @@ function animHtmlSaviez(){
 // Le compte écran ne passe pas forcément par le chargement des sessions : on les relit nous-mêmes (date seulement).
 var animSessions=null,animSessionsT=0;
 function animChargerSessions(){
-  if(Date.now()-animSessionsT<30*60e3||typeof supabaseClient==="undefined")return;animSessionsT=Date.now();
+  if(Date.now()-animSessionsT<10*60e3||typeof supabaseClient==="undefined")return;animSessionsT=Date.now();
+  try{chargerGardeProchaine()}catch(e){}
   try{Promise.resolve(supabaseClient.from("sessions_icp").select("date,heure,lieu").gte("date",dfsIso(new Date())).order("date")).then(function(r){if(r&&!r.error)animSessions=r.data||[]},function(){})}catch(e){}
 }
 function animRebours(){
@@ -4201,6 +4211,15 @@ function animReboursMaj(){
     el.querySelectorAll("b").forEach(function(b,i){var t=i?String(v[i]).padStart(2,"0"):String(v[i]);if(b.textContent!==t)b.textContent=t});
   });
 }
+function animHtmlGarde(){
+  var g=gardeProchaine();if(!g)return null;var d=gardeProchaineDate(g);
+  var h='<div class="anm-gp"><img src="img/mascotte/sergent-chef-buste.webp" alt="" class="anm-gp-sgt"><div><div class="anm-sur">🚒 Prochaine séance de garde · '+dfsEsc(gardeQuand(g))+'</div>'
+    +'<h1 class="anm-titre geant anm-gp-j">'+dfsEsc(gardeJourTxt(g))+'</h1>'+(g.heure?'<div class="anm-gp-h">'+dfsEsc(gardeHeureTxt(g))+'</div>':'')
+    +(g.note?'<div class="anm-sous grand">'+dfsEsc(g.note)+'</div>':'')
+    +'<div class="anm-cd petit" data-cible="'+escAttr(d.toISOString())+'">'+["jours","heures","min","s"].map(function(u){return '<div><b>--</b><small>'+u+'</small></div>'}).join("")+'</div>'
+    +'<div class="anm-sous">Tout le monde est attendu. On y va ensemble ! 💪</div></div></div>';
+  return {fond:"braises",html:h,phases:0,rebours:true};
+}
 function animHtmlVeille(){
   var now=new Date();
   return {fond:"veille",html:'<div class="anm-veille"><img src="icons/logo.webp" alt="" class="anm-logo"><div class="anm-v-t">SDIS <b>34</b></div><div class="anm-v-c">CIS CRUZY-QUARANTE</div>'
@@ -4209,7 +4228,7 @@ function animHtmlVeille(){
 }
 function animAfficher(id){
   animFermer(true);
-  var r=animReglages(),f={defi:animHtmlDefi,citation:animHtmlCitation,exercice:animHtmlExercice,bravos:animHtmlBravos,saviez:animHtmlSaviez,rebours:animHtmlRebours,veille:animHtmlVeille}[id];
+  var r=animReglages(),f={defi:animHtmlDefi,citation:animHtmlCitation,exercice:animHtmlExercice,bravos:animHtmlBravos,saviez:animHtmlSaviez,rebours:animHtmlRebours,garde:animHtmlGarde,veille:animHtmlVeille}[id];
   var c=f&&f();if(!c)return false;
   var dur=Math.max(30,Number(r.duree||2)*60)*1000;
   var el=document.createElement("div");el.id="tvAnim";el.className="anm-"+id;
@@ -5825,6 +5844,59 @@ var CALENDRIER_DEFIS=[
 ];
 function moisAVenir(){var t=new Date(),L=[];for(var i=1;i<=12;i++){var d=new Date(t.getFullYear(),t.getMonth()+i,1);L.push({an:d.getFullYear(),m:d.getMonth()+1})}return L}
 function defiDuMois(an,m){var deb=an+"-"+String(m).padStart(2,"0");return dfsListe.filter(function(d){return d.debut.slice(0,7)===deb})[0]||null}
+// ===== PROCHAINE SÉANCE DE GARDE (reglages_icp, clé « seance_garde ») : l'admin donne une date et une heure,
+// tout le monde la voit dans Défis, la télé l'annonce en plein écran, et un bouton la partage sur WhatsApp.
+var GARDE_PROCHAINE=null,gardeProchaineChargee=false;
+async function chargerGardeProchaine(){
+  try{var r=await supabaseClient.from("reglages_icp").select("valeur").eq("cle","seance_garde").maybeSingle();if(!r.error)GARDE_PROCHAINE=r.data&&r.data.valeur&&r.data.valeur.date?r.data.valeur:null}catch(e){}
+  gardeProchaineChargee=true;
+}
+// la séance reste annoncée jusqu'à une heure après son début
+function gardeProchaine(){var g=GARDE_PROCHAINE;if(!g||!g.date)return null;var t=gardeProchaineDate(g);return t&&t.getTime()+36e5>Date.now()?g:null}
+function gardeProchaineDate(g){var h=/^\d{1,2}:\d{2}$/.test(g.heure||"")?g.heure:"12:00";var d=new Date(g.date+"T"+(h.length===4?"0"+h:h)+":00");return isNaN(d)?null:d}
+function gardeQuand(g){
+  var d=gardeProchaineDate(g),a=new Date();a.setHours(0,0,0,0);var j=new Date(d);j.setHours(0,0,0,0);var n=Math.round((j-a)/864e5);
+  return n===0?"aujourd'hui":n===1?"demain":"dans "+n+" jours";
+}
+function gardeJourTxt(g){var t=gardeProchaineDate(g).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});return t.charAt(0).toUpperCase()+t.slice(1)}
+function gardeHeureTxt(g){return g.heure?g.heure.replace(":","h"):""}
+function gardeMessage(g){
+  return "🚒 Séance de garde "+gardeQuand(g)+" : "+gardeJourTxt(g).toLowerCase()+(g.heure?" à "+gardeHeureTxt(g):"")+" au CIS Cruzy-Quarante."+(g.note?"\n"+g.note:"")+"\n💪 On compte sur vous ! "+lienAppli();
+}
+function gardePartager(){
+  var g=gardeProchaine();if(!g){showToast("Enregistre d'abord une date","info");return}
+  var txt=gardeMessage(g);
+  // sur téléphone : la feuille de partage (WhatsApp, SMS…) ; sinon WhatsApp Web avec le message déjà écrit
+  if(navigator.share){navigator.share({text:txt}).catch(function(){});return}
+  window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank");
+}
+function gardeProchaineHtml(){
+  if(!gardeProchaineChargee){chargerGardeProchaine().then(function(){renderDefis()});return ""}
+  var g=gardeProchaine();
+  if(!isAdmin){
+    if(!g)return "";
+    return '<div class="pcard gp-carte"><span class="gp-ic">🚒</span><div><small>Prochaine séance de garde · '+dfsEsc(gardeQuand(g))+'</small><b>'+dfsEsc(gardeJourTxt(g))+(g.heure?' à '+dfsEsc(gardeHeureTxt(g)):'')+'</b>'+(g.note?'<em>'+dfsEsc(g.note)+'</em>':'')+'</div></div>';
+  }
+  var v=g||{date:"",heure:"18:30",note:""};
+  return '<div class="pcard gp-admin"><div class="sec">🚒 Prochaine séance de garde</div>'
+    +(g?'<p class="note">Annoncée : <b>'+dfsEsc(gardeJourTxt(g))+(g.heure?' à '+dfsEsc(gardeHeureTxt(g)):'')+'</b> ('+dfsEsc(gardeQuand(g))+'). Elle passe en grand sur la télé de la salle.</p>'
+      :'<p class="note">Aucune séance prévue. Donne une date et une heure : elle s\'affiche ici pour tout le monde et en grand sur la télé.</p>')
+    +'<div class="prow gp-champs"><label>Le <input type="date" id="gpDate" value="'+escAttr(v.date)+'"></label><label>à <input type="time" id="gpHeure" value="'+escAttr(v.heure||"18:30")+'"></label></div>'
+    +'<div class="prow"><input type="text" id="gpNote" maxlength="120" placeholder="Petit mot (facultatif) : ex. tenue de sport, on finit par un rameur" value="'+escAttr(v.note||"")+'" style="flex:1"></div>'
+    +'<div class="prow" style="flex-wrap:wrap;gap:8px"><button class="pbtn pri" onclick="sauverGardeProchaine()">Enregistrer</button>'
+    +(g?'<button class="pbtn gp-wa" onclick="gardePartager()">📲 Partager sur WhatsApp</button><button class="pbtn" onclick="effacerGardeProchaine()">Effacer</button>':'')+'</div></div>';
+}
+async function sauverGardeProchaine(){
+  var v={date:document.getElementById("gpDate").value,heure:document.getElementById("gpHeure").value||"",note:(document.getElementById("gpNote").value||"").trim().slice(0,120)};
+  if(!v.date){showToast("Choisis une date","info");return}
+  if(gardeProchaineDate(v).getTime()+36e5<Date.now()){showToast("Cette date est déjà passée","info");return}
+  try{var r=await supabaseClient.from("reglages_icp").upsert({cle:"seance_garde",valeur:v,maj:new Date().toISOString()});if(r.error)throw r.error;
+    GARDE_PROCHAINE=v;renderDefis();showToast("🚒 Séance de garde annoncée. Tu peux la partager sur WhatsApp","success")}catch(e){showToast("Impossible : "+(e.message||e),"error")}
+}
+async function effacerGardeProchaine(){
+  try{var r=await supabaseClient.from("reglages_icp").upsert({cle:"seance_garde",valeur:{},maj:new Date().toISOString()});if(r.error)throw r.error;
+    GARDE_PROCHAINE=null;renderDefis();showToast("Séance de garde retirée","success")}catch(e){showToast("Impossible : "+(e.message||e),"error")}
+}
 // ===== RELANCE DU SERGENT-CHEF (admin) : réglage lu par la fonction serveur envoyer-rappels =====
 var RELANCE={actif:true,jours:7,heure:"18:30"},relanceChargee=false,relanceEnvois=[];
 async function chargerRelance(){
@@ -8447,7 +8519,7 @@ function renderDefis(){
   if(dfsErreur){box.innerHTML='<div class="pcard"><p style="color:#f87171">⚠️ '+dfsEsc(dfsErreur)+'</p></div>';return}
   if(dfsForm){box.innerHTML=dfsFormulaire();dfsEnterFx();return}
   var h="",L=dfsVisibles();
-  h+=fetesHtml();
+  h+=fetesHtml()+gardeProchaineHtml();
   if(isAdmin) h+='<div class="dfs-barre"><button class="pbtn pri" onclick="dfsNouveau()">➕ Lancer un défi</button>'+boutonBilanCentreHtml()+'</div>'+programmeAnneeHtml()+relanceHtml();
   if(!L.length){
     h+='<div class="pcard">'+etatVide("trophee","Pas de défi en cours",isAdmin?"Lance le premier : choisis un thème, un objectif et une récompense."
