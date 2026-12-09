@@ -1287,6 +1287,75 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 #tvCeremonie .cer{animation:cerIn .6s ease both}
 #tvCeremonie.fin .cer{opacity:0;transition:opacity .5s}
 @keyframes cerIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+/* ===== ANIMATIONS PLEIN ÉCRAN (mode TV) ===== */
+.tv-anim-btn{flex-shrink:0;width:5vh;height:5vh;border-radius:50%;border:1px solid var(--border);background:var(--surface2);font-size:2.4vh;cursor:pointer;line-height:1}
+.tv-anim-btn.off{opacity:.4}
+#tvAnim{position:fixed;inset:0;z-index:9640;overflow:hidden;color:var(--text);background:radial-gradient(ellipse at 50% 110%,rgba(234,88,12,.35),transparent 60%),radial-gradient(ellipse at 50% -20%,rgba(251,191,36,.15),transparent 55%),#0c0a09;animation:cerIn .7s ease both;user-select:none;-webkit-user-select:none}
+#tvAnim.fin{opacity:0;transition:opacity .6s}
+#tvAnim.anm-citation{background:radial-gradient(ellipse at 50% 120%,rgba(220,38,38,.55),rgba(234,88,12,.25) 40%,transparent 70%),#0a0605}
+#tvAnim.anm-veille{background:radial-gradient(ellipse at 50% 50%,rgba(234,88,12,.12),transparent 60%),#050403}
+#tvAnim .anm-fond{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.anm-coin{position:absolute;top:2.4vh;left:2.4vw;display:flex;align-items:center;gap:1vh;font-size:2.4vh;color:var(--muted);letter-spacing:.06em;z-index:2}
+.anm-coin img{width:4vh;height:4vh;object-fit:contain}
+#tvAnim.anm-veille .anm-coin{display:none}
+.anm-barre{position:absolute;left:0;right:0;bottom:0;height:.7vh;background:rgba(255,255,255,.06);z-index:2}
+.anm-barre i{display:block;height:100%;width:100%;transform-origin:left;background:linear-gradient(90deg,var(--primary),var(--accent));animation:anmBarre linear both}
+@keyframes anmBarre{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.anm-corps{position:relative;z-index:1;height:100%;display:flex;align-items:center;justify-content:center;padding:8vh 5vw;box-sizing:border-box;text-align:center}
+.anm-ph{display:none;width:100%;max-width:170vh}
+.anm-ph.on{display:block;animation:anmIn .8s cubic-bezier(.2,.9,.3,1) both}
+@keyframes anmIn{from{opacity:0;transform:translateY(4vh) scale(.98)}to{opacity:1;transform:none}}
+.anm-sur{font-size:3.4vh;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.anm-titre{font-family:var(--titre);font-size:7vh;line-height:1.05;margin:1.2vh 0 0;font-weight:700}
+.anm-titre.geant{font-size:14vh;color:#fff;text-shadow:0 0 4vh rgba(234,88,12,.6)}
+.anm-titre .moustache{height:6vh;vertical-align:middle;margin-left:1vw}
+.anm-geant{display:flex;align-items:baseline;justify-content:center;gap:1.6vw;margin-top:3vh;flex-wrap:wrap}
+.anm-geant b{font-family:var(--titre);font-size:24vh;line-height:.9;color:var(--accent);text-shadow:0 0 5vh rgba(251,191,36,.45);font-variant-numeric:tabular-nums}
+.anm-geant em{font-style:normal;font-size:5vh;color:var(--muted)}
+.anm-jauge{position:relative;height:6vh;margin:4vh auto 0;max-width:140vh;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);overflow:hidden}
+.anm-jauge i{position:absolute;inset:0 auto 0 0;width:var(--p);border-radius:99px;background:linear-gradient(90deg,var(--primary),var(--accent));box-shadow:0 0 3vh rgba(234,88,12,.7);animation:anmJauge 3s cubic-bezier(.2,.8,.2,1) .4s both}
+@keyframes anmJauge{from{width:0}}
+.anm-jauge span{position:relative;line-height:6vh;font-family:var(--titre);font-size:3.6vh;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.anm-sous{margin-top:3vh;font-size:3.6vh;color:var(--muted)}
+.anm-sous.grand{font-size:4.4vh;color:var(--text);line-height:1.35}
+.anm-pod{display:flex;justify-content:center;gap:4vw;margin-top:5vh}
+.anm-pm{display:flex;flex-direction:column;align-items:center;gap:1.4vh;animation:cerMonte 1s cubic-bezier(.2,1.4,.4,1) both}
+.anm-pm b{font-family:var(--titre);font-size:5vh;display:flex;align-items:center;gap:1vh}.anm-pm b .medaille{height:5vh}
+.anm-pm span{font-size:3vh;color:var(--muted)}
+.anm-av .avatar-mini{width:18vh!important;height:18vh!important;font-size:7vh!important;border-width:.6vh!important}
+.anm-qr{display:inline-flex;align-items:center;gap:2vw;margin-top:4vh;font-size:3vh;color:var(--muted)}.anm-qr .qr{width:16vh;height:16vh}
+.anm-cit{font-family:var(--titre);font-size:9vh;line-height:1.2;font-weight:600;color:#fff;max-width:150vh;margin:0 auto;text-shadow:0 0 3vh rgba(234,88,12,.55)}
+.anm-cit span{display:inline-block;animation:anmMot .7s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes anmMot{from{opacity:0;transform:translateY(3vh) scale(.8);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.anm-signe{margin-top:5vh;font-size:3vh;color:var(--accent);letter-spacing:.1em;animation:anmIn 1s 3s both}
+.anm-ex{display:grid;grid-template-columns:1.1fr 1fr;gap:4vw;align-items:center;width:100%;max-width:180vh;text-align:left}
+.anm-aide{font-size:3.4vh;color:var(--muted);margin:1.6vh 0 0;line-height:1.35}
+.anm-obj{margin-top:2.4vh;font-size:3.6vh;font-weight:700}.anm-obj small{font-size:3vh;font-weight:400;color:var(--muted)}
+.anm-chrono{margin-top:3vh;display:inline-flex;flex-direction:column;align-items:center;padding:2vh 4vw;border-radius:3vh;background:rgba(255,255,255,.05);border:.4vh solid var(--border);min-width:36vh;transition:background .3s,border-color .3s}
+.anm-chrono small{font-size:3.6vh;font-weight:800;letter-spacing:.14em}
+.anm-chrono b{font-family:var(--titre);font-size:22vh;line-height:1;font-variant-numeric:tabular-nums}
+.anm-chrono span{font-size:3vh;color:var(--muted)}
+.anm-chrono.effort{border-color:var(--primary);background:rgba(234,88,12,.18)}.anm-chrono.effort b,.anm-chrono.effort small{color:#fb923c}
+.anm-chrono.recup{border-color:#22c55e;background:rgba(34,197,94,.12)}.anm-chrono.recup b,.anm-chrono.recup small{color:#4ade80}
+.anm-chrono.fini{border-color:var(--accent)}.anm-chrono.fini small{color:var(--accent)}
+.anm-ex-d video{width:100%;max-height:78vh;border-radius:3vh;background:#000;object-fit:contain;box-shadow:0 0 6vh rgba(234,88,12,.25)}
+.anm-ic{display:flex;align-items:center;justify-content:center;gap:3vw;margin-bottom:2vh}.anm-ic>span{font-size:16vh;line-height:1;animation:anmPop 1.2s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes anmPop{from{transform:scale(0) rotate(-20deg)}to{transform:none}}
+.anm-veille{display:flex;flex-direction:column;align-items:center;animation:anmDerive 90s ease-in-out infinite alternate}
+@keyframes anmDerive{0%{transform:translate(-4vw,-3vh)}50%{transform:translate(4vw,2vh)}100%{transform:translate(-2vw,4vh)}}
+.anm-logo{width:30vh;height:30vh;object-fit:contain;animation:anmRespire 6s ease-in-out infinite;filter:drop-shadow(0 0 4vh rgba(234,88,12,.5))}
+@keyframes anmRespire{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.05);opacity:1}}
+.anm-v-t{font-family:var(--titre);font-size:6vh;letter-spacing:.3em;margin-top:3vh}.anm-v-t b{color:var(--primary)}
+.anm-v-c{font-size:3vh;letter-spacing:.4em;color:var(--muted);margin-top:.6vh}
+.anm-v-h{font-family:var(--titre);font-size:16vh;line-height:1;margin-top:4vh;color:var(--accent);font-variant-numeric:tabular-nums}
+.anm-v-d{font-size:3.2vh;color:var(--muted);text-transform:capitalize;margin-top:1vh}
+.anm-v-m{margin-top:3vh;font-size:2.6vh;letter-spacing:.3em;text-transform:uppercase;color:rgba(251,191,36,.6)}
+.anm-reg{max-width:420px;width:100%}.anm-reg h3{margin:0 0 12px}
+.anm-l{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:15px}.anm-l select{margin-left:auto}
+.anm-liste{margin-top:10px;border-top:1px solid var(--border);padding-top:6px}.anm-lg{display:flex;align-items:center;gap:8px}.anm-lg .anm-l{flex:1}
+.anm-note{font-size:12px;color:var(--muted);margin:10px 0 0}
+@media (orientation:portrait){.anm-ex{grid-template-columns:1fr;text-align:center}.anm-ex-d video{max-height:34vh}.anm-cit{font-size:6vh}.anm-geant b{font-size:16vh}.anm-titre.geant{font-size:9vh}.anm-pod{gap:2vw}.anm-av .avatar-mini{width:11vh!important;height:11vh!important}}
+@media (prefers-reduced-motion:reduce){#tvAnim *{animation:none!important}}
 body.tv-on.tv-souris-cachee,body.tv-on.tv-souris-cachee *{cursor:none!important}
 .cer{width:min(92vw,170vh);text-align:center;color:var(--text)}
 .cer-t small{display:block;font-size:3vh;color:#fbbf24;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
@@ -3266,7 +3335,7 @@ function ouvrirModeTV(){
 }
 function fermerModeTV(){
   setTimeout(function(){try{appliquerNoel()}catch(e){}},50);rameFermer();
-  clearInterval(tvTimer);clearInterval(tvHorloge);
+  clearInterval(tvTimer);clearInterval(tvHorloge);animFermer(true);ANIM.prochaine=0;
   var el=document.getElementById("modeTV");if(el){el.classList.add("hidden");el.innerHTML="";}
   if(radioAudio&&radioEtat!=='off'){var garde=radioVoulue();radioCouper();radioMemo(garde)}
   document.body.classList.remove("tv-on");
@@ -3600,7 +3669,7 @@ function renderTV(){
   var haut=(NOEL_ON?'<div class="tv-guirlande">'+guirlandeHtml(40)+'</div>':'')+'<div class="tv-haut'+(NOEL_ON&&joursAvantNoel()<=31?' avec-noel':'')+'"><img src="icons/logo.webp" alt="" class="tv-logo"><div><div class="tv-centre">CIS <b>CRUZY-QUARANTE</b></div>'
     +'<div class="tv-jour">'+now.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+'</div></div>'+meteoHtml()
     +(NOEL_ON&&joursAvantNoel()<=31?'<span class="tv-noel">🎄 '+(joursAvantNoel()===0?"Joyeux Noël !":"J-"+joursAvantNoel()+" avant Noël")+'</span>':'')
-    +gardeBoutonHtml()+radioHtml()+'<div class="tv-heure">'+now.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+'</div>'
+    +gardeBoutonHtml()+radioHtml()+animBoutonHtml()+'<div class="tv-heure">'+now.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+'</div>'
     +'<button class="tv-x" onclick="fermerModeTV()" title="Quitter le mode TV">✕</button></div>';
   if(!d){el.innerHTML='<div class="tv">'+haut+'<div class="tv-vide">'+etatVide("trophee","Pas de défi en cours","Le prochain défi du centre arrive bientôt. En attendant : on garde la forme 💪")+'</div></div>';return;}
   var S=dfsStats(d),avenir=dfsAVenir(d),th=themeHumour(d);
@@ -3847,7 +3916,7 @@ function cerPodium(d){
   return Object.keys(par).map(function(k){var p=par[k];return {pid:p.pid,jours:Object.keys(p.jours).length,v:p.v}}).sort(function(a,b){return (b.v-a.v)||(b.jours-a.jours)}).slice(0,3);
 }
 function ceremonieTic(force){
-  if(!document.body.classList.contains("tv-on")||tvEstNuit()||(typeof GARDE!=="undefined"&&GARDE.on)||(typeof rameCadre!=="undefined"&&rameCadre)||document.getElementById("tvCeremonie"))return;
+  if(!document.body.classList.contains("tv-on")||tvEstNuit()||(typeof GARDE!=="undefined"&&GARDE.on)||(typeof rameCadre!=="undefined"&&rameCadre)||document.getElementById("tvCeremonie")||document.getElementById("tvAnim"))return;
   if(!force&&Date.now()-cerDerniere<15*60e3)return;
   var d=cerDefi();if(!d)return;cerDerniere=Date.now();ceremonieAfficher(d);
 }
@@ -3868,6 +3937,263 @@ function ceremonieAfficher(d){
   sgtDire(["clairon",S.atteint?"atteint-"+(1+hasard(2)):"general-"+(1+hasard(7))]);
   clearTimeout(cerT);cerT=setTimeout(function(){el.classList.add("fin");setTimeout(function(){el.remove()},500)},45000);
   el.onclick=function(){el.remove();clearTimeout(cerT)};
+}
+// ===== ANIMATIONS PLEIN ÉCRAN (mode TV) : toutes les 10 min, 2 min d'animation puis retour au mode TV =====
+// Cinq animations à tour de rôle : défi du moment, citation, exercice du jour, anniversaires et bravos, écran de veille.
+// Réglages propres à chaque télé (bouton 🎬 du mode TV), gardés sur l'appareil : rien n'est écrit dans la base.
+// Jamais la nuit, ni pendant une Séance de garde, la Rame en direct ou la cérémonie de fin de défi.
+var ANIM_TYPES=[
+  {id:"defi",nom:"🏁 Défi du moment"},
+  {id:"citation",nom:"🔥 Citation motivante"},
+  {id:"exercice",nom:"⏱️ Exercice du jour"},
+  {id:"bravos",nom:"🎉 Anniversaires et bravos"},
+  {id:"veille",nom:"🚒 Écran de veille SDIS 34"}
+];
+var ANIM_CITATIONS=[
+  "La forme ne se stocke pas. Elle s'entretient, une séance après l'autre.",
+  "Le jour où l'appel tombe, c'est l'entraînement d'aujourd'hui qui répond.",
+  "On ne s'entraîne pas pour être fort. On s'entraîne pour être prêt.",
+  "Personne ne se souvient de la séance qu'il a ratée. Tout le monde se souvient de celle qu'il a terminée.",
+  "Le feu ne fait pas de pause. Ta préparation non plus.",
+  "Une équipe est aussi forte que celui qui s'entraîne le moins. Ne sois pas celui-là.",
+  "Petit effort tous les jours, gros résultat à la fin de l'année.",
+  "La motivation te fait commencer. L'habitude te fait continuer.",
+  "Chaque goutte de sueur à la salle, c'est une goutte d'énergie en intervention.",
+  "Tu n'as pas besoin d'aller vite. Tu as besoin de ne pas t'arrêter.",
+  "Le corps arrive là où la tête l'emmène.",
+  "Ce qui est dur aujourd'hui sera ton échauffement dans trois mois.",
+  "Être pompier, c'est porter les autres. Commence par bien porter ton corps.",
+  "Fais-le pour toi. Fais-le pour ton binôme. Fais-le pour ceux qui t'attendent.",
+  "On ne choisit pas l'intervention. On choisit d'y arriver en forme.",
+  "La régularité bat le talent quand le talent ne vient pas s'entraîner.",
+  "Un tour de plus. Une rép de plus. Un pas de plus. C'est comme ça qu'on gagne.",
+  "La fatigue passe. La fierté reste.",
+  "Le meilleur moment pour s'entraîner, c'était hier. Le deuxième meilleur, c'est maintenant.",
+  "Ensemble on va plus loin. Et au rameur aussi.",
+  "Courage, discipline, dévouement : ça se travaille aussi à la salle.",
+  "Ton ICP ne se prépare pas la veille. Il se construit toute l'année.",
+  "Sois fier du chemin, pas seulement de l'arrivée.",
+  "Ici, personne ne lâche personne."
+];
+var ANIM_REPS={jambes:"12 à 15 répétitions par série",haut:"8 à 12 répétitions par série",abdos:"15 à 20 répétitions par série",dos:"12 à 15 répétitions par série",cardio:"à fond pendant l'effort"};
+var ANIM_TENUS=["chaise","gainage","gainage_lateral","hollow"];
+function animReglages(){
+  var r={on:true,tous:10,duree:2,off:[]};
+  try{var s=JSON.parse(localStorage.getItem("icp_tv_anim")||"null");if(s){for(var k in s)r[k]=s[k]}}catch(e){}
+  return r;
+}
+function animSauver(r){try{localStorage.setItem("icp_tv_anim",JSON.stringify(r))}catch(e){}}
+var ANIM={el:null,prochaine:0,fin:0,t:null,raf:null,tour:0,type:null,phaseT:null};
+function animBoutonHtml(){var r=animReglages();return '<button class="tv-anim-btn'+(r.on?'':' off')+'" onclick="event.stopPropagation();animOuvrirReglages()" title="Animations plein écran">🎬</button>'}
+function animBloquee(){
+  return !document.body.classList.contains("tv-on")||document.visibilityState==="hidden"||tvEstNuit()
+    ||(typeof GARDE!=="undefined"&&GARDE.on)||(typeof rameCadre!=="undefined"&&rameCadre)||!!document.getElementById("tvCeremonie")
+    ||!!document.getElementById("animReglages");
+}
+// Bravos du moment : anniversaires, pompier du mois, records perso battus, nouveaux badges (7 derniers jours), paliers du défi
+function animBravos(){
+  var L=[],vu={};
+  try{annivsDuJour().forEach(function(p){L.push({ic:"🎂",t:"Joyeux anniversaire",b:p.prenom||"",s:"Tout le centre te souhaite une belle journée !"})})}catch(e){}
+  try{if(moisTitreVisible()){var M=pompierDuMois();if(M)L.push({ic:"🏅",t:titreDuMois(M.pid)+" "+deMois(M.mois),b:dfsNom(M.pid),s:M.jours+" jours d'entraînement",pid:M.pid})}}catch(e){}
+  var lim=dfsIso(new Date(Date.now()-7*864e5));
+  try{
+    // record perso : la meilleure séance d'un défi, battue cette semaine (il fallait un record avant)
+    dfsListe.forEach(function(d){
+      var par={};dfsContrib.forEach(function(x){if(x.defi_id===d.id)(par[x.pompier_id]=par[x.pompier_id]||[]).push(x)});
+      Object.keys(par).forEach(function(k){
+        var A=par[k].filter(function(x){return x.date<lim}),N=par[k].filter(function(x){return x.date>=lim});if(!A.length||!N.length)return;
+        var avant=Math.max.apply(null,A.map(function(x){return Number(x.valeur)||0})),mx=Math.max.apply(null,N.map(function(x){return Number(x.valeur)||0}));
+        if(mx>avant&&!vu["r"+k+d.id]){vu["r"+k+d.id]=1;L.push({ic:"🏆",t:"Record perso battu",b:prenomDe(+k),s:dfsNum(mx)+" "+(d.unite||"")+" en une séance · "+(d.titre||""),pid:+k})}
+      });
+    });
+  }catch(e){}
+  try{
+    // nouveaux badges : ceux gagnés avec les séances des 7 derniers jours
+    var tout=dfsContrib,pids={};tout.forEach(function(x){if(x.date>=lim)pids[x.pompier_id]=1});
+    Object.keys(pids).forEach(function(k){
+      var pid=+k,apres=badgesPerso(pid),avant;
+      try{dfsContrib=tout.filter(function(x){return x.date<lim});avant=badgesPerso(pid)}finally{dfsContrib=tout}
+      apres.filter(function(b){return avant.indexOf(b)===-1}).slice(-1).forEach(function(b){var em=b.split(" ")[0];
+        L.push({ic:em,t:"Nouveau badge",b:prenomDe(pid),s:b.slice(em.length+1),pid:pid})});
+    });
+  }catch(e){dfsContrib=tout||dfsContrib}
+  try{var d=dfsDefiDuBandeau();if(d&&!dfsAVenir(d)){var S=dfsStats(d),n=nbPaliersBonus(d,S.total);
+    if(n>0)L.push({ic:"🚀",t:"Palier bonus franchi",b:dfsNum(S.total)+" "+(d.unite||""),s:(d.titre||"")+" · bravo à tout le centre"});
+    else if(S.atteint)L.push({ic:"✅",t:"Objectif atteint",b:d.titre||"",s:dfsNum(S.total)+" / "+dfsNum(d.objectif)+" "+(d.unite||"")+" · bravo à tout le centre"})}}catch(e){}
+  return L.slice(0,8);
+}
+function animDispo(id){
+  if(id==="defi"){var d=dfsDefiDuBandeau();return !!d}
+  if(id==="bravos")return animBravos().length>0;
+  return true;
+}
+// Particules sur un canvas (braises qui montent, étincelles) ; une seule boucle, arrêtée à la fermeture
+function animParticules(cv,mode){
+  if(MOUVEMENT_REDUIT||!cv||!cv.getContext)return;
+  var c=cv.getContext("2d"),W=0,H=0,P=[],n=mode==="veille"?45:mode==="braises"?90:40;
+  function taille(){W=cv.width=Math.round(cv.clientWidth||innerWidth);H=cv.height=Math.round(cv.clientHeight||innerHeight)}
+  function neuve(debut){return {x:Math.random()*W,y:debut?Math.random()*H:H+10,r:(mode==="veille"?1:1.5)+Math.random()*(mode==="braises"?3.5:2),
+    v:.4+Math.random()*(mode==="braises"?1.6:1.1),o:Math.random()*6.28,a:.4+Math.random()*.6,h:mode==="veille"?40+Math.random()*15:15+Math.random()*30}}
+  taille();for(var i=0;i<n;i++)P.push(neuve(true));
+  var t0=performance.now();
+  function pas(now){
+    if(!cv.isConnected)return;var t=(now-t0)/1000;
+    if(cv.width!==Math.round(cv.clientWidth))taille();
+    c.clearRect(0,0,W,H);c.globalCompositeOperation="lighter";
+    P.forEach(function(p,i){p.y-=p.v;p.x+=Math.sin(t*1.3+p.o)*.6;
+      var vie=Math.max(0,Math.min(1,p.y/H)),al=p.a*vie*(.6+.4*Math.sin(t*6+p.o));
+      if(p.y<-10)P[i]=neuve(false);
+      c.fillStyle="hsla("+p.h+",100%,"+(mode==="veille"?70:58)+"%,"+al.toFixed(2)+")";
+      c.beginPath();c.arc(p.x,p.y,p.r,0,6.283);c.fill();
+    });
+    c.globalCompositeOperation="source-over";
+    ANIM.raf=requestAnimationFrame(pas);
+  }
+  ANIM.raf=requestAnimationFrame(pas);
+}
+// Petit bip au changement effort / récup (seulement si le son est permis sur cette télé)
+function animBip(aigu){
+  try{if(!tvSonPossible())return;var A=animBip.ctx||(animBip.ctx=new (window.AudioContext||window.webkitAudioContext)());
+    var o=A.createOscillator(),g=A.createGain();o.frequency.value=aigu?1320:880;g.gain.value=.12;o.connect(g);g.connect(A.destination);
+    o.start();g.gain.exponentialRampToValueAtTime(.0001,A.currentTime+.35);o.stop(A.currentTime+.4)}catch(e){}
+}
+function animHtmlDefi(){
+  var d=dfsDefiDuBandeau();if(!d)return null;
+  var S=dfsStats(d),avenir=dfsAVenir(d),u=dfsEsc(d.unite||""),pct=avenir?0:pctAffiche(d,S),now=new Date();
+  var fin=new Date(d.fin+"T23:59:59"),jr=Math.max(1,Math.ceil((fin-now)/864e5)),reste=Math.max(0,Number(d.objectif)-S.total);
+  var pod=avenir?[]:dfsPodium(d,0);
+  var p1='<div class="anm-ph" data-ph="0"><div class="anm-sur">'+iconeDefi(d)+' Défi du moment</div><h1 class="anm-titre">'+dfsEsc(d.titre)+(estMovember(d)?MOUSTACHE:'')+'</h1>'
+    +'<div class="anm-geant"><b class="anm-cpt" data-n="'+escAttr(avenir?0:S.total)+'">0</b><em>/ '+dfsNum(d.objectif)+' '+u+'</em></div>'
+    +'<div class="anm-jauge" style="--p:'+Math.min(100,pct)+'%"><i></i><span>'+pct+' %</span></div>'
+    +'<div class="anm-sous">'+(avenir?'⏳ Départ dans '+dfsJoursAvant(d)+' jour'+(dfsJoursAvant(d)>1?'s':''):S.atteint?'🎉 Objectif atteint ! On vise le palier bonus':'📅 Encore '+jr+' jour'+(jr>1?'s':'')+' pour y arriver')+'</div></div>';
+  var p2='<div class="anm-ph" data-ph="1"><div class="anm-sur">🏅 Les plus réguliers</div><h1 class="anm-titre">'+dfsEsc(d.titre)+'</h1>'
+    +(pod.length?'<div class="anm-pod">'+pod.map(function(c,i){return '<div class="anm-pm" style="animation-delay:'+(.3+i*.35)+'s"><div class="anm-av">'+avatarMini(c.pid,initialesDe(c.pid))+'</div><b>'+MEDAILLES[i]+' '+dfsEsc(prenomDe(c.pid))+'</b><span>'+c.jours+' j · '+dfsNum(c.v)+' '+u+'</span></div>'}).join("")+'</div>'
+      :'<div class="anm-sous grand">La place est libre cette semaine.<br>Qui la prend ?</div>')+'</div>';
+  var p3='<div class="anm-ph" data-ph="2"><div class="anm-sur">💪 Ce qu\'il reste à faire</div>'
+    +(avenir?'<div class="anm-geant"><b>J-'+dfsJoursAvant(d)+'</b></div><div class="anm-sous grand">'+dfsEsc(dfsTexteAnnonce(d))+'</div>'
+     :S.atteint?'<div class="anm-geant"><b>+'+dfsNum(S.total-Number(d.objectif))+'</b><em>'+u+' au-delà de l\'objectif</em></div><div class="anm-sous grand">Chaque séance compte encore. On ne lâche rien !</div>'
+     :'<div class="anm-geant"><b>'+dfsRythme(reste/jr,d.unite)+'</b><em>'+u+' par jour</em></div><div class="anm-sous grand">pendant '+jr+' jour'+(jr>1?'s':'')+' pour atteindre '+dfsNum(d.objectif)+' '+u+'.<br>À plusieurs, ça passe !</div>')
+    +'<div class="anm-qr">'+qrSvg(lienAjout())+'<span>Fini ta séance ? Scanne et ajoute-la.</span></div></div>';
+  return {fond:"doux",html:p1+p2+p3,phases:3};
+}
+function animHtmlCitation(){
+  var L=ANIM_CITATIONS,k=ANIM.tour,h="";
+  for(var i=0;i<4;i++){var q=L[(k*4+i)%L.length],w=q.split(" ");
+    h+='<div class="anm-ph" data-ph="'+i+'"><div class="anm-cit">'+w.map(function(m,j){return '<span style="animation-delay:'+(.25+j*.14).toFixed(2)+'s">'+dfsEsc(m)+'</span>'}).join(" ")+'</div><div class="anm-signe">Le Sergent-Chef · CIS Cruzy-Quarante</div></div>'}
+  return {fond:"braises",html:h,phases:4};
+}
+function animExerciceDuJour(){
+  var ok=GARDE_EX.filter(function(e){return e.fam!=="calme"&&e.niv<=1}),j=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+  return {ex:ok[j%ok.length],coach:j%2?"f":"h"};
+}
+function animHtmlExercice(){
+  var x=animExerciceDuJour(),e=x.ex,tenu=ANIM_TENUS.indexOf(e.k)!==-1;
+  var h='<div class="anm-ex"><div class="anm-ex-g"><div class="anm-sur">⏱️ Exercice du jour</div><h1 class="anm-titre">'+dfsEsc(e.n)+'</h1>'
+    +'<p class="anm-aide">'+dfsEsc(e.aide)+'</p>'
+    +'<div class="anm-obj">🎯 3 séries de 30 s · 10 s de récup<br><small>'+(tenu?'on tient la position jusqu\'au bip':ANIM_REPS[e.fam]||"")+'</small></div>'
+    +'<div class="anm-chrono"><small id="anmEtat">PRÉPARE-TOI</small><b id="anmChrono">10</b><span id="anmSerie">Série 1 / 3</span></div></div>'
+    +'<div class="anm-ex-d"><video src="'+escAttr(gardeVid(e.k,x.coach))+'" autoplay muted loop playsinline></video></div></div>';
+  return {fond:"doux",html:h,phases:0,exercice:true};
+}
+// Chrono : 10 s de préparation, puis 3 × (30 s d'effort + 10 s de récup), le reste en « bravo »
+function animChrono(t){
+  var et=document.getElementById("anmEtat"),ch=document.getElementById("anmChrono"),se=document.getElementById("anmSerie");if(!et)return;
+  var bloc=document.querySelector("#tvAnim .anm-chrono"),s=Math.floor(t),txt,reste,serie,mode;
+  if(s<10){mode="prep";reste=10-s;txt="PRÉPARE-TOI";serie=1}
+  else if(s<130){var k=s-10,i=Math.floor(k/40),r=k%40;serie=i+1;if(r<30){mode="effort";reste=30-r;txt="EFFORT !"}else{mode="recup";reste=40-r;txt=i===2?"TERMINÉ":"RÉCUP"}}
+  if(s>=130||(serie===3&&mode==="recup")){mode="fini";et.textContent="BRAVO !";ch.textContent="💪";se.textContent="3 séries faites";bloc.className="anm-chrono fini";return}
+  if(bloc.className!=="anm-chrono "+mode){bloc.className="anm-chrono "+mode;if(mode!=="prep")animBip(mode==="effort")}
+  et.textContent=txt;ch.textContent=reste;se.textContent="Série "+serie+" / 3";
+}
+function animHtmlBravos(){
+  var L=animBravos();
+  if(!L.length)L=[{ic:"💪",t:"Pas de fête aujourd'hui",b:"À vous de jouer !",s:"Le prochain record, c'est peut-être le tien."}];
+  var h=L.map(function(x,i){return '<div class="anm-ph anm-bravo" data-ph="'+i+'"><div class="anm-ic">'+(x.pid?'<div class="anm-av">'+avatarMini(x.pid,initialesDe(x.pid))+'</div>':'')+'<span>'+dfsEsc(x.ic)+'</span></div>'
+    +'<div class="anm-sur">'+dfsEsc(x.t)+'</div><h1 class="anm-titre geant">'+dfsEsc(x.b)+'</h1><div class="anm-sous grand">'+dfsEsc(x.s)+'</div></div>'}).join("");
+  return {fond:"doux",html:h,phases:L.length,confettis:true};
+}
+function animHtmlVeille(){
+  var now=new Date();
+  return {fond:"veille",html:'<div class="anm-veille"><img src="icons/logo.webp" alt="" class="anm-logo"><div class="anm-v-t">SDIS <b>34</b></div><div class="anm-v-c">CIS CRUZY-QUARANTE</div>'
+    +'<div class="anm-v-h" id="anmHeure">'+now.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+'</div>'
+    +'<div class="anm-v-d">'+now.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+'</div><div class="anm-v-m">Courage et dévouement</div></div>',phases:0,veille:true};
+}
+function animAfficher(id){
+  animFermer(true);
+  var r=animReglages(),f={defi:animHtmlDefi,citation:animHtmlCitation,exercice:animHtmlExercice,bravos:animHtmlBravos,veille:animHtmlVeille}[id];
+  var c=f&&f();if(!c)return false;
+  var dur=Math.max(30,Number(r.duree||2)*60)*1000;
+  var el=document.createElement("div");el.id="tvAnim";el.className="anm-"+id;
+  el.innerHTML='<canvas class="anm-fond"></canvas><div class="anm-coin">'+'<img src="icons/logo.webp" alt="">CIS Cruzy-Quarante · <span id="anmCoinH"></span></div>'
+    +'<div class="anm-corps">'+c.html+'</div><div class="anm-barre"><i style="animation-duration:'+dur+'ms"></i></div>';
+  document.body.appendChild(el);ANIM.el=el;ANIM.type=id;ANIM.fin=Date.now()+dur;
+  el.onclick=function(e){e.stopPropagation();animFermer()};
+  animParticules(el.querySelector("canvas"),c.fond);
+  var debut=Date.now(),ph=-1,nb=c.phases;
+  function tic(){
+    if(!ANIM.el)return;var t=(Date.now()-debut)/1000,hh=document.getElementById("anmCoinH"),hv=document.getElementById("anmHeure"),hm=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+    if(hh)hh.textContent=hm;if(hv)hv.textContent=hm;
+    if(nb){var p=Math.min(nb-1,Math.floor(t*1000/(dur/nb)));if(p!==ph){ph=p;
+      el.querySelectorAll(".anm-ph").forEach(function(x){x.classList.toggle("on",+x.getAttribute("data-ph")===p)});
+      var cpt=el.querySelector('.anm-ph.on .anm-cpt');if(cpt)animCompte(cpt);
+      if(c.confettis){try{confettis()}catch(e){}}}}
+    if(c.exercice)animChrono(t);
+    if(Date.now()>=ANIM.fin||animBloquee())animFermer();
+  }
+  tic();ANIM.t=setInterval(tic,250);
+  return true;
+}
+// Compteur géant qui défile de 0 à la valeur en 3 s
+function animCompte(b){
+  var n=Number(b.getAttribute("data-n"))||0,t0=performance.now();
+  if(MOUVEMENT_REDUIT){b.textContent=dfsNum(n);return}
+  (function pas(now){var k=Math.min(1,(now-t0)/3000),e=1-Math.pow(1-k,3);b.textContent=dfsNum(k<1?Math.round(n*e):n);if(k<1&&b.isConnected)requestAnimationFrame(pas)})(t0);
+}
+function animFermer(vite){
+  clearInterval(ANIM.t);ANIM.t=null;if(ANIM.raf)cancelAnimationFrame(ANIM.raf);ANIM.raf=null;
+  var el=ANIM.el;ANIM.el=null;ANIM.type=null;if(!el)return;
+  if(vite){el.remove();return}
+  el.classList.add("fin");setTimeout(function(){el.remove()},600);
+}
+// Toutes les 5 s : est-ce l'heure de la prochaine animation ?
+function animTic(){
+  var r=animReglages();
+  if(!document.body.classList.contains("tv-on")){ANIM.prochaine=0;return}
+  if(!ANIM.prochaine){ANIM.prochaine=Date.now()+Number(r.tous||10)*60e3;return}
+  if(!r.on||ANIM.el||Date.now()<ANIM.prochaine||animBloquee()||tvAlerteOcc)return;
+  var L=ANIM_TYPES.map(function(x){return x.id}).filter(function(id){return (r.off||[]).indexOf(id)===-1});
+  for(var i=0;i<L.length;i++){var id=L[(ANIM.tour+i)%L.length];
+    if(animDispo(id)){ANIM.tour=(ANIM.tour+i+1)%L.length;animAfficher(id);break}}
+  ANIM.prochaine=Date.now()+Number(r.tous||10)*60e3;
+}
+setInterval(animTic,5000);
+document.addEventListener("keydown",function(e){if(ANIM.el&&(e.key==="Escape"||e.key==="Enter"||e.key===" ")){e.stopPropagation();e.preventDefault();animFermer()}},true);
+// Réglages (propres à cette télé)
+function animOuvrirReglages(){
+  var r=animReglages(),o=document.createElement("div");o.className="carte-choix";o.id="animReglages";
+  o.innerHTML='<div class="cc-boite anm-reg" onclick="event.stopPropagation()"><h3>🎬 Animations plein écran</h3>'
+    +'<label class="anm-l"><input type="checkbox" id="anmOn"'+(r.on?' checked':'')+'> Activées sur cette télé</label>'
+    +'<label class="anm-l">Toutes les <select id="anmTous">'+[5,10,15,20,30].map(function(v){return '<option value="'+v+'"'+(+r.tous===v?' selected':'')+'>'+v+' min</option>'}).join("")+'</select></label>'
+    +'<label class="anm-l">Durée <select id="anmDuree">'+[1,2,3].map(function(v){return '<option value="'+v+'"'+(+r.duree===v?' selected':'')+'>'+v+' min</option>'}).join("")+'</select></label>'
+    +'<div class="anm-liste">'+ANIM_TYPES.map(function(x){return '<div class="anm-lg"><label class="anm-l"><input type="checkbox" data-id="'+escAttr(x.id)+'"'+((r.off||[]).indexOf(x.id)===-1?' checked':'')+'> '+dfsEsc(x.nom)+'</label><button type="button" class="btn btn-sm" onclick="animVoir(\''+escAttr(x.id)+'\')">Voir</button></div>'}).join("")+'</div>'
+    +'<p class="anm-note">Réglage gardé sur cette télé seulement. Jamais la nuit ni pendant une séance. Appuie sur l\'écran (ou OK) pour revenir tout de suite au mode TV.</p>'
+    +'<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button type="button" class="btn btn-sm" onclick="animFermerReglages(false)">Annuler</button><button type="button" class="btn btn-sm btn-primary" onclick="animFermerReglages(true)">Enregistrer</button></div></div>';
+  o.onclick=function(e){e.stopPropagation();animFermerReglages(false)};
+  document.body.appendChild(o);
+}
+function animLireReglages(){
+  var r=animReglages();r.on=document.getElementById("anmOn").checked;r.tous=+document.getElementById("anmTous").value;r.duree=+document.getElementById("anmDuree").value;
+  r.off=[];document.querySelectorAll("#animReglages [data-id]").forEach(function(c){if(!c.checked)r.off.push(c.getAttribute("data-id"))});return r;
+}
+function animFermerReglages(garder){
+  var o=document.getElementById("animReglages");if(!o)return;
+  if(garder){var r=animLireReglages();animSauver(r);ANIM.prochaine=Date.now()+r.tous*60e3;showToast(r.on?"🎬 Animation toutes les "+r.tous+" min":"🎬 Animations coupées sur cette télé","success");try{renderTV()}catch(e){}}
+  o.remove();
+}
+function animVoir(id){
+  var o=document.getElementById("animReglages");if(o)o.remove();
+  if(id==="bravos"||id==="defi"){if(id==="defi"&&!dfsDefiDuBandeau()){showToast("Pas de défi en cours : cette animation est sautée","info");return}}
+  if(animAfficher(id))ANIM.prochaine=Date.now()+Number(animReglages().tous||10)*60e3;
 }
 // ===== RAME EN DIRECT sur le mode TV : dès qu'un téléphone diffuse une séance de rameur/SkiErg, la télé l'affiche =====
 // Canal Supabase Realtime « rame-salle » (rien n'est enregistré). La scène est rame.html?ecran dans un cadre plein écran ;
