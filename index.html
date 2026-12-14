@@ -1387,7 +1387,7 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 .anm-ex-img{display:block;width:100%;max-height:78vh;aspect-ratio:1/1;border-radius:3vh;background:#000;object-fit:contain;box-shadow:0 0 6vh rgba(234,88,12,.25)}
 .anm-ic{display:flex;align-items:center;justify-content:center;gap:3vw;margin-bottom:2vh}.anm-ic>span{font-size:16vh;line-height:1;animation:anmPop 1.2s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes anmPop{from{transform:scale(.6)}to{transform:none}}
-.anm-veille{display:flex;flex-direction:column;align-items:center;animation:anmDerive 90s ease-in-out infinite alternate}
+div.anm-veille:not(#tvAnim){display:flex;flex-direction:column;align-items:center;animation:anmDerive 90s ease-in-out infinite alternate}
 @keyframes anmDerive{0%{transform:translate(-4vw,-3vh)}50%{transform:translate(4vw,2vh)}100%{transform:translate(-2vw,4vh)}}
 .anm-logo{width:30vh;height:30vh;object-fit:contain;animation:anmRespire 6s ease-in-out infinite;filter:drop-shadow(0 0 4vh rgba(234,88,12,.5))}
 @keyframes anmRespire{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.05);opacity:1}}
@@ -1395,6 +1395,10 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 .anm-v-c{font-size:3vh;letter-spacing:.4em;color:var(--muted);margin-top:.6vh}
 .anm-v-h{font-family:var(--titre);font-size:16vh;line-height:1;margin-top:4vh;color:var(--accent);font-variant-numeric:tabular-nums}
 .anm-v-d{font-size:3.2vh;color:var(--muted);text-transform:capitalize;margin-top:1vh}
+.anm-veille.avec-fete .anm-logo{width:22vh;height:22vh}.anm-veille.avec-fete .anm-v-t{margin-top:2vh}.anm-veille.avec-fete .anm-v-h{font-size:13vh;margin-top:2.4vh}.anm-veille.avec-fete .anm-v-m{margin-top:2.4vh}
+.anm-v-f{margin-top:2.2vh;font-size:3vh;color:#e7e5e4}.anm-v-f b{color:#fbbf24;font-weight:800}
+.anm-v-bf{margin-top:1.6vh;font-family:var(--titre);font-size:5.4vh;color:#fbbf24;text-shadow:0 0 3vh rgba(251,191,36,.45);animation:anmBf 2.4s ease-in-out infinite alternate}@keyframes anmBf{to{transform:scale(1.05)}}
+.tv-fdj{text-transform:none}
 .anm-v-m{margin-top:3vh;font-size:2.6vh;letter-spacing:.3em;text-transform:uppercase;color:rgba(251,191,36,.6)}
 .anm-reg{max-width:420px;width:100%}.anm-reg h3{margin:0 0 12px}
 .anm-reg .anm-l{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;margin:8px 0;font-size:15px;text-align:left}.anm-reg .anm-l input[type=checkbox]{width:18px;height:18px;flex:none;margin:0}.anm-reg .anm-l select{margin-left:auto;width:auto;min-width:110px}
@@ -3678,9 +3682,44 @@ function meteoHtml(court){
   if(court)return meteo.map(function(m){return m.nom+" "+meteoIcone(m.c.weather_code)+" "+Math.round(m.c.temperature_2m)+" °C"}).join(" · ");
   return '<div class="tv-meteo"><div class="tv-mvs">'+meteo.map(function(m){return '<span class="tv-mv"><em>'+m.nom+'</em><span class="ic">'+meteoIcone(m.c.weather_code)+'</span><b>'+Math.round(m.c.temperature_2m)+'°</b></span>'}).join("")+'</div><small>'+meteoConseil()+'</small></div>';
 }
+// ===== FÊTE DU JOUR (calendrier français des prénoms) : écran de veille, en-tête de la télé, « Bonne fête » aux pompiers du centre =====
+var FETES=[
+ "Marie|Basile|Geneviève|Odilon|Édouard|Mélaine|Raymond|Lucien|Alix|Guillaume|Paulin|Tatiana|Yvette|Nina|Rémi|Marcel|Roseline|Prisca|Marius|Sébastien|Agnès|Vincent|Barnard|François de Sales|Paul|Paule|Angèle|Thomas d'Aquin|Gildas|Martine|Marcelle",
+ "Ella|Théophane|Blaise|Véronique|Agathe|Gaston|Eugénie|Jacqueline|Apolline|Arnaud|Notre-Dame de Lourdes|Félix|Béatrice|Valentin|Claude|Julienne|Alexis|Bernadette|Gabin|Aimée|Damien|Isabelle|Lazare|Modeste|Roméo|Nestor|Honorine|Romain|Auguste",
+ "Aubin|Charles le Bon|Guénolé|Casimir|Olive|Colette|Félicité|Jean de Dieu|Françoise|Vivien|Rosine|Justine|Rodrigue|Mathilde|Louise|Bénédicte|Patrice|Cyrille|Joseph|Herbert|Clémence|Léa|Victorien|Catherine de Suède|Humbert|Larissa|Habib|Gontran|Gwladys|Amédée|Benjamin",
+ "Hugues|Sandrine|Richard|Isidore|Irène|Marcellin|Jean-Baptiste de la Salle|Julie|Gautier|Fulbert|Stanislas|Jules|Ida|Maxime|Paterne|Benoît-Joseph|Anicet|Parfait|Emma|Odette|Anselme|Alexandre|Georges|Fidèle|Marc|Alida|Zita|Valérie|Catherine de Sienne|Robert",
+ "Jérémie|Boris|Philippe et Jacques|Sylvain|Judith|Prudence|Gisèle|Désiré|Pacôme|Solange|Estelle|Achille|Rolande|Matthias|Denise|Honoré|Pascal|Éric|Yves|Bernardin|Constantin|Émile|Didier|Donatien|Sophie|Bérenger|Augustin de Cantorbéry|Germain|Aymar|Ferdinand|Perrine",
+ "Justin|Blandine|Kévin|Clotilde|Igor|Norbert|Gilbert|Médard|Diane|Landry|Barnabé|Guy|Antoine de Padoue|Élisée|Germaine|Jean-François Régis|Hervé|Léonce|Romuald|Silvère|Rodolphe|Alban|Audrey|Jean-Baptiste|Prosper|Anthelme|Fernand|Irénée|Pierre et Paul|Martial",
+ "Thierry|Martinien|Thomas|Florent|Antoine|Mariette|Raoul|Thibault|Amandine|Ulrich|Benoît|Olivier|Henri et Joël|Camille|Donald|Carmen|Charlotte|Frédéric|Arsène|Marina|Victor|Marie-Madeleine|Brigitte|Christine|Jacques|Anne et Joachim|Nathalie|Samson|Marthe|Juliette|Ignace de Loyola",
+ "Alphonse|Julien Eymard|Lydie|Jean-Marie Vianney|Abel|Octavien|Gaëtan|Dominique|Amour|Laurent|Claire|Clarisse|Hippolyte|Évrard|Marie|Armel|Hyacinthe|Hélène|Jean Eudes|Bernard|Christophe|Fabrice|Rose de Lima|Barthélemy|Louis|Natacha|Monique|Augustin|Sabine|Fiacre|Aristide",
+ "Gilles|Ingrid|Grégoire|Rosalie|Raïssa|Bertrand|Reine|Adrien|Alain|Inès|Adelphe|Apollinaire|Aimé|Materne|Roland|Édith|Renaud|Nadège|Émilie|Davy|Matthieu|Maurice|Constant|Thècle|Hermann|Côme et Damien|Vincent de Paul|Venceslas|Michel, Gabriel et Raphaël|Jérôme",
+ "Thérèse de l'Enfant-Jésus|Léger|Gérard|François d'Assise|Fleur|Bruno|Serge|Pélagie|Denis|Ghislain|Firmin|Wilfried|Géraud|Juste|Thérèse d'Avila|Edwige|Baudouin|Luc|René|Adeline|Céline|Élodie|Jean de Capistran|Florentin|Crépin|Dimitri|Émeline|Simon et Jude|Narcisse|Bienvenue|Quentin",
+ "Toussaint|Défunts|Hubert|Charles|Sylvie|Bertille|Carine|Geoffroy|Théodore|Léon|Martin|Christian|Brice|Sidoine|Albert|Marguerite|Élisabeth|Aude|Tanguy|Edmond|Présentation de Marie|Cécile|Clément|Flora|Catherine|Delphine|Séverin|Jacques de la Marche|Saturnin|André",
+ "Florence|Viviane|François-Xavier|Barbe|Gérald|Nicolas|Ambroise|Immaculée Conception|Pierre Fourier|Romaric|Daniel|Jeanne-Françoise de Chantal|Lucie|Odile|Ninon|Alice|Gaël|Gatien|Urbain|Théophile|Pierre Canisius|Françoise-Xavière|Armand|Adèle|Noël|Étienne|Jean|Innocents|David|Roger|Sylvestre"
+].map(function(m){return m.split("|")});
+// jours qui ne sont pas des prénoms : on les annonce autrement
+var FETES_SPECIALES={"01-01":"🎆 Jour de l'An · Sainte Marie","05-01":"🌿 Fête du Travail · Saint Jérémie","07-14":"🇫🇷 Fête nationale · Sainte Camille","11-01":"🕯️ Toussaint","11-02":"🕯️ Jour des défunts","11-11":"🎖️ Armistice · Saint Martin","12-04":"🔥 Sainte-Barbe, patronne des pompiers","12-08":"✨ Immaculée Conception","12-25":"🎄 Joyeux Noël !","12-28":"Saints Innocents","02-11":"Notre-Dame de Lourdes","08-15":"Assomption · Sainte Marie"};
+var FETES_FEMININS=/^(Marie|Geneviève|Mélaine|Alix|Tatiana|Yvette|Nina|Roseline|Prisca|Agnès|Paule|Angèle|Martine|Marcelle|Ella|Véronique|Agathe|Eugénie|Jacqueline|Apolline|Bernadette|Béatrice|Julienne|Aimée|Isabelle|Honorine|Olive|Colette|Félicité|Françoise|Rosine|Justine|Mathilde|Louise|Bénédicte|Clémence|Léa|Catherine|Larissa|Gwladys|Sandrine|Irène|Julie|Ida|Emma|Odette|Alida|Zita|Valérie|Judith|Prudence|Gisèle|Solange|Estelle|Rolande|Denise|Sophie|Perrine|Blandine|Clotilde|Diane|Germaine|Audrey|Mariette|Amandine|Camille|Carmen|Charlotte|Marina|Marie-Madeleine|Brigitte|Christine|Anne|Nathalie|Marthe|Juliette|Lydie|Claire|Clarisse|Hélène|Rose|Natacha|Monique|Sabine|Ingrid|Rosalie|Raïssa|Reine|Inès|Édith|Nadège|Émilie|Thècle|Thérèse|Fleur|Pélagie|Edwige|Adeline|Céline|Élodie|Émeline|Bienvenue|Sylvie|Bertille|Carine|Marguerite|Élisabeth|Aude|Cécile|Flora|Delphine|Florence|Viviane|Barbe|Jeanne|Lucie|Odile|Ninon|Alice|Adèle)\b/;
+function feteDuJour(t){t=t||new Date();return FETES[t.getMonth()][t.getDate()-1]||""}
+function feteTexte(t){
+  t=t||new Date();var k=String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
+  if(FETES_SPECIALES[k])return FETES_SPECIALES[k];var f=feteDuJour(t);if(!f)return "";
+  return (/ et |, /.test(f)?"Saints ":FETES_FEMININS.test(f)?"Sainte ":"Saint ")+f;
+}
+function normPrenom(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim()}
+// prénoms fêtés ce jour : « Pierre et Paul » → Pierre, Paul ; « Thomas d'Aquin » → Thomas ; « Jean-Baptiste » reste entier
+function prenomsFetes(t){
+  return feteDuJour(t).split(/, | et /).map(function(n){return n.replace(/ (de|d'|le) .*$|\s+d'.*$| Eymard$| Vianney$| Régis$| Eudes$| Fourier$| Canisius$/,"")}).map(normPrenom);
+}
+function pompiersFetes(t){
+  var L=prenomsFetes(t);if(!L.length)return [];
+  return personnes().filter(function(p){var a=normPrenom(p.prenom);return a&&L.indexOf(a)!==-1});
+}
 // Cartes « fête » sur la TV (anniversaire, pompier du mois)
 function fetesTvHtml(){
   var h="",A=annivsDuJour(),M=moisTitreVisible()?pompierDuMois():null;
+  var F=pompiersFetes();
+  if(F.length)h+='<div class="tv-carte tv-fete"><span class="tv-fete-ic">💐</span><div><small>Bonne fête !</small><b>'+F.map(function(p){return dfsEsc(p.prenom)}).join(" & ")+'</b><em>'+dfsEsc(feteTexte())+'</em></div></div>';
   if(A.length)h+='<div class="tv-carte tv-fete"><span class="tv-fete-ic">🎂</span><div><small>Joyeux anniversaire !</small><b>'+A.map(function(p){return dfsEsc(p.prenom)}).join(" & ")+'</b></div></div>';
   if(M)h+='<div class="tv-carte tv-fete mois"><span class="tv-fete-ic">🏅</span><div><small>'+titreDuMois(M.pid)+' '+deMois(M.mois)+'</small><b>'+dfsEsc(dfsNom(M.pid))+'</b><em>'+M.jours+' jours d\'entraînement</em></div></div>';
   return h;
@@ -3713,7 +3752,7 @@ function renderTV(){
   var now=new Date(),d=dfsDefiDuBandeau();
   if(tvEstNuit()){el.innerHTML=tvNuitHtml(now);return}
   var haut=(NOEL_ON?'<div class="tv-guirlande">'+guirlandeHtml(40)+'</div>':'')+'<div class="tv-haut'+(NOEL_ON&&joursAvantNoel()<=31?' avec-noel':'')+'"><img src="icons/logo.webp" alt="" class="tv-logo"><div><div class="tv-centre">CIS <b>CRUZY-QUARANTE</b></div>'
-    +'<div class="tv-jour">'+now.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+'</div></div>'+meteoHtml()
+    +'<div class="tv-jour">'+now.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+(feteTexte(now)?' · <span class="tv-fdj">'+dfsEsc(feteTexte(now))+'</span>':'')+'</div></div>'+meteoHtml()
     +(NOEL_ON&&joursAvantNoel()<=31?'<span class="tv-noel">🎄 '+(joursAvantNoel()===0?"Joyeux Noël !":"J-"+joursAvantNoel()+" avant Noël")+'</span>':'')
     +gardeBoutonHtml()+radioHtml()+animBoutonHtml()+'<div class="tv-heure">'+now.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+'</div>'
     +'<button class="tv-x" onclick="fermerModeTV()" title="Quitter le mode TV">✕</button></div>';
@@ -4260,9 +4299,12 @@ function animHtmlGarde(){
 }
 function animHtmlVeille(){
   var now=new Date();
-  return {fond:"veille",html:'<div class="anm-veille"><img src="icons/logo.webp" alt="" class="anm-logo"><div class="anm-v-t">SDIS <b>34</b></div><div class="anm-v-c">CIS CRUZY-QUARANTE</div>'
+  return {fond:"veille",html:'<div class="anm-veille'+(feteTexte(now)?' avec-fete':'')+'"><img src="icons/logo.webp" alt="" class="anm-logo"><div class="anm-v-t">SDIS <b>34</b></div><div class="anm-v-c">CIS CRUZY-QUARANTE</div>'
     +'<div class="anm-v-h" id="anmHeure">'+now.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+'</div>'
-    +'<div class="anm-v-d">'+now.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+'</div><div class="anm-v-m">Courage et dévouement</div></div>',phases:0,veille:true};
+    +'<div class="anm-v-d">'+now.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+'</div>'
+    +(feteTexte(now)?'<div class="anm-v-f">'+(/^[A-Za-zÀ-ÿ]/.test(feteTexte(now))?'🌹 ':'')+'Aujourd\'hui, on fête : <b>'+dfsEsc(feteTexte(now))+'</b></div>':'')
+    +(pompiersFetes(now).length?'<div class="anm-v-bf">💐 Bonne fête '+pompiersFetes(now).map(function(p){return dfsEsc(p.prenom)}).join(" et ")+' !</div>':'')
+    +'<div class="anm-v-m">Courage et dévouement</div></div>',phases:0,veille:true};
 }
 function animAfficher(id){
   animFermer(true);
