@@ -1260,7 +1260,54 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 .pg-svg{display:block;width:100%;height:74px;margin:4px 0}
 .pg-x{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted)}.pg-x b{color:var(--text)}
 .pg-note{font-size:12px;color:var(--muted);margin-top:8px}
+/* Saint-Valentin en binôme */
+.vl-coeurs{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit;z-index:0}
+.vl-coeurs i{position:absolute;bottom:-24px;color:#f43f5e;opacity:0;font-style:normal;animation:vl-monte linear infinite;will-change:transform,opacity}
+@keyframes vl-monte{0%{transform:translateY(0) scale(.8);opacity:0}15%{opacity:.75}100%{transform:translateY(-260px) translateX(14px) scale(1.1);opacity:0}}
+.tv-defi .vl-coeurs i{font-size:3.4vh!important}
+.tv-defi .vl-coeurs i{animation-name:vl-monte-tv2}@keyframes vl-monte-tv2{0%{transform:translateY(0);opacity:0}12%{opacity:.6}100%{transform:translateY(-75vh) translateX(2vw);opacity:0}}
+.vl-moi{margin:4px 0 10px;padding:8px 12px;border-radius:10px;background:linear-gradient(120deg,rgba(244,63,94,.16),transparent);border:1px solid rgba(244,63,94,.4);font-size:14px}
+.vl-duos .dfs-l.vl-me{background:rgba(244,63,94,.10);border-radius:8px}
+.vl-duos .dfs-l .n{display:flex;align-items:center;gap:4px}
+/* Séance surprise */
+.acc-case.sp-new{border-color:rgba(251,191,36,.6);box-shadow:0 0 0 1px rgba(251,191,36,.25)}
+.sp-sous{margin:-4px 0 8px;color:var(--muted);font-size:13.5px}
+.sp-ex{margin:6px 0 8px;padding-left:22px;font-size:14px;line-height:1.6}
+.sp-badge{margin-top:6px;padding:8px 12px;border-radius:10px;background:rgba(251,191,36,.10);border:1px solid rgba(251,191,36,.35);font-size:14px}
+.sp-badge small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+/* Plan de préparation ICP */
+.prepa{margin-top:10px;font-size:13.5px}.prepa summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.prepa-t{margin-top:8px}.prepa-t ul{margin:4px 0 0;padding-left:20px;line-height:1.5}
+/* Palmarès */
+.pal summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none}.pal summary::-webkit-details-marker{display:none}
+.pal summary small{color:var(--muted);font-size:12.5px}
+.pal-d{margin-top:12px;padding:10px 12px;border-radius:12px;border:1px solid var(--border);border-left:4px solid var(--c);background:var(--surface2)}
+.pal-t{display:flex;align-items:center;gap:10px}.pal-t i{font-style:normal;font-size:22px}.pal-t div{flex:1;min-width:0}.pal-t b{display:block;font-size:14.5px}.pal-t small{color:var(--muted);font-size:12px}
+.pal-r{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.06);white-space:nowrap}.pal-r.ok{background:rgba(22,163,74,.18);color:#4ade80}
+.pal-c{margin-top:6px;font-size:13px;color:var(--muted)}.pal-c b{color:var(--text)}
+.pal-p{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px;font-size:13px}.pal-p small{color:var(--muted)}
+/* Chrono de la salle */
+.chr-pre{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chr-pre .pbtn{padding:7px 11px;font-size:13px}
+.chr-champs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}
+.chr-champs label{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:700}
+.chr-champs input{padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:18px;text-align:center;width:100%;box-sizing:border-box}
+.chr-champs small{font-weight:400;color:var(--muted);font-size:11.5px}
+#tvChrono{position:fixed;inset:0;z-index:9550;background:#0c0a09;color:#fafaf9;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--titre);transition:background .4s}
+#tvChrono.tch-effort{background:radial-gradient(circle at 50% 40%,#9a3412,#1c1917 75%)}
+#tvChrono.tch-repos{background:radial-gradient(circle at 50% 40%,#14532d,#0c0a09 75%)}
+#tvChrono.tch-fini{background:radial-gradient(circle at 50% 40%,#854d0e,#0c0a09 75%)}
+.tch-h{position:absolute;top:3vh;left:4vw;right:4vw;display:flex;justify-content:space-between;align-items:center;font-size:3vh;color:rgba(250,250,249,.75)}
+.tch-h button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:50%;width:6vh;height:6vh;font-size:2.6vh;cursor:pointer}
+.tch-e{font-size:9vh;letter-spacing:.12em;font-weight:800}
+.tch-effort .tch-e{color:#fb923c}.tch-repos .tch-e{color:#4ade80}.tch-fini .tch-e{color:#fbbf24}
+.tch-n{font-size:42vh;line-height:1;font-variant-numeric:tabular-nums;font-weight:800}
+.tch-t{font-size:5vh;color:rgba(250,250,249,.8);margin-top:1vh}
+.tch-b{position:absolute;left:0;right:0;bottom:0;height:2.4vh;background:rgba(255,255,255,.08)}.tch-b i{display:block;height:100%;width:0;background:#fb923c;transition:width .2s linear}
+.tch-repos .tch-b i{background:#4ade80}.tch-fini .tch-b i{background:#fbbf24}
+/* Météo sur l'écran de veille */
+.anm-v-me{margin-top:2vh;font-size:3vh;color:rgba(250,250,249,.85)}.anm-v-me em{display:block;margin-top:.8vh;font-size:2.6vh;color:#fbbf24;font-style:normal}
 /* Qui est à la salle ? */
+.sal-btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
 .sal-bloc{display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px 12px;border:1px solid var(--border);border-radius:14px;background:var(--surface2)}
 .sal-bloc.on{border-color:#16a34a;background:rgba(22,163,74,.12)}
 .sal-l{flex:1;min-width:0}.sal-l b{display:block;font-size:14px}.sal-l b small{font-weight:600;color:var(--muted)}.sal-l>small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
@@ -1269,8 +1316,8 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 .sal-tv{border-color:rgba(22,163,74,.7)!important;box-shadow:0 0 2vh rgba(22,163,74,.3)}
 /* Photo de l'écran */
 #tab-defis .dfs-add{flex-wrap:wrap}#tab-defis .dfs-add .ocr-btn{flex:1 0 100%;white-space:nowrap}
-.sal-bloc .pbtn,.ocr-modal .pbtn,.ann-fin .pbtn{padding:10px 15px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
-.sal-bloc .pbtn.pri,.ann-fin .pbtn.pri{background:linear-gradient(135deg,#ef4444,#ea580c);border-color:transparent;color:#fff}
+.sal-bloc .pbtn,.ocr-modal .pbtn,.ann-fin .pbtn,.sp-modal .pbtn,.chr-modal .pbtn{padding:10px 15px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.sal-bloc .pbtn.pri,.ann-fin .pbtn.pri,.sp-modal .pbtn.pri,.chr-modal .pbtn.pri{background:linear-gradient(135deg,#ef4444,#ea580c);border-color:transparent;color:#fff}
 .ocr-modal .prow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.ocr-modal h3{margin-bottom:4px}
 .ocr-modal{max-width:440px}.ocr-img{display:block;width:100%;max-height:38vh;object-fit:contain;border-radius:12px;background:#000;margin:8px 0}
 .ocr-choix{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.ocr-choix .pbtn{font-size:16px;font-weight:800}
@@ -3221,6 +3268,7 @@ function confettis(forme){
       else if(forme==="flocon"||forme==="noel"){ctx.strokeStyle=p.r>7?"#ffffff":"#bfdbfe";ctx.lineWidth=1.6;for(var b=0;b<3;b++){ctx.rotate(Math.PI/3);ctx.beginPath();ctx.moveTo(-p.r,0);ctx.lineTo(p.r,0);ctx.stroke();}}
       else if(forme==="moustache"&&p.r>6.5){ctx.fillStyle="#1c1917";ctx.scale(p.r/9,p.r/9);ctx.beginPath();ctx.moveTo(0,-1);ctx.bezierCurveTo(-3,-5,-9,-5,-12,0);ctx.bezierCurveTo(-8,2,-3,2,0,0);ctx.bezierCurveTo(3,2,8,2,12,0);ctx.bezierCurveTo(9,-5,3,-5,0,-1);ctx.fill();}
       else if(forme==="galette"&&p.r>6){ctx.fillStyle=p.r>8?"#fbbf24":"#f59e0b";ctx.scale(p.r/8,p.r/8);ctx.beginPath();ctx.moveTo(-8,5);ctx.lineTo(-8,-3);ctx.lineTo(-4,1);ctx.lineTo(0,-6);ctx.lineTo(4,1);ctx.lineTo(8,-3);ctx.lineTo(8,5);ctx.closePath();ctx.fill();}
+      else if(forme==="coeur"&&p.r>5){ctx.fillStyle=["#f43f5e","#ec4899","#fb7185"][p.r*10%3|0];ctx.scale(p.r/8,p.r/8);ctx.beginPath();ctx.moveTo(0,6);ctx.bezierCurveTo(-10,-2,-5,-10,0,-4);ctx.bezierCurveTo(5,-10,10,-2,0,6);ctx.fill();}
       else ctx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);ctx.restore();});
     if(!fini)requestAnimationFrame(boucle);else c.remove();})(t0);
 }
@@ -3385,7 +3433,7 @@ function ouvrirModeTV(){
   var el=document.getElementById("modeTV");
   if(!el){el=document.createElement("div");el.id="modeTV";el.addEventListener("click",function(e){if(!e.target.closest(".tv-x"))tvPleinEcran()});document.body.appendChild(el);}
   el.classList.remove("hidden");document.body.classList.add("tv-on");
-  tvPleinEcran();tvGarderAllume();renderTV();rameEcouter();
+  tvPleinEcran();tvGarderAllume();renderTV();rameEcouter();chronoCanalOuvrir();
   tvNuitAvant=null;tvNuitTic();chargerMeteo();
   if(radioVoulue()&&radioEtat==='off'&&!tvEstNuit())radioJouer();
   clearInterval(tvTimer);clearInterval(tvHorloge);
@@ -3581,6 +3629,7 @@ function tvBadgesNouveaux(nv){
 }
 function tvAlerteSuivante(){
   if(GARDE.on){tvAlerteFile=[];tvAlerteOcc=false;return}   // pas d'alerte pendant une Séance de garde
+  if(document.getElementById("tvChrono")){tvAlerteOcc=false;return}   // les alertes attendent la fin du chrono
   var x=tvAlerteFile.shift(),el=document.getElementById("tvAlerte");
   if(!x){tvAlerteOcc=false;if(el)el.classList.remove("on");return}
   tvAlerteOcc=true;
@@ -3778,7 +3827,7 @@ function renderTV(){
   var rythme=avenir?dfsEsc(dfsTexteAnnonce(d)):S.atteint?'🎉 Objectif atteint ! Bravo à tout le centre !'
     :S.pct>=attendu?'<span class="ok">🔥 En avance sur le rythme</span>'
     :'<span class="ko">⏱️ Il faut '+dfsRythme(reste/jr,d.unite)+' '+dfsEsc(d.unite)+' par jour pour réussir</span>';
-  var gauche='<div class="tv-defi bdf'+((estNoel(d)||estGalette(d))&&!avenir&&!MOUVEMENT_REDUIT?' tv-ng':'')+'" style="--c:'+dfsEsc(d.couleur||"#ea580c")+'">'+(estNoel(d)?neigeHtml():'')
+  var gauche='<div class="tv-defi bdf'+((estNoel(d)||estGalette(d))&&!avenir&&!MOUVEMENT_REDUIT?' tv-ng':'')+'" style="--c:'+dfsEsc(d.couleur||"#ea580c")+'">'+(estNoel(d)?neigeHtml():'')+(estValentin(d)&&!avenir?coeursHtml():'')
     +'<div class="tv-titre"><span class="tv-ic">'+iconeDefi(d)+'</span><div><div>'+dfsEsc(d.titre)+(estMovember(d)?MOUSTACHE:'')+'</div>'
     +'<small>Défi collectif du centre · du '+deb.toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+' au '+new Date(d.fin+"T00:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+'</small></div>'
     +'<span class="tv-pill">'+(avenir?'J-'+dfsJoursAvant(d):S.reste<=0?'dernier jour':'J-'+S.reste)+'</span></div>'
@@ -3798,6 +3847,7 @@ function renderTV(){
     +(pod.length?pod.map(function(c,i){return '<div class="tv-l"><span class="r">'+MEDAILLES[i]+'</span>'+avatarMini(c.pid,initialesDe(c.pid))
       +'<span class="n">'+dfsEsc(dfsNom(c.pid))+'</span><span class="v"><b>'+dfsNum(c.v)+' '+dfsEsc(d.unite)+'</b> · '+c.jours+' j</span></div>'}).join("")
       :'<p class="tv-note">'+(avenir?'Le podium s\'ouvre au départ du défi.':'Personne pour l\'instant. La place est chaude !')+'</p>')+'</div>';
+  if(estValentin(d)&&!avenir&&binomesDe(d).length)podium=duosTvHtml(d,S);
   var fil=S.contribs.slice().sort(function(a,b){return String(b.cree_le||b.date).localeCompare(String(a.cree_le||a.date))}).slice(0,5);
   var dernieres='<div class="tv-carte"><div class="tv-sec">💪 Dernières séances</div>'
     +(fil.length?fil.map(function(x){return '<div class="tv-l">'+avatarMini(x.pompier_id,initialesDe(x.pompier_id))+'<span class="n">'+dfsEsc(dfsNom(x.pompier_id).split(" ")[0])+'</span>'
@@ -3879,19 +3929,19 @@ function gardeHasard(){if(GARDE.graine==null)return Math.random();var t=GARDE.gr
 function gardeMelanger(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(gardeHasard()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
 // ----- SÉANCE DU JOUR : 10 min, coach et niveau qui tournent, mêmes exercices pour toute la journée -----
 var JOUR_THEMES=["Jambes de feu","Gainage de caserne","Cardio de choc","Spéciale abdos","Full body express","Le circuit du Sergent","Réveil musculaire"];
-function seanceDuJourRegles(){var t=new Date(),j=Math.floor((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);
+function seanceDuJourRegles(){if(new Date().getDay()===1)return surpriseRegles();var t=new Date(),j=Math.floor((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);
   return {j:j,coach:j%2?"f":"h",niv:[0,1,0,1,2,0,1][j%7],min:10,theme:JOUR_THEMES[j%JOUR_THEMES.length]}}
 function seanceDuJourPlan(){var D=seanceDuJourRegles(),R0=GARDE.R,g0=GARDE.graine;
-  GARDE.R={coach:D.coach,niv:D.niv,min:D.min};GARDE.graine=D.j*7919;var p=gardePlan();GARDE.R=R0;GARDE.graine=g0;return {D:D,p:p}}
+  GARDE.R={coach:D.coach,niv:D.niv,min:D.min};GARDE.graine=D.j*7919+(D.surprise?13:0);var p=gardePlan();GARDE.R=R0;GARDE.graine=g0;return {D:D,p:p}}
 function seanceDuJourHtml(){
   var h=new Date().getHours();if(h<6||h>=22)return "";
   var x=seanceDuJourPlan(),D=x.D,noms=[],vu={};x.p.P.forEach(function(it){if(it.tour===0&&!vu[it.ex.k]){vu[it.ex.k]=1;noms.push(it.ex.n)}});
-  return '<div class="tv-carte tv-sdj"><div class="tv-sec">🎯 Séance du jour · '+dfsEsc(D.theme)+'</div>'
+  return '<div class="tv-carte tv-sdj"><div class="tv-sec">'+(D.surprise?'⚡ Séance surprise du lundi':'🎯 Séance du jour')+' · '+dfsEsc(D.theme)+'</div>'
     +'<p class="tv-note">'+D.min+' min · niveau '+GARDE_NIV[D.niv].nom+' · avec '+(D.coach==="h"?"le Sergent-Chef":"la Sergente-Chef")+'<br>Au menu : '+dfsEsc(noms.slice(0,4).join(", "))+'…</p>'
     +'<button class="tv-sdj-btn" onclick="event.stopPropagation();seanceDuJourLancer()">▶️ On la fait !</button></div>';
 }
 function seanceDuJourLancer(){var D=seanceDuJourRegles();
-  GARDE.Rsauve=GARDE.R;GARDE.R={coach:D.coach,niv:D.niv,min:D.min};GARDE.graine=D.j*7919;
+  GARDE.Rsauve=GARDE.R;GARDE.R={coach:D.coach,niv:D.niv,min:D.min};GARDE.graine=D.j*7919+(D.surprise?13:0);
   gardeOuvrir();gardeDemarrer();GARDE.graine=null}
 function gardePlan(){
   var R=GARDE.R,n=GARDE_NIV[R.niv],tours=GARDE_TOURS[R.min],par=tours<=2?5:tours===3?6:7,P=[];
@@ -4118,7 +4168,7 @@ var ANIM={el:null,prochaine:0,fin:0,t:null,raf:null,tour:0,type:null,phaseT:null
 function animBoutonHtml(){var r=animReglages();return '<button class="tv-anim-btn'+(r.on?'':' off')+'" onclick="event.stopPropagation();animOuvrirReglages()" title="Animations plein écran">🎬</button>'}
 function animBloquee(){
   return !document.body.classList.contains("tv-on")||document.visibilityState==="hidden"||tvEstNuit()
-    ||(typeof GARDE!=="undefined"&&GARDE.on)||(typeof rameCadre!=="undefined"&&rameCadre)||!!document.getElementById("tvCeremonie")
+    ||(typeof GARDE!=="undefined"&&GARDE.on)||(typeof rameCadre!=="undefined"&&rameCadre)||!!document.getElementById("tvCeremonie")||!!document.getElementById("tvChrono")
     ||!!document.getElementById("animReglages");
 }
 // Bravos du moment : anniversaires, pompier du mois, records perso battus, nouveaux badges (7 derniers jours), paliers du défi
@@ -4320,6 +4370,7 @@ function animHtmlVeille(){
     +'<div class="anm-v-d">'+now.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+'</div>'
     +(feteTexte(now)?'<div class="anm-v-f">'+(/^[A-Za-zÀ-ÿ]/.test(feteTexte(now))?'🌹 ':'')+'Aujourd\'hui, on fête : <b>'+dfsEsc(feteTexte(now))+'</b></div>':'')
     +(pompiersFetes(now).length?'<div class="anm-v-bf">💐 Bonne fête '+pompiersFetes(now).map(function(p){return dfsEsc(p.prenom)}).join(" et ")+' !</div>':'')
+    +(meteo&&meteo.length?'<div class="anm-v-me">'+meteoHtml(true)+'<em>🎖️ Le Sergent-Chef : « '+dfsEsc(meteoConseil())+' »</em></div>':'')
     +'<div class="anm-v-m">Courage et dévouement</div></div>',phases:0,veille:true};
 }
 function animAfficher(id){
@@ -4907,6 +4958,8 @@ function renderAccueilPerso(tab){
   try{var s=prochaineSession();if(s)cases.push('<div class="acc-case"><i class="em">📅</i><span><small>Prochaine session ICP</small><b>'+new Date(s.date+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"long"})+(s.heure?" · "+escAttr(s.heure):"")+(estInscrit(s.id,p.id)?" · ✔ inscrit":"")+'</b></span></div>');}catch(e){}
   try{var mA=new Date().getMonth();if(mA===11||mA===0){var anA=mA===0?new Date().getFullYear()-1:new Date().getFullYear();cases.push('<button class="acc-case" onclick="anneeStory('+p.id+','+anA+')"><i class="em">🎁</i><span><small>Rétrospective</small><b>Mon année '+anA+'</b></span></button>')}}catch(e){}
   try{if(isAdmin&&new Date().getDate()<=7&&dfsCharge){var BM=bilanMoisPrecedent();cases.push('<button class="acc-case" onclick="bilanMoisImage('+BM.y+','+BM.m+')"><i class="em">📣</i><span><small>À partager sur WhatsApp</small><b>Bilan de '+nomMoisDe(BM.y,BM.m)+' prêt</b></span></button>')}}catch(e){}
+  try{if(tabAutorise("defis"))cases.push(surpriseCaseHtml())}catch(e){}
+  try{var sP=prochaineSession(),nP=sP?Math.round((new Date(sP.date+"T12:00:00")-new Date(new Date().setHours(12,0,0,0)))/864e5):-1;if(nP>=0&&nP<=21)cases.push('<button class="acc-case" onclick="switchTab(\'fiche\')"><i class="em">📋</i><span><small>Session ICP dans '+nP+' jour'+(nP>1?'s':'')+'</small><b>Mon plan de préparation</b></span></button>')}catch(e){}
   var salle="";try{if(tabAutorise("defis")&&dfsCharge)salle=presenceBlocHtml()}catch(e){}
   el.innerHTML='<div class="accueil"><div class="acc-salut">'+avatarMini(p.id,initialesDe(p.id))+'<span>'+salut+' <b>'+escAttr(qui)+'</b> 👋</span></div><div class="acc-cases">'+cases.join("")+'</div>'+salle+notifPersoHtml(p)+annivPersoHtml(p)+'</div>';
 }
@@ -4975,9 +5028,9 @@ var DEFIS_DU_JOUR=["20 pompes avant le café","1 minute de gainage, sans regarde
 // ===== CASES PERSO (calendrier de l'Avent, défi du jour) : enregistrées dans la base (table cases_perso),
 // pour les retrouver sur n'importe quel téléphone. Copie locale en secours (hors connexion) ; elle est
 // renvoyée à la base au retour du réseau.
-var CASES={avent:{},defi_jour:{}},casesChargees=false;
+var CASES={avent:{},defi_jour:{},surprise:{}},casesChargees=false;
 function cleCasesLocales(){return "icp_cases_"+(emailConnecte||"x")}
-function casesLocales(){try{return JSON.parse(localStorage.getItem(cleCasesLocales())||'{"avent":{},"defi_jour":{},"attente":[]}')}catch(e){return {avent:{},defi_jour:{},attente:[]}}}
+function casesLocales(){try{return JSON.parse(localStorage.getItem(cleCasesLocales())||'{"avent":{},"defi_jour":{},"surprise":{},"attente":[]}')}catch(e){return {avent:{},defi_jour:{},surprise:{},attente:[]}}}
 function sauverCasesLocales(L){try{localStorage.setItem(cleCasesLocales(),JSON.stringify(L))}catch(e){}}
 function migrerAnciennesCases(L){
   // reprend ce qui avait été noté avant (anciennes clés du téléphone), une seule fois
@@ -4992,7 +5045,7 @@ function migrerAnciennesCases(L){
 async function chargerCases(){
   if(!emailConnecte||typeof supabaseClient==="undefined")return;
   var L=migrerAnciennesCases(casesLocales());
-  CASES={avent:Object.assign({},L.avent),defi_jour:Object.assign({},L.defi_jour)};
+  CASES={avent:Object.assign({},L.avent),defi_jour:Object.assign({},L.defi_jour),surprise:Object.assign({},L.surprise||{})};
   try{
     // d'abord on renvoie ce qui attendait (cases ouvertes hors connexion)
     var reste=[];
@@ -5002,12 +5055,12 @@ async function chargerCases(){
       if(r.error)reste.push(a);}
     L.attente=reste;
     var q=await supabaseClient.from("cases_perso").select("type,jour").eq("email",emailConnecte);
-    if(!q.error){CASES={avent:{},defi_jour:{}};(q.data||[]).forEach(function(x){if(CASES[x.type])CASES[x.type][x.jour]=1});
+    if(!q.error){CASES={avent:{},defi_jour:{},surprise:{}};(q.data||[]).forEach(function(x){if(CASES[x.type])CASES[x.type][x.jour]=1});
       L.attente.forEach(function(a){if(a[2])CASES[a[0]][a[1]]=1;else delete CASES[a[0]][a[1]]});
-      L.avent=CASES.avent;L.defi_jour=CASES.defi_jour;}
+      L.avent=CASES.avent;L.defi_jour=CASES.defi_jour;L.surprise=CASES.surprise;}
   }catch(e){}
   sauverCasesLocales(L);casesChargees=true;
-  renderAvent();renderMotSergent();
+  renderAvent();renderMotSergent();try{renderAccueilPerso()}catch(e){}
 }
 async function marquerCase(type,jour,on){
   if(on)CASES[type][jour]=1;else delete CASES[type][jour];
@@ -5042,7 +5095,7 @@ function compteReboursIcpHtml(p,age){
   return '<div class="rebours"><div class="rebours-j"><b>'+(n===0?"Jour J":"J-"+n)+'</b><small>'+new Date(s.date+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+(s.heure?" · "+escAttr(s.heure):"")+(s.lieu?" · "+escAttr(s.lieu):"")+'</small></div>'
     +'<div class="rebours-p"><div class="rebours-t">Prochaine session ICP'+(L.length?' : à travailler en priorité':'')+'</div>'
     +(L.length?L.map(function(x){var c=COULEURS_NIVEAU[x.niv];return '<div class="rebours-l"><i style="background:'+(c?c.hex:"var(--border)")+'"></i><span><b>'+x.t.label+'</b> '+(x.o?x.o.txt.replace(/^🎯 /,""):"pas encore passé")+'</span></div>'}).join("")
-      :'<div class="rebours-l"><span>Tout est au vert : on entretient jusqu\'au jour J 💪</span></div>')+inscriptionHtml(s,p)+'</div></div>';
+      :'<div class="rebours-l"><span>Tout est au vert : on entretient jusqu\'au jour J 💪</span></div>')+(n<=21&&L.length?prepaPlanHtml(L):'')+inscriptionHtml(s,p)+'</div></div>';
 }
 // Simulateur : « si je fais tant, je passe à quel niveau ? » (barèmes de l'âge, du sexe et du poids de la fiche)
 var ficheSimulee=null;
@@ -5502,7 +5555,7 @@ function presenceBlocHtml(){
   var qui=autres.map(function(x){return '<span class="sal-p">'+avatarMini(x.pompier_id,initialesDe(x.pompier_id))+dfsEsc(dfsNom(x.pompier_id).split(" ")[0])+' <small>'+depuisTxt(x.depuis)+'</small></span>'}).join("");
   return '<div class="sal-bloc'+(moi?' on':'')+'"><div class="sal-l"><b>🏋️ '+(moi?'Tu es à la salle <small>('+depuisTxt(moi.depuis)+')</small>':'Qui est à la salle ?')+'</b>'
     +(qui?'<div class="sal-qui">'+qui+'</div>':'<small>'+(moi?'Personne d\'autre pour l\'instant. Les autres te voient, la télé aussi.':'Personne pour l\'instant. Tu y vas ? Préviens les autres !')+'</small>')+'</div>'
-    +(moi?'<button class="pbtn" onclick="presenceQuitter()">Je pars</button>':'<button class="pbtn pri" onclick="presenceArriver()">J\'y suis !</button>')+'</div>';
+    +'<div class="sal-btns">'+(moi?'<button class="pbtn" onclick="presenceQuitter()">Je pars</button>':'<button class="pbtn pri" onclick="presenceArriver()">J\'y suis !</button>')+'<button class="pbtn" onclick="chronoOuvrir()" title="Lancer un minuteur sur la télé">⏱️ Chrono télé</button></div></div>';
 }
 function presenceRafraichir(){try{renderAccueilPerso()}catch(e){}try{if(ongletCourant==="defis")renderDefis()}catch(e){}}
 async function presenceArriver(){
@@ -5829,6 +5882,197 @@ function inscriptionHtml(s,p){
   return '<div class="insc">'+(s.places?'<span class="insc-places'+(plein?' plein':'')+'">'+n+' / '+s.places+' places</span>':(n?'<span class="insc-places">'+n+' inscrit'+(n>1?'s':'')+'</span>':''))
     +(peut?'<button class="insc-btn'+(ins?' on':'')+'"'+(plein?' disabled':'')+' onclick="basculerInscription('+s.id+','+p.id+')">'+(ins?'✔ Inscrit · se désinscrire':plein?'Complet':'S\'inscrire')+'</button>':'')+'</div>';
 }
+// ===== SAINT-VALENTIN EN BINÔME (février) : binômes tirés au sort par l'admin (reglages_icp « binomes_<id> »), podium des duos, cœurs =====
+var BINOMES={};
+function estValentin(d){return !!d&&/valentin|bin[ôo]me/i.test((d.titre||"")+" "+(d.theme||""))}
+async function chargerBinomes(){
+  try{var r=await supabaseClient.from("reglages_icp").select("cle,valeur").like("cle","binomes_%");
+    if(!r.error){BINOMES={};(r.data||[]).forEach(function(x){BINOMES[x.cle.slice(8)]=(x.valeur&&x.valeur.paires)||[]})}}catch(e){}
+}
+function binomesDe(d){return (d&&BINOMES[String(d.id)])||[]}
+function monBinome(d,pid){return binomesDe(d).filter(function(g){return g.indexOf(pid)!==-1})[0]||null}
+function duoNom(g){return g.map(function(p){return prenomDe(p)}).join(" & ")}
+function duosClassement(d,S){
+  S=S||dfsStats(d);var par={};S.classement.forEach(function(c){par[c.pid]=c.v});
+  return binomesDe(d).map(function(g){return {g:g,v:g.reduce(function(a,p){return a+(par[p]||0)},0)}}).sort(function(a,b){return b.v-a.v});
+}
+// Tirage parmi ceux qui ont noté au moins une séance ces 4 derniers mois (nombre impair : le dernier groupe est un trio)
+function binomesCandidats(){
+  var lim=dfsIso(new Date(Date.now()-120*864e5)),vu={};
+  dfsContrib.forEach(function(x){if(x.date>=lim&&EXCLUS_TITRES.indexOf(x.pompier_id)===-1)vu[x.pompier_id]=1});
+  return Object.keys(vu).map(Number);
+}
+async function binomesTirer(id){
+  var d=dfsListe.filter(function(x){return x.id===id})[0];if(!d||!isAdmin)return;
+  var L=binomesCandidats();
+  if(L.length<2){showToast("Pas assez de participants récents pour former des binômes","error");return}
+  if(binomesDe(d).length&&!confirm("Refaire le tirage ? Les binômes actuels seront remplacés."))return;
+  for(var i=L.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=L[i];L[i]=L[j];L[j]=t}
+  var P=[];for(var k=0;k+1<L.length;k+=2)P.push([L[k],L[k+1]]);if(L.length%2)P[P.length-1].push(L[L.length-1]);
+  try{var r=await supabaseClient.from("reglages_icp").upsert({cle:"binomes_"+id,valeur:{paires:P,tire_le:new Date().toISOString()},maj:new Date().toISOString()},{onConflict:"cle"});
+    if(r.error)throw r.error;BINOMES[String(id)]=P;renderDefis();confettis("coeur");showToast("💞 "+P.length+" binômes tirés au sort !","success");
+  }catch(e){showToast("Tirage non enregistré : "+(e.message||e),"error")}
+}
+function duosHtml(d){
+  var S=dfsStats(d),D=duosClassement(d,S),moi=dfsMoi(),mg=moi?monBinome(d,moi.id):null,h='<div class="pcard vl-duos"><div class="sec">💞 Les binômes</div>';
+  if(!D.length)h+='<p class="note">'+(isAdmin?'Tire les binômes au sort avant le départ : ils s\'affichent ici, chez chacun et sur la télé.':'Les binômes seront tirés au sort avant le départ. Patience 😉')+'</p>';
+  else{
+    if(mg){var mv=D.filter(function(x){return x.g===mg})[0];
+      h+='<div class="vl-moi">💞 Ton binôme : <b>'+dfsEsc(mg.filter(function(p){return p!==moi.id}).map(function(p){return prenomDe(p)}).join(" et "))+'</b>'+(dfsAVenir(d)?'':' · à vous deux : <b>'+dfsNum(mv?mv.v:0)+' '+dfsEsc(d.unite)+'</b>')+'</div>'}
+    h+=D.map(function(x,i){return '<div class="dfs-l'+(x.g===mg?' vl-me':'')+'"><span class="r">'+(i<3&&!dfsAVenir(d)?MEDAILLES[i]:(i+1)+'.')+'</span><span class="n">'+x.g.map(function(p){return avatarMini(p,initialesDe(p))}).join("")+dfsEsc(duoNom(x.g))+'</span>'
+      +'<span class="v">'+dfsNum(x.v)+' '+dfsEsc(d.unite)+'</span></div>'}).join("");
+  }
+  if(isAdmin)h+='<div class="prow" style="margin-top:10px"><button class="pbtn'+(D.length?'':' pri')+'" onclick="binomesTirer('+d.id+')">🎲 '+(D.length?'Refaire le tirage':'Tirer les binômes au sort')+'</button></div>'
+    +'<p class="note">Tirés parmi ceux qui ont noté au moins une séance ces 4 derniers mois ('+binomesCandidats().length+' personnes). Nombre impair : un trio.</p>';
+  return h+'</div>';
+}
+function duosTvHtml(d,S){
+  var D=duosClassement(d,S).slice(0,3);
+  return '<div class="tv-carte"><div class="tv-sec">💞 Podium des binômes</div>'+D.map(function(x,i){return '<div class="tv-l"><span class="r">'+MEDAILLES[i]+'</span>'
+    +x.g.map(function(p){return avatarMini(p,initialesDe(p))}).join("")+'<span class="n">'+dfsEsc(duoNom(x.g))+'</span><span class="v"><b>'+dfsNum(x.v)+' '+dfsEsc(d.unite)+'</b></span></div>'}).join("")+'</div>';
+}
+function coeursHtml(){
+  if(MOUVEMENT_REDUIT)return "";
+  var h="";for(var i=0;i<10;i++){var t=(7+Math.random()*6).toFixed(1);
+    h+='<i style="left:'+(4+Math.random()*92).toFixed(1)+'%;font-size:'+(10+Math.random()*12).toFixed(0)+'px;animation-duration:'+t+'s;animation-delay:-'+(Math.random()*t).toFixed(1)+'s">'+(i%3?"❤":"💗")+'</i>';}
+  return '<span class="vl-coeurs" aria-hidden="true">'+h+'</span>';
+}
+// ===== SÉANCE SURPRISE DU LUNDI : une séance de 20 min tirée au sort pour la semaine ; la cocher donne des badges =====
+function surpriseRegles(ref){
+  var l=new Date(ref||new Date());l.setHours(0,0,0,0);l.setDate(l.getDate()-((l.getDay()+6)%7));
+  var j=Math.floor(Date.UTC(l.getFullYear(),l.getMonth(),l.getDate())/864e5),w=Math.floor(j/7);
+  return {j:j,coach:w%2?"f":"h",niv:[1,0,2,1][w%4],min:20,theme:JOUR_THEMES[(w*3)%JOUR_THEMES.length],lundi:dfsIso(l),surprise:true};
+}
+function surprisePlan(){var D=surpriseRegles(),R0=GARDE.R,g0=GARDE.graine;
+  GARDE.R={coach:D.coach,niv:D.niv,min:D.min};GARDE.graine=D.j*7919+13;var p=gardePlan();GARDE.R=R0;GARDE.graine=g0;return {D:D,p:p}}
+var SURPRISE_BADGES=[[1,"⚡ Étincelle"],[4,"⚡ Éclair"],[10,"🌩️ Orage"],[25,"⛈️ Tempête"]];
+function surpriseNb(){return Object.keys(CASES.surprise||{}).length}
+function surpriseBadge(n){var b=null;SURPRISE_BADGES.forEach(function(x){if(n>=x[0])b=x[1]});return b}
+function surpriseCaseHtml(){
+  var D=surpriseRegles(),fait=!!(CASES.surprise||{})[D.lundi],n=surpriseNb();
+  return '<button class="acc-case'+(fait?'':' sp-new')+'" onclick="surpriseOuvrir()"><i class="em">⚡</i><span><small>Séance surprise de la semaine'+(n?' · '+n+' relevée'+(n>1?'s':''):'')+'</small><b>'+(fait?'✔ Faite, bravo !':D.min+' min · '+dfsEsc(D.theme))+'</b></span></button>';
+}
+function surpriseOuvrir(){
+  var x=surprisePlan(),D=x.D,vu={},ex=[],fait=!!(CASES.surprise||{})[D.lundi],n=surpriseNb(),b=surpriseBadge(n),nx=SURPRISE_BADGES.filter(function(s){return s[0]>n})[0];
+  x.p.P.forEach(function(it){if(it.tour===0&&!vu[it.ex.k]){vu[it.ex.k]=1;ex.push(it)}});
+  var m=document.getElementById("modalSurprise");
+  if(!m){m=document.createElement("div");m.id="modalSurprise";m.className="modal-overlay";m.onclick=function(e){if(e.target===m)m.remove()};document.body.appendChild(m)}
+  m.innerHTML='<div class="modal sp-modal"><h3>⚡ Séance surprise de la semaine</h3>'
+    +'<p class="sp-sous">'+dfsEsc(D.theme)+' · '+D.min+' min · niveau '+GARDE_NIV[D.niv].nom+' · à faire avant dimanche soir</p>'
+    +'<ol class="sp-ex"><li><b>Échauffement</b> : jumping jacks 45 s, montées de genoux 40 s</li>'
+    +ex.map(function(it){return '<li><b>'+dfsEsc(it.ex.n)+'</b> : '+it.d+' s</li>'}).join("")+'</ol>'
+    +'<p class="note">'+x.p.tours+' tours, '+x.p.rec+' s de récup entre deux exercices. Sur la télé de la salle, le lundi, elle se lance avec « ▶️ On la fait ! ».</p>'
+    +'<div class="sp-badge">'+(b?'Ton badge : <b>'+b+'</b> ('+n+' surprise'+(n>1?'s':'')+')':'Pas encore de badge')+(nx?'<small>Prochain : '+nx[1]+' à '+nx[0]+' surprise'+(nx[0]>1?'s':'')+'</small>':'')+'</div>'
+    +'<div class="prow" style="justify-content:flex-end;margin-top:12px"><button class="pbtn" onclick="document.getElementById(\'modalSurprise\').remove()">Fermer</button>'
+    +'<button class="pbtn pri" onclick="surpriseCocher()">'+(fait?'↩️ Finalement non':'✔ Je l\'ai faite')+'</button></div></div>';
+}
+function surpriseCocher(){
+  var D=surpriseRegles(),fait=!!(CASES.surprise||{})[D.lundi],avant=surpriseBadge(surpriseNb());
+  marquerCase("surprise",D.lundi,!fait);
+  if(!fait){vibrer();var apres=surpriseBadge(surpriseNb());
+    if(apres&&apres!==avant){confettis();showToast("🏅 Nouveau badge : "+apres+" !","success")}else showToast("⚡ Surprise relevée ! Rendez-vous lundi prochain.","success")}
+  var m=document.getElementById("modalSurprise");if(m)m.remove();
+  try{renderAccueilPerso()}catch(e){}
+}
+// ===== PLAN DE PRÉPARATION ICP (3 semaines avant la session) : 3 séances par semaine sur les tests à travailler =====
+var PREPA_EXOS={
+  rameur:["2 × 1000 m au rameur, un peu plus vite que ton allure de test (3 min de récup)","8 × 250 m rapides, 1 min tranquille entre chaque","20 min de rameur facile : tu dois pouvoir parler"],
+  luc:["10 × 30 s vite / 30 s lent (course ou vélo)","30 min de footing tranquille","6 × 1 min en côte ou dans les escaliers, retour en marchant"],
+  souplesse:["Assis jambes tendues, mains vers les pieds : 3 × 30 s","Ischio-jambiers, talon posé sur une chaise : 3 × 30 s chaque jambe","5 min d'assouplissements à la fin de chaque séance"],
+  pompes:["3 séries au maximum, 2 min de repos","Pyramide : 1-2-3-4-5-4-3-2-1 pompes, 20 s entre chaque palier","Gainage planche : 3 × 45 s"],
+  tractions:["Tractions négatives (5 s pour descendre) : 3 × 5","Suspension à la barre : 3 × 30 s","Rowing inversé (TRX ou barre basse) : 3 × 10"]
+};
+function prepaPlanHtml(L){
+  return '<details class="prepa"><summary>📋 Mon plan de préparation : 3 séances par semaine</summary>'
+    +L.map(function(x){var E=PREPA_EXOS[x.t.key]||[];return '<div class="prepa-t"><b>'+x.t.label+'</b><ul>'+E.map(function(e){return '<li>'+e+'</li>'}).join("")+'</ul></div>'}).join("")
+    +'<p class="note">Une séance = un exercice de chaque test ci-dessus. La dernière semaine, on lève le pied : 2 séances plus légères, et repos la veille.</p></details>';
+}
+// ===== PALMARÈS DES DÉFIS (onglet Défis) : tous les défis terminés, avec le total et le podium =====
+function palmaresHtml(){
+  var t=dfsIso(new Date()),L=dfsListe.filter(function(d){return d.fin<t}).sort(function(a,b){return b.fin.localeCompare(a.fin)});
+  if(!L.length)return "";
+  return '<details class="pcard pal"><summary><span class="sec" style="margin:0">🏛️ Palmarès des défis</span><small>'+L.length+' défi'+(L.length>1?'s':'')+' terminé'+(L.length>1?'s':'')+'</small></summary>'
+    +L.map(function(d){var S=dfsStats(d),pod=S.classement.filter(function(c){return EXCLUS_TITRES.indexOf(c.pid)===-1}).slice(0,3),gens={};S.contribs.forEach(function(x){gens[x.pompier_id]=1});
+      var D=estValentin(d)?duosClassement(d,S).slice(0,3):[];
+      return '<div class="pal-d" style="--c:'+dfsEsc(d.couleur||"#ea580c")+'"><div class="pal-t"><i>'+dfsEsc(d.icone||"🏆")+'</i><div><b>'+dfsEsc(d.titre)+'</b><small>du '
+        +new Date(d.debut+"T00:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+' au '+new Date(d.fin+"T00:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"})+'</small></div>'
+        +'<span class="pal-r'+(S.atteint?' ok':'')+'">'+(S.atteint?'✅ Réussi':S.pct+' %')+'</span></div>'
+        +'<div class="pal-c"><b>'+dfsNum(S.total)+'</b> / '+dfsNum(d.objectif)+' '+dfsEsc(d.unite)+' · '+Object.keys(gens).length+' personne'+(Object.keys(gens).length>1?'s':'')+'</div>'
+        +(D.length?'<div class="pal-p">'+D.map(function(x,i){return '<span>'+MEDAILLES[i]+' '+dfsEsc(duoNom(x.g))+' <small>'+dfsNum(x.v)+'</small></span>'}).join("")+'</div>'
+          :pod.length?'<div class="pal-p">'+pod.map(function(c,i){return '<span>'+MEDAILLES[i]+' '+dfsEsc(prenomDe(c.pid))+' <small>'+dfsNum(c.v)+'</small></span>'}).join("")+'</div>':'')+'</div>'}).join("")
+    +'</details>';
+}
+// ===== CHRONO DE LA SALLE : lancé depuis un téléphone, affiché en grand sur la télé (canal Realtime « chrono-salle », rien n'est enregistré) =====
+var chronoCanal=null,chronoPret=false,CHR=null;
+function chronoCanalOuvrir(){
+  if(chronoCanal||typeof supabaseClient==="undefined")return;
+  try{chronoCanal=supabaseClient.channel("chrono-salle",{config:{broadcast:{self:false}}}).on("broadcast",{event:"chrono"},function(m){chronoRecu(m&&m.payload)})
+    .subscribe(function(st){chronoPret=st==="SUBSCRIBED"})}catch(e){chronoCanal=null}
+}
+async function chronoEnvoyer(p){
+  chronoCanalOuvrir();if(!chronoCanal)throw new Error("liaison indisponible");
+  for(var i=0;i<50&&!chronoPret;i++)await new Promise(function(r){setTimeout(r,100)});
+  if(!chronoPret)throw new Error("la liaison avec la télé ne répond pas");
+  await chronoCanal.send({type:"broadcast",event:"chrono",payload:p});
+}
+var CHRONO_PRESETS=[["Tabata",20,10,8],["30 / 30",30,30,10],["40 / 20",40,20,8],["EMOM 10 min",60,0,10]];
+function chronoOuvrir(){
+  chronoCanalOuvrir();
+  var m=document.getElementById("modalChrono");
+  if(!m){m=document.createElement("div");m.id="modalChrono";m.className="modal-overlay";m.onclick=function(e){if(e.target===m)m.remove()};document.body.appendChild(m)}
+  m.innerHTML='<div class="modal chr-modal"><h3>⏱️ Chrono sur la télé</h3><p class="note" style="margin-top:0">Le minuteur s\'affiche en grand sur la télé de la salle, avec la voix du Sergent-Chef.</p>'
+    +'<div class="chr-pre">'+CHRONO_PRESETS.map(function(p,i){return '<button class="pbtn" onclick="chronoPreset('+i+')">'+p[0]+'</button>'}).join("")+'</div>'
+    +'<div class="chr-champs"><label>Effort<input id="chrT" type="number" min="5" max="600" value="30" inputmode="numeric"><small>secondes</small></label>'
+    +'<label>Repos<input id="chrR" type="number" min="0" max="600" value="30" inputmode="numeric"><small>secondes</small></label>'
+    +'<label>Tours<input id="chrN" type="number" min="1" max="50" value="10" inputmode="numeric"><small>&nbsp;</small></label></div>'
+    +'<p class="note" id="chrDuree"></p>'
+    +'<div class="prow" style="justify-content:flex-end"><button class="pbtn" onclick="chronoStop()">⏹️ Arrêter</button><button class="pbtn pri" onclick="chronoLancer()">▶️ Lancer sur la télé</button></div></div>';
+  ["chrT","chrR","chrN"].forEach(function(id){document.getElementById(id).oninput=chronoDureeTxt});chronoDureeTxt();
+}
+function chronoPreset(i){var p=CHRONO_PRESETS[i];document.getElementById("chrT").value=p[1];document.getElementById("chrR").value=p[2];document.getElementById("chrN").value=p[3];chronoDureeTxt()}
+function chronoValeurs(){var g=function(id,a,b,d){var v=parseInt(document.getElementById(id).value,10);return isNaN(v)?d:Math.max(a,Math.min(b,v))};return {t:g("chrT",5,600,30),r:g("chrR",0,600,30),n:g("chrN",1,50,10)}}
+function chronoDureeTxt(){var v=chronoValeurs(),s=10+v.n*v.t+(v.n-1)*v.r,el=document.getElementById("chrDuree");if(el)el.textContent="Durée totale : "+Math.floor(s/60)+" min "+String(s%60).padStart(2,"0")+" s (10 s de préparation comprises).";}
+async function chronoLancer(){
+  var v=chronoValeurs(),m=dfsMoi();
+  try{await chronoEnvoyer({action:"go",travail:v.t,repos:v.r,tours:v.n,qui:m?prenomDe(m.id):""});
+    showToast("⏱️ C'est parti sur la télé ! 10 s pour te placer.","success");var el=document.getElementById("modalChrono");if(el)el.remove();
+  }catch(e){showToast("Chrono non envoyé : "+(e.message||e),"error")}
+}
+async function chronoStop(){try{await chronoEnvoyer({action:"stop"});showToast("⏹️ Chrono arrêté sur la télé","success")}catch(e){showToast("Impossible : "+(e.message||e),"error")}}
+// côté télé
+function chronoRecu(p){
+  if(!p||!document.body.classList.contains("tv-on"))return;
+  if(p.action==="stop"){chronoFermer();return}
+  if(p.action!=="go"||tvEstNuit()||GARDE.on)return;
+  var c=function(v,a,b,d){v=parseInt(v,10);return isNaN(v)?d:Math.max(a,Math.min(b,v))};
+  chronoFermer();try{animFermer(true)}catch(e){}
+  CHR={t:c(p.travail,5,600,30),r:c(p.repos,0,600,30),n:c(p.tours,1,50,10),qui:String(p.qui||"").slice(0,30),t0:Date.now(),etat:"",tic:null};
+  var el=document.createElement("div");el.id="tvChrono";document.body.appendChild(el);
+  el.innerHTML='<div class="tch-h"><span>⏱️ Chrono de la salle'+(CHR.qui?' · lancé par '+dfsEsc(CHR.qui):'')+'</span><button onclick="chronoFermer()" title="Arrêter">✕</button></div>'
+    +'<div class="tch-e" id="tchE">PRÉPARE-TOI</div><div class="tch-n" id="tchN">10</div><div class="tch-t" id="tchT"></div><div class="tch-b"><i id="tchB"></i></div>';
+  CHR.tic=setInterval(chronoTic,200);chronoTic();
+}
+function chronoEtat(){
+  var e=(Date.now()-CHR.t0)/1000;if(e<10)return {etat:"prep",reste:10-e,tour:0,dur:10};
+  var x=e-10,cy=CHR.t+CHR.r,i=Math.floor(x/cy),y=x-i*cy;
+  if(i>=CHR.n||(i===CHR.n-1&&y>=CHR.t))return {etat:"fini",reste:0,tour:CHR.n};
+  return y<CHR.t?{etat:"effort",reste:CHR.t-y,tour:i+1,dur:CHR.t}:{etat:"repos",reste:cy-y,tour:i+1,dur:CHR.r};
+}
+function chronoTic(){
+  if(!CHR)return;var s=chronoEtat(),el=document.getElementById("tvChrono");if(!el){chronoFermer();return}
+  var sec=Math.ceil(s.reste),E=document.getElementById("tchE"),N=document.getElementById("tchN"),T=document.getElementById("tchT"),B=document.getElementById("tchB");
+  if(s.etat!==CHR.etat){var av=CHR.etat;CHR.etat=s.etat;el.className="tch-"+s.etat;CHR.bip=-1;
+    if(s.etat==="effort"){gardeBip(1320,.35);gardeDire([s.tour===CHR.n&&CHR.n>1?"dernier":"go-"+(1+(s.tour%3))])}
+    else if(s.etat==="repos"){gardeBip(660,.35);gardeDire(["recup"])}
+    else if(s.etat==="fini"){gardeBip(1320,.25,3);gardeDire(["fin"]);try{confettis()}catch(e){}setTimeout(chronoFermer,8000)}
+  }
+  if(s.etat!=="fini"&&sec<=3&&sec>=1&&CHR.bip!==sec){CHR.bip=sec;gardeBip(880,.12)}
+  E.textContent=s.etat==="prep"?"PRÉPARE-TOI":s.etat==="effort"?"EFFORT !":s.etat==="repos"?"REPOS":"BRAVO !";
+  N.textContent=s.etat==="fini"?"💪":sec>=60?Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0"):String(sec);
+  T.textContent=s.etat==="prep"?CHR.n+" tours · "+CHR.t+" s d'effort"+(CHR.r?" / "+CHR.r+" s de repos":""):s.etat==="fini"?CHR.n+" tours bouclés":"Tour "+s.tour+" / "+CHR.n;
+  B.style.width=s.etat==="fini"?"100%":(100*(1-s.reste/(s.dur||1))).toFixed(1)+"%";
+}
+function chronoFermer(){if(CHR&&CHR.tic)clearInterval(CHR.tic);CHR=null;var el=document.getElementById("tvChrono");if(el)el.remove();try{if(!tvAlerteOcc&&tvAlerteFile.length)tvAlerteSuivante()}catch(e){}}
 // ===== BILAN DU MOIS EN IMAGE (admin, à partager sur WhatsApp ; proposé sur l'accueil du 1er au 7 du mois) =====
 function bilanMoisPrecedent(){var t=new Date();return {y:t.getMonth()===0?t.getFullYear()-1:t.getFullYear(),m:(t.getMonth()+11)%12}}
 function nomMoisDe(y,m){return new Date(y,m,15).toLocaleDateString("fr-FR",{month:"long"})}
@@ -6421,7 +6665,7 @@ function etapeNoel(pct){
 // 4 + 5. Bateau sur la jauge et touche Movember
 function estGalette(d){return /galette|rois/i.test((d.titre||"")+" "+(d.theme||""))}
 // forme des confettis selon le thème du défi
-function formeConfettis(d){return estMovember(d)?"moustache":estNoel(d)?"flocon":estGalette(d)?"galette":null}
+function formeConfettis(d){return estMovember(d)?"moustache":estNoel(d)?"flocon":estGalette(d)?"galette":estValentin(d)?"coeur":null}
 function estMovember(d){return /movember/i.test((d.titre||"")+" "+(d.theme||""))}
 var MOUSTACHE='<img class="moustache" src="img/defis/moustache.webp" alt="" draggable="false">';
 function bateauHtml(d,pct,bn){
@@ -8508,7 +8752,7 @@ async function chargerDefis(force){
     dfsContrib=b.data||[];
     await chargerBravos();
     await chargerPannes();
-    await chargerDuels();await chargerPhotosSeances();await chargerPresence();
+    await chargerDuels();await chargerPhotosSeances();await chargerPresence();await chargerBinomes();
     if(!casesChargees)chargerCases();
   }catch(e){
     dfsErreur=/defis/i.test(e.message||"")
@@ -8843,7 +9087,7 @@ function renderDefis(){
         +'<i>'+(themeHumour(d)?iconeDefi(d).replace('ic-illu','ic-theme'):themeIc(d.theme,t.ic))+'</i>'+dfsEsc(d.titre)+'</button>'}).join("")+'</div>';
     h+=dfsCarte(L[dfsSel]);
   }
-  box.innerHTML=h+rameCarteHtml()+(pannesChargees?salleHtml():'');
+  box.innerHTML=h+palmaresHtml()+rameCarteHtml()+(pannesChargees?salleHtml():'');
   dfsEnterFx();
   try{var dn=L&&L[dfsSel];if(dn&&estNoel(dn)&&!dfsAVenir(dn))noelBrancher("app",noelPct(dn,dfsStats(dn)));if(dn&&estGalette(dn)&&!dfsAVenir(dn))galetteBrancher("app",noelPct(dn,dfsStats(dn)))}catch(e){}
 }
@@ -8851,7 +9095,7 @@ function dfsVoir(i){dfsSel=i;renderDefis()}
 function dfsCarte(d){
   var S=dfsStats(d),t=dfsTheme(d.theme),moi=dfsMoi();
   var maPart=moi?S.classement.filter(function(x){return x.pid===moi.id})[0]:null;
-  var h='<div class="pcard dfs-h" style="--c:'+dfsEsc(d.couleur)+'">'+(estNoel(d)?neigeHtml():'')
+  var h='<div class="pcard dfs-h" style="--c:'+dfsEsc(d.couleur)+'">'+(estNoel(d)?neigeHtml():'')+(estValentin(d)?coeursHtml():'')
     +'<div class="dfs-t"><i>'+iconeDefi(d)+'</i><div><b>'+dfsEsc(d.titre)+'</b>'+(estMovember(d)?MOUSTACHE:'')
     +'<span>'+dfsEsc(DFS_THEMES.some(function(x){return x.id===d.theme})?t.lib:(d.theme||t.lib))+' • du '+new Date(d.debut+"T00:00:00").toLocaleDateString("fr-FR")
     +' au '+new Date(d.fin+"T00:00:00").toLocaleDateString("fr-FR")+'</span></div>'
@@ -8889,6 +9133,7 @@ function dfsCarte(d){
     if(MB.seances)h+='<div class="pcard"><div class="sec">Mon bilan</div><div class="dfs-moi"><div class="dfs-mv"><b>'+dfsNum(MB.v)+'</b><em>'+dfsEsc(d.unite)+'</em></div>'
       +'<span class="note" style="margin:0">'+MB.seances+' séance'+(MB.seances>1?'s':'')+' · '+MB.jours+' jour'+(MB.jours>1?'s':'')+' · '+MB.part+' % du total du centre</span></div>'
       +'<div class="prow" style="margin-top:10px"><button class="pbtn pri" onclick="dfsCarteBilan('+d.id+')">🖼️ Ma carte du défi (à partager)</button><button class="pbtn" onclick="dfsMonDiplome('+d.id+')">🎓 Mon diplôme (PDF)</button></div></div>';}
+  if(estValentin(d))h+=duosHtml(d);
   if(d.par_garde)h+=dfsGardesHtml(d);
   if(!dfsAVenir(d))h+=duelsHtml(d);
   if(!dfsAVenir(d))h+=dfsPodiumHtml(d);
