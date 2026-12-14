@@ -1251,6 +1251,15 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 .noel-tv{aspect-ratio:auto;height:30vh;flex-shrink:0;border-radius:2.4vh;margin:1.6vh 0 1vh}
 #tvRame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9600;background:#000}
 .carte-choix{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}.cc-boite{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px;max-width:340px;width:100%;display:flex;flex-direction:column;gap:10px;text-align:center}.cc-boite b{font-size:18px}.cc-boite p{margin:0;color:var(--muted)}.cc-boite .lien{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit}
+.pg-icp{margin:14px 0;padding:14px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.pg-titre{font-weight:800;font-size:15px;margin-bottom:10px}
+.pg-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:10px}
+.pg-t{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;color:var(--accent);min-width:0}
+.pg-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--text)}.pg-h b{font-size:14px}.pg-h span{font-size:12.5px;font-weight:800;color:var(--muted)}
+.pg-h span.ok{color:#22c55e}.pg-h span.ko{color:#f87171}
+.pg-svg{display:block;width:100%;height:74px;margin:4px 0}
+.pg-x{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted)}.pg-x b{color:var(--text)}
+.pg-note{font-size:12px;color:var(--muted);margin-top:8px}
 /* Qui est à la salle ? */
 .sal-bloc{display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px 12px;border:1px solid var(--border);border-radius:14px;background:var(--surface2)}
 .sal-bloc.on{border-color:#16a34a;background:rgba(22,163,74,.12)}
@@ -3581,6 +3590,10 @@ function tvAlerteSuivante(){
     el.classList.remove("on");void el.offsetWidth;el.classList.add("on");
     try{if(!tvEstNuit())confettis(formeConfettis(x.d))}catch(e){}
     sgtDire(["clairon",pb[2]]);setTimeout(tvAlerteSuivante,9000);return}
+  if(x.arrivee){if(!el){el=document.createElement("div");el.id="tvAlerte";document.body.appendChild(el)}
+    el.innerHTML='<div class="tva"><div class="tva-av">'+avatarMini(x.pid,initialesDe(x.pid))+'</div><div class="tva-t"><small>🏋️ Dans la place !</small><b>'+dfsEsc(prenomDe(x.pid))+'</b><span>vient d\'arriver à la salle</span><i>'+dfsEsc(ARRIVEE_PHRASES[hasard(ARRIVEE_PHRASES.length)])+'</i></div></div>';
+    el.classList.remove("on");void el.offsetWidth;el.classList.add("on");
+    var na=sgtNom(x.pid);sgtDire(na?["birdy",na]:["birdy"]);setTimeout(tvAlerteSuivante,7000);return}
   if(x.badge){if(!el){el=document.createElement("div");el.id="tvAlerte";document.body.appendChild(el)}
     var em=x.txt.split(" ")[0];
     el.innerHTML='<div class="tva bonus"><div class="tva-emo">'+em+'</div><div class="tva-t"><small>🏅 Nouveau badge</small><b>'+dfsEsc(prenomDe(x.pid))+'</b><span>débloque <em>'+dfsEsc(x.txt.slice(em.length+1))+'</em></span><i>Bravo ! Le Sergent-Chef a vu.</i></div></div>';
@@ -3765,12 +3778,12 @@ function renderTV(){
   var rythme=avenir?dfsEsc(dfsTexteAnnonce(d)):S.atteint?'🎉 Objectif atteint ! Bravo à tout le centre !'
     :S.pct>=attendu?'<span class="ok">🔥 En avance sur le rythme</span>'
     :'<span class="ko">⏱️ Il faut '+dfsRythme(reste/jr,d.unite)+' '+dfsEsc(d.unite)+' par jour pour réussir</span>';
-  var gauche='<div class="tv-defi bdf'+(estNoel(d)&&!avenir&&!MOUVEMENT_REDUIT?' tv-ng':'')+'" style="--c:'+dfsEsc(d.couleur||"#ea580c")+'">'+(estNoel(d)?neigeHtml():'')
+  var gauche='<div class="tv-defi bdf'+((estNoel(d)||estGalette(d))&&!avenir&&!MOUVEMENT_REDUIT?' tv-ng':'')+'" style="--c:'+dfsEsc(d.couleur||"#ea580c")+'">'+(estNoel(d)?neigeHtml():'')
     +'<div class="tv-titre"><span class="tv-ic">'+iconeDefi(d)+'</span><div><div>'+dfsEsc(d.titre)+(estMovember(d)?MOUSTACHE:'')+'</div>'
     +'<small>Défi collectif du centre · du '+deb.toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+' au '+new Date(d.fin+"T00:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+'</small></div>'
     +'<span class="tv-pill">'+(avenir?'J-'+dfsJoursAvant(d):S.reste<=0?'dernier jour':'J-'+S.reste)+'</span></div>'
     +'<div class="tv-chiffres"><b data-n="'+S.total+'">'+dfsNum(S.total)+'</b><em>/ '+dfsNum(d.objectif)+' '+dfsEsc(d.unite)+(S.atteint?' ✅':'')+'</em><span class="pct">'+pctAffiche(d,S)+' %</span></div>'
-    +(estNoel(d)&&!avenir&&!MOUVEMENT_REDUIT?noelSceneHtml("tv"):'<div class="tv-jauge"><div class="bdf-jauge'+(!avenir&&th?' avec-perso':'')+(!avenir&&S.atteint?' avec-bonus':'')+'">'+jaugeContenu(d,S,avenir,attendu)+'</div></div>')
+    +(estNoel(d)&&!avenir&&!MOUVEMENT_REDUIT?noelSceneHtml("tv"):estGalette(d)&&!avenir&&!MOUVEMENT_REDUIT?galetteSceneHtml("tv"):'<div class="tv-jauge"><div class="bdf-jauge'+(!avenir&&th?' avec-perso':'')+(!avenir&&S.atteint?' avec-bonus':'')+'">'+jaugeContenu(d,S,avenir,attendu)+'</div></div>')
     +(function(){var tj=!estNoel(d)&&!avenir?trajetSvg(d,S,"trajet-tv"):"",txt='<div class="tv-rythme">'+rythme+'</div>'+dfsBonusHtml(d,S,"tv")+dfsCompteurHtml(d,S,"tv");
       // avec une carte : carte à gauche (grande), texte à droite ; sinon le texte seul, comme avant
       return tj?'<div class="tv-duo">'+tj+'<div class="tv-duo-t">'+txt+'</div></div>':txt})()
@@ -3796,6 +3809,7 @@ function renderTV(){
   var qr='<div class="tv-qr">'+qrSvg(lienAjout())+'<div><b>Fini ta séance ?</b><span>Scanne avec ton téléphone<br>et ajoute ce que tu viens de faire.</span></div></div>';
   el.innerHTML='<div class="tv">'+haut+'<div class="tv-corps"><div class="tv-g">'+gauche+'</div><div class="tv-d">'+aventTvHtml()+fetesTvHtml()+salleTvHtml()+podium+dernieres+seanceDuJourHtml()+qr+'</div></div></div>';
   if(estNoel(d)&&!avenir)noelBrancher("tv",noelPct(d,S));
+  if(estGalette(d)&&!avenir)galetteBrancher("tv",noelPct(d,S));
   tvAjuster();
 }
 // ===== SÉANCE DE GARDE (mode TV) : séance guidée au poids du corps, Sergent-Chef ou Sergente-Chef à l'écran =====
@@ -4892,6 +4906,7 @@ function renderAccueilPerso(tab){
     else if(d){cases.push('<button class="acc-case" onclick="switchTab(\'defis\')"><i class="em">⏳</i><span><small>Prochain défi</small><b>J-'+dfsJoursAvant(d)+' · '+dfsEsc(d.titre)+'</b></span></button>');}}catch(e){}
   try{var s=prochaineSession();if(s)cases.push('<div class="acc-case"><i class="em">📅</i><span><small>Prochaine session ICP</small><b>'+new Date(s.date+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"long"})+(s.heure?" · "+escAttr(s.heure):"")+(estInscrit(s.id,p.id)?" · ✔ inscrit":"")+'</b></span></div>');}catch(e){}
   try{var mA=new Date().getMonth();if(mA===11||mA===0){var anA=mA===0?new Date().getFullYear()-1:new Date().getFullYear();cases.push('<button class="acc-case" onclick="anneeStory('+p.id+','+anA+')"><i class="em">🎁</i><span><small>Rétrospective</small><b>Mon année '+anA+'</b></span></button>')}}catch(e){}
+  try{if(isAdmin&&new Date().getDate()<=7&&dfsCharge){var BM=bilanMoisPrecedent();cases.push('<button class="acc-case" onclick="bilanMoisImage('+BM.y+','+BM.m+')"><i class="em">📣</i><span><small>À partager sur WhatsApp</small><b>Bilan de '+nomMoisDe(BM.y,BM.m)+' prêt</b></span></button>')}}catch(e){}
   var salle="";try{if(tabAutorise("defis")&&dfsCharge)salle=presenceBlocHtml()}catch(e){}
   el.innerHTML='<div class="accueil"><div class="acc-salut">'+avatarMini(p.id,initialesDe(p.id))+'<span>'+salut+' <b>'+escAttr(qui)+'</b> 👋</span></div><div class="acc-cases">'+cases.join("")+'</div>'+salle+notifPersoHtml(p)+annivPersoHtml(p)+'</div>';
 }
@@ -5509,7 +5524,13 @@ function salleTvHtml(){
     return '<div class="tv-l">'+avatarMini(x.pompier_id,initialesDe(x.pompier_id))+'<span class="n">'+dfsEsc(dfsNom(x.pompier_id).split(" ")[0])+'</span><span class="v">'+depuisTxt(x.depuis)+'</span></div>'}).join("")
     +(PRESENCE.length>4?'<p class="tv-note">et '+(PRESENCE.length-4)+' de plus 💪</p>':'')+'</div>';
 }
-async function presenceTvTic(){if(await chargerPresence())renderTV()}
+// la télé annonce les arrivées (« Julie est dans la place ! ») : seulement les nouvelles depuis moins de 10 min
+var presenceVus=null,ARRIVEE_PHRASES=["Le Sergent-Chef a vu ta voiture. Pas de demi-tour possible.","La salle est à toi. Les machines tremblent.","Échauffement d'abord, exploits ensuite !","Le centre compte sur toi. Les rennes aussi.","Bonne séance ! On veut des km."];
+async function presenceTvTic(){
+  var ch=await chargerPresence(),ids={};PRESENCE.forEach(function(x){ids[x.pompier_id]=1});
+  if(presenceVus!==null&&!tvEstNuit()&&!GARDE.on)PRESENCE.forEach(function(x){if(!presenceVus[x.pompier_id]&&Date.now()-new Date(x.depuis)<10*6e4)tvAlerteFile.push({arrivee:true,pid:x.pompier_id})});
+  presenceVus=ids;if(ch)renderTV();if(!tvAlerteOcc&&tvAlerteFile.length)tvAlerteSuivante();
+}
 
 // ===== PHOTO DE L'ÉCRAN DE LA MACHINE (défis en km ou en m) =====
 // On photographie l'écran du rameur ou du SkiErg ; Tesseract.js (chargé seulement à la demande, rien n'est envoyé
@@ -5807,6 +5828,63 @@ function inscriptionHtml(s,p){
   var peut=isAdmin||monPompierId===p.id;
   return '<div class="insc">'+(s.places?'<span class="insc-places'+(plein?' plein':'')+'">'+n+' / '+s.places+' places</span>':(n?'<span class="insc-places">'+n+' inscrit'+(n>1?'s':'')+'</span>':''))
     +(peut?'<button class="insc-btn'+(ins?' on':'')+'"'+(plein?' disabled':'')+' onclick="basculerInscription('+s.id+','+p.id+')">'+(ins?'✔ Inscrit · se désinscrire':plein?'Complet':'S\'inscrire')+'</button>':'')+'</div>';
+}
+// ===== BILAN DU MOIS EN IMAGE (admin, à partager sur WhatsApp ; proposé sur l'accueil du 1er au 7 du mois) =====
+function bilanMoisPrecedent(){var t=new Date();return {y:t.getMonth()===0?t.getFullYear()-1:t.getFullYear(),m:(t.getMonth()+11)%12}}
+function nomMoisDe(y,m){return new Date(y,m,15).toLocaleDateString("fr-FR",{month:"long"})}
+function bilanMoisBoutonHtml(){
+  if(!isAdmin)return "";var B=bilanMoisPrecedent();
+  return '<button class="pbtn" onclick="bilanMoisImage('+B.y+','+B.m+')">📣 Bilan de '+nomMoisDe(B.y,B.m)+' (image WhatsApp)</button>';
+}
+function bilanMoisDonnees(y,m){
+  var deb=dfsIso(new Date(y,m,1)),fin=dfsIso(new Date(y,m+1,0));
+  var C=dfsContrib.filter(function(x){return x.date>=deb&&x.date<=fin});
+  var unites={},par={},pers={},jours={};
+  C.forEach(function(x){var d=dfsListe.filter(function(z){return z.id===x.defi_id})[0];if(!d)return;var u=d.unite;
+    unites[u]=(unites[u]||0)+Number(x.valeur||0);pers[x.pompier_id]=1;jours[x.date]=1;
+    if(EXCLUS_TITRES.indexOf(x.pompier_id)===-1){var k=u+"|"+x.pompier_id;par[k]=(par[k]||0)+Number(x.valeur||0)}});
+  var u0=Object.keys(unites).sort(function(a,b){return unites[b]-unites[a]})[0]||null;
+  var podium=u0?Object.keys(par).filter(function(k){return k.split("|")[0]===u0}).map(function(k){return {pid:+k.split("|")[1],v:par[k]}}).sort(function(a,b){return b.v-a.v}).slice(0,3):[];
+  var defis=dfsListe.filter(function(d){return d.debut<=fin&&d.fin>=deb&&d.debut<=dfsIso(new Date())});
+  return {seances:C.length,participants:Object.keys(pers).length,joursActifs:Object.keys(jours).length,unites:unites,u0:u0,podium:podium,defis:defis,pdm:pompierDuMois(new Date(y,m+1,1))};
+}
+async function bilanMoisImage(y,m){
+  if(!dfsCharge)await chargerDefis(true);
+  var D=bilanMoisDonnees(y,m),nm=nomMoisDe(y,m);showToast("Création du bilan de "+nm+"…","info");
+  try{await document.fonts.load("700 80px Oswald");await document.fonts.load("600 30px Inter");}catch(e){}
+  var W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;var g=cv.getContext("2d"),OR="#fbbf24",BL="#fafaf9",GR="#d6d3d1";
+  var bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,"#9a3412");bg.addColorStop(.45,"#1c1917");bg.addColorStop(1,"#0c0a09");g.fillStyle=bg;g.fillRect(0,0,W,H);
+  var al=function(i){var x=Math.sin(i*91.3+m*7+y)*43758.5;return x-Math.floor(x)};
+  for(var i=0;i<60;i++){g.fillStyle="rgba(251,191,36,"+(al(i)*.3+.05)+")";g.beginPath();g.arc(al(i+1)*W,al(i+2)*H*.3,al(i+3)*3+1,0,7);g.fill();}
+  g.strokeStyle="rgba(251,191,36,.55)";g.lineWidth=4;rectArrondi(g,30,30,W-60,H-60,44);g.stroke();
+  g.textAlign="left";g.fillStyle=OR;g.font="700 36px Oswald, sans-serif";g.fillText("LE BILAN DU MOIS",80,120);
+  g.fillStyle=BL;g.font="700 118px Oswald, sans-serif";g.fillText(nm.toUpperCase(),74,245);
+  g.fillStyle=GR;g.font="600 30px Inter, sans-serif";g.fillText(String(y)+" · CIS Cruzy-Quarante",80,295);
+  var img=await chargerImageCarte("img/mascotte/grand/sergent-"+(D.seances?"fete":"fier")+".webp");
+  if(img){g.save();g.shadowColor="rgba(0,0,0,.5)";g.shadowBlur=24;g.drawImage(img,W-330,60,270,270);g.restore();}
+  // grand chiffre
+  var Yb=470;g.fillStyle=OR;g.font="700 150px Oswald, sans-serif";var big=D.u0?dfsNum(D.unites[D.u0]):String(D.seances);g.fillText(big,80,Yb);
+  var wb=g.measureText(big).width;g.fillStyle=BL;g.font="600 50px Oswald, sans-serif";g.fillText(D.u0||"séances",96+wb,Yb);
+  g.fillStyle=GR;g.font="600 28px Inter, sans-serif";g.fillText(D.u0?"au compteur du centre ce mois-ci":"notées ce mois-ci",84,Yb+46);
+  var cases=[[String(D.participants),"participant"+(D.participants>1?"s":"")],[String(D.seances),"séance"+(D.seances>1?"s":"")],[String(D.joursActifs),"jours où ça a bougé"]];
+  var cw=(W-160-2*20)/3,yc=580;
+  cases.forEach(function(c,i){var x=80+i*(cw+20);g.fillStyle="rgba(255,255,255,.08)";rectArrondi(g,x,yc,cw,140,24);g.fill();g.strokeStyle="rgba(255,255,255,.18)";g.lineWidth=2;g.stroke();
+    g.textAlign="center";g.fillStyle=BL;g.font="700 60px Oswald, sans-serif";g.fillText(c[0],x+cw/2,yc+78);g.fillStyle=GR;g.font="600 23px Inter, sans-serif";g.fillText(c[1],x+cw/2,yc+115);});
+  // podium
+  var yp=790;g.textAlign="left";g.fillStyle=OR;g.font="700 34px Oswald, sans-serif";g.fillText("🏅 LE PODIUM"+(D.u0?" · LE PLUS DE "+D.u0.toUpperCase():""),80,yp);
+  var med=["🥇","🥈","🥉"];
+  if(D.podium.length)D.podium.forEach(function(c,i){var yy=yp+62+i*64;g.fillStyle="rgba(255,255,255,"+(i===0?.14:.07)+")";rectArrondi(g,80,yy-44,W-160,56,16);g.fill();
+    g.fillStyle=BL;g.font="600 34px Inter, sans-serif";g.fillText(med[i]+"  "+prenomDe(c.pid),100,yy-4);g.textAlign="right";g.fillStyle=OR;g.font="700 38px Oswald, sans-serif";g.fillText(dfsNum(c.v)+" "+D.u0,W-100,yy-2);g.textAlign="left"});
+  else{g.fillStyle=GR;g.font="600 30px Inter, sans-serif";g.fillText("Pas de séance notée ce mois-ci.",80,yp+60)}
+  var yb=yp+62+Math.max(1,D.podium.length)*64+20;
+  if(D.pdm){g.fillStyle="rgba(251,191,36,.14)";rectArrondi(g,80,yb,W-160,96,22);g.fill();g.strokeStyle="rgba(251,191,36,.6)";g.lineWidth=2;g.stroke();
+    g.fillStyle=OR;g.font="700 26px Oswald, sans-serif";g.fillText(titreDuMois(D.pdm.pid).toUpperCase(),110,yb+38);
+    g.fillStyle=BL;g.font="700 38px Oswald, sans-serif";g.fillText(dfsNom(D.pdm.pid)+" · "+D.pdm.jours+" jours d'entraînement",110,yb+80);yb+=120}
+  var suiv=dfsDefiDuBandeau();g.fillStyle=BL;g.font="600 28px Inter, sans-serif";
+  if(suiv)lignesTexte(g,(dfsAVenir(suiv)?"➡️ Prochain défi : ":"➡️ En ce moment : ")+suiv.titre+" · on compte sur vous !",W-160).slice(0,2).forEach(function(t,k){g.fillText(t,80,yb+30+k*38)});
+  g.textAlign="center";g.fillStyle=GR;g.font="700 24px Oswald, sans-serif";g.fillText("CIS CRUZY-QUARANTE · SDIS 34",W/2,H-60);
+  var blob=await new Promise(function(ok){cv.toBlob(ok,"image/png")});
+  if(blob)diffuserImage(blob,"Bilan_"+nm+"_"+y+".png","Bilan de "+nm+" "+y);
 }
 // ===== BILAN DU MOIS POUR LES CHEFS (PDF d'une page, chiffres collectifs uniquement) =====
 async function bilanMoisPDF(){
@@ -6462,6 +6540,32 @@ function evolutionCampagne(campagne,lignes){
   lignes.forEach(function(l){if(!l.global||l.global==="?"||!(l.id in avant))return;var d=parseInt(l.global)-avant[l.id];r.n++;if(d>0)r.haut++;else if(d<0)r.bas++;else r.egal++;});
   return r.n?r:null;
 }
+// ===== MA PROGRESSION ICP, TEST PAR TEST (fiche : le pompier pour lui-même, l'admin pour tous) =====
+// Une mini-courbe par test, de la plus ancienne campagne à aujourd'hui ; points colorés selon le niveau du moment.
+// Rameur : un temps plus court est meilleur, la courbe est donc retournée (monter = progresser).
+function progressionTestsHtml(p){
+  var L=lignesTriees(p).slice().reverse();if(L.length<2)return "";
+  var an0=new Date().getFullYear();
+  var cartes=TESTS_SYNTHESE.map(function(t){
+    var pts=L.map(function(l){var v=l[t.field];if(v===undefined||v===null||String(v).trim()==="")return null;
+      var num=t.key==="rameur"?timeToSec(String(v)):parseFloat(String(v).replace(",","."));if(!(num>0)&&!(t.key==="souplesse"&&num===0))return null;
+      var an=parseInt(l.campagne)||an0,age=p.annee?an-p.annee:getAge(p.annee),n=niveauTest(t,p.sexe,l.poids||p.poids,age,v);
+      return {c:l.campagne==="En cours"?"Actuel":String(l.campagne),v:num,txt:String(v),n:n}}).filter(Boolean);
+    if(pts.length<2)return "";
+    var W=240,H=74,px=14,py=12,inv=t.key==="rameur",min=Math.min.apply(null,pts.map(function(x){return x.v})),max=Math.max.apply(null,pts.map(function(x){return x.v})),e=max-min||1;
+    var xy=pts.map(function(x,i){var X=px+i*(W-2*px)/(pts.length-1),k=(x.v-min)/e;if(inv)k=1-k;return [Math.round(X),Math.round(H-py-k*(H-2*py))]});
+    var a=pts[0],b=pts[pts.length-1],mieux=inv?b.v<a.v:b.v>a.v,pareil=b.v===a.v;
+    var dv=inv?Math.round(a.v-b.v):Math.round((b.v-a.v)*10)/10;
+    var delta=pareil?"= stable":inv?(dv>0?"−"+dv+" s":"+"+(-dv)+" s"):(dv>0?"+":"")+String(dv).replace(".",",");
+    var svg='<svg viewBox="0 0 '+W+' '+H+'" class="pg-svg" aria-hidden="true"><polyline points="'+xy.map(function(q){return q.join(",")}).join(" ")+'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" opacity=".55"/>'
+      +xy.map(function(q,i){var c=COULEURS_NIVEAU[pts[i].n];return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="5.5" fill="'+(c?c.hex:"#94a3b8")+'" stroke="#0c0a09" stroke-width="1.5"><title>'+escAttr(pts[i].c+" : "+pts[i].txt)+'</title></circle>'}).join("")+'</svg>';
+    return '<div class="pg-t"><div class="pg-h"><b>'+t.label+'</b><span class="'+(pareil?'':mieux?'ok':'ko')+'">'+(pareil?'':mieux?'↗️ ':'↘️ ')+delta+'</span></div>'+svg
+      +'<div class="pg-x"><span>'+escAttr(a.c)+' · '+escAttr(a.txt)+'</span><span>'+escAttr(b.c)+' · <b>'+escAttr(b.txt)+'</b></span></div></div>';
+  }).filter(Boolean);
+  if(!cartes.length)return "";
+  return '<div class="pg-icp"><div class="pg-titre">📈 '+(monPompierId===p.id?'Ma progression ICP':'Progression ICP')+', test par test</div><div class="pg-grille">'+cartes.join("")+'</div>'
+    +'<p class="pg-note">Chaque point est une campagne, coloré selon le niveau obtenu (rouge, orange, vert). Pour le rameur, monter veut dire aller plus vite.'+(monPompierId===p.id?' Visible par toi et l\'administrateur seulement.':'')+'</p></div>';
+}
 // ===== PROGRAMME D'ENTRAÎNEMENT PERSONNALISÉ =====
 // Priorités : tests en rouge, puis orange, puis non passés. Cardio = Luc Léger ou rameur ; force = pompes ou tractions.
 function allureKmh(v){var s=Math.round(3600/v);return Math.floor(s/60)+"'"+String(s%60).padStart(2,"0")+"/km"}
@@ -6613,6 +6717,7 @@ function renderFiche(){
     +(PHOTOS[p.id]?'<button class="btn btn-sm" style="background:var(--surface2);color:var(--muted);border:1px solid var(--border)" onclick="retirerPhoto('+p.id+')">Retirer</button>':'')+'</div>';
   var bgs=badgesFiche(p,age,pts);
   if(bgs.length)html+='<div class="badges-fiche">'+bgs.map(badgeHtml).join("")+'</div>';
+  try{html+=progressionTestsHtml(p)}catch(e){}
   html+=sergentNiveauHtml(g);
   html+=compteReboursIcpHtml(p,age);
   var ba=(monPompierId===p.id||isAdmin)?boutonAnneeHtml(p):"";if(ba)html+='<div class="cj-photo-btn">'+ba+'</div>';
@@ -8616,6 +8721,93 @@ function noelBrancher(cle,pct){
   S.sc.taille();S.sc.avancer(Math.max(0,pct));
 }
 function noelPct(d,S){return Number(d.objectif)>0?100*S.total/Number(d.objectif):0}
+// ===== SCÈNE « OPÉRATION GALETTE » (janvier) : le pompier couronné enchaîne les squats en avançant vers la galette =====
+// La galette se dore part par part (10 parts = 100 %) ; à 100 % la fève sort, la couronne se pose et ça fait la fête.
+// Canvas 2D, même branchement que la scène de Noël (télé à la place de la jauge, onglet Défis sous la jauge).
+function SceneGalette(cv,IMG,opt){
+  opt=opt||{};let g=cv.getContext('2d'),W=0,H=0,dpr=1,t0=performance.now(),pct=0,pctAff=0,vivant=true;
+  const R=(()=>{let s=4242;return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}})();
+  const paillettes=[...Array(opt.paillettes||50)].map(()=>({x:R(),y:R(),v:0.02+R()*0.05,r:0.6+R()*1.8,p:R()*6}));
+  const COUL=['#fbbf24','#dc2626','#fafaf9','#2563eb','#16a34a'];
+  let plus=[],confs=[],dernPlus=0;
+  function taille(){const r=cv.getBoundingClientRect();dpr=opt.dpr||Math.min(2,window.devicePixelRatio||1);W=Math.max(10,r.width);H=Math.max(10,r.height);cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)}
+  const ok=i=>i&&i.complete&&i.naturalWidth;
+  function fond(t){
+    const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#2a0707');gr.addColorStop(.55,'#6b1d0c');gr.addColorStop(1,'#1c0f06');g.fillStyle=gr;g.fillRect(0,0,W,H);
+    const gx=W*.68,gy=H*.55,hl=g.createRadialGradient(gx,gy,0,gx,gy,H*.75);hl.addColorStop(0,'rgba(251,191,36,'+(.28+.06*Math.sin(t*1.3))+')');hl.addColorStop(1,'rgba(251,191,36,0)');g.fillStyle=hl;g.fillRect(0,0,W,H);
+    // fanions
+    const n=Math.max(8,Math.round(W/70)),y0=H*.06;g.strokeStyle='rgba(250,250,249,.5)';g.lineWidth=1.5;g.beginPath();
+    for(let i=0;i<=n;i++){const x=i/n*W,y=y0+Math.sin(i/n*Math.PI)*H*.08;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
+    for(let i=0;i<n;i++){const u=(i+.5)/n,x=u*W,y=y0+Math.sin(u*Math.PI)*H*.08,s=Math.min(W/n*.38,H*.07),a=Math.sin(t*1.6+i)*.12;
+      g.save();g.translate(x,y);g.rotate(a);g.fillStyle=COUL[i%COUL.length];g.beginPath();g.moveTo(-s,0);g.lineTo(s,0);g.lineTo(0,s*1.5);g.closePath();g.fill();g.restore()}
+    // table
+    const ty=H*.80,tg=g.createLinearGradient(0,ty,0,H);tg.addColorStop(0,'#7c3f12');tg.addColorStop(1,'#3b1d08');g.fillStyle=tg;g.fillRect(0,ty,W,H-ty);
+    g.fillStyle='rgba(255,220,150,.18)';g.fillRect(0,ty,W,Math.max(2,H*.012));
+  }
+  function paillettesAnim(dt,t){paillettes.forEach(p=>{p.y-=p.v*dt;if(p.y<-.05){p.y=1.02;p.x=Math.random()}
+    const a=.25+.35*Math.abs(Math.sin(t*2+p.p));g.fillStyle='rgba(251,191,36,'+a.toFixed(2)+')';g.beginPath();g.arc(p.x*W,p.y*H,p.r,0,7);g.fill()})}
+  function galette(t){
+    const cx=W*.70,cy=H*.60,r=Math.min(H*.33,W*.22),u=Math.min(1,pctAff/100);
+    g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(cx,cy+r*.95,r*1.05,r*.22,0,0,7);g.fill();
+    g.save();g.translate(cx,cy);g.scale(1,.62);
+    // pâte
+    const gr=g.createRadialGradient(-r*.3,-r*.3,r*.1,0,0,r);gr.addColorStop(0,'#fde68a');gr.addColorStop(.6,'#f59e0b');gr.addColorStop(1,'#b45309');
+    g.fillStyle=gr;g.beginPath();g.arc(0,0,r,0,7);g.fill();g.lineWidth=r*.05;g.strokeStyle='#92400e';g.stroke();
+    // rosace de la dorure
+    g.strokeStyle='rgba(146,64,14,.55)';g.lineWidth=Math.max(1,r*.018);
+    for(let i=0;i<16;i++){const a=i/16*Math.PI*2;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(Math.cos(a+.5)*r*.6,Math.sin(a+.5)*r*.6,Math.cos(a)*r*.93,Math.sin(a)*r*.93);g.stroke()}
+    // parts pas encore gagnées : voile sombre, qui recule à mesure que le défi avance
+    if(u<1){g.fillStyle='rgba(40,18,6,.62)';g.beginPath();g.moveTo(0,0);g.arc(0,0,r*1.01,-Math.PI/2+u*Math.PI*2,-Math.PI/2+Math.PI*2);g.closePath();g.fill()}
+    // traits de découpe (10 parts)
+    g.strokeStyle='rgba(60,25,5,.55)';g.lineWidth=Math.max(1,r*.012);for(let i=0;i<10;i++){const a=-Math.PI/2+i/10*Math.PI*2;g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(a)*r,Math.sin(a)*r);g.stroke()}
+    // reflet doré sur le bord gagné
+    if(u>0){g.strokeStyle='rgba(255,236,170,'+(.55+.25*Math.sin(t*3))+')';g.lineWidth=r*.035;g.beginPath();g.arc(0,0,r*.98,-Math.PI/2,-Math.PI/2+u*Math.PI*2);g.stroke()}
+    g.restore();
+    // fève et couronne
+    if(u>=.995){const fy=cy-r*.12+Math.sin(t*4)*r*.04;g.fillStyle='#fafaf9';g.shadowColor='rgba(255,255,255,.9)';g.shadowBlur=18;g.beginPath();g.ellipse(cx,fy,r*.11,r*.14,0,0,7);g.fill();g.shadowBlur=0;
+      g.fillStyle='#78350f';g.beginPath();g.arc(cx-r*.035,fy-r*.03,r*.015,0,7);g.arc(cx+r*.035,fy-r*.03,r*.015,0,7);g.fill();couronne(cx,cy-r*.95+Math.sin(t*3)*r*.06,r*.55,t)}
+    // compteur de parts
+    const parts=Math.min(10,Math.floor(u*10+1e-6));g.textAlign='center';g.font='700 '+Math.round(Math.max(12,r*.17))+'px Oswald, sans-serif';g.fillStyle='#fde68a';
+    g.fillText(u>=.995?'👑 Galette gagnée !':parts+' / 10 parts gagnées',cx,cy+r*.62+Math.max(16,r*.24));
+  }
+  function couronne(x,y,w,t){g.save();g.translate(x,y);g.rotate(Math.sin(t*2)*.06);const h=w*.55;g.fillStyle='#fbbf24';g.strokeStyle='#b45309';g.lineWidth=Math.max(1,w*.03);
+    g.beginPath();g.moveTo(-w/2,h/2);g.lineTo(-w/2,-h/4);g.lineTo(-w/4,h/8);g.lineTo(0,-h/2);g.lineTo(w/4,h/8);g.lineTo(w/2,-h/4);g.lineTo(w/2,h/2);g.closePath();g.fill();g.stroke();
+    ['#dc2626','#2563eb','#16a34a'].forEach((c,i)=>{g.fillStyle=c;g.beginPath();g.arc((i-1)*w/4,h/4,w*.05,0,7);g.fill()});g.restore()}
+  function pompier(t,dt){
+    const u=Math.min(1,pctAff/100),fini=u>=.995,im=fini&&ok(IMG.arrivee)?IMG.arrivee:IMG.perso;if(!ok(im))return;
+    const h=H*(fini?.66:.56),w=h*im.naturalWidth/im.naturalHeight,x=W*(.06+u*.30),pied=H*.84;
+    let sy=1,saut=0;if(fini)saut=Math.abs(Math.sin(t*3))*H*.04;else{const c=(t*opt.cadence)%1;sy=1-.09*Math.max(0,Math.sin(c*Math.PI*2))}
+    g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(x+w/2,pied,w*.38,h*.04,0,0,7);g.fill();
+    g.save();g.translate(x+w/2,pied-saut);g.scale(1+(1-sy)*.5,sy);g.drawImage(im,-w/2,-h,w,h);g.restore();
+    // « +1 » qui s'envolent à chaque remontée
+    if(!fini&&t-dernPlus>1/opt.cadence){dernPlus=t;plus.push({x:x+w*(.3+Math.random()*.4),y:pied-h*1.02,v:1})}
+    plus=plus.filter(p=>(p.v-=dt*.8)>0);plus.forEach(p=>{p.y-=dt*H*.09;g.globalAlpha=p.v;g.fillStyle='#fde68a';g.font='700 '+Math.round(H*.05)+'px Oswald, sans-serif';g.textAlign='center';g.fillText('+1',p.x,p.y);g.globalAlpha=1});
+  }
+  function fete(dt){if(pctAff>=99.5&&Math.random()<dt*6)for(let i=0;i<4;i++)confs.push({x:Math.random()*W,y:-10,vx:(Math.random()-.5)*40,vy:60+Math.random()*80,r:Math.random()*6.28,c:COUL[i%COUL.length]});
+    confs=confs.filter(c=>c.y<H+10);confs.forEach(c=>{c.x+=c.vx*dt;c.y+=c.vy*dt;c.r+=dt*4;g.save();g.translate(c.x,c.y);g.rotate(c.r);g.fillStyle=c.c;g.fillRect(-4,-2,8,4);g.restore()})}
+  opt.cadence=opt.cadence||.8;
+  let avant=performance.now(),dernTaille=0,dernImg=0;const fpsMax=opt.fpsMax||60;
+  function image(){if(!vivant)return;requestAnimationFrame(image);if(document.hidden||!cv.isConnected||!cv.offsetWidth)return;
+    const tn=performance.now();if(tn-dernImg<1000/fpsMax-2)return;dernImg=tn;
+    if(tn-dernTaille>2000){dernTaille=tn;const rb=cv.getBoundingClientRect();if(Math.abs(rb.width-W)>2||Math.abs(rb.height-H)>2)taille()}
+    const dt=Math.min(.1,(tn-avant)/1000),t=(tn-t0)/1000;avant=tn;pctAff+=(pct-pctAff)*Math.min(1,dt*1.2);
+    fond(t);paillettesAnim(dt,t);galette(t);pompier(t,dt);fete(dt);
+  }
+  taille();addEventListener('resize',taille);requestAnimationFrame(image);
+  return {avancer(p){pct=Math.max(0,p)},arreter(){vivant=false},taille};
+}
+var GALETTE_IMG=null,GALETTE_SCENES={};
+function galetteImages(){if(GALETTE_IMG)return GALETTE_IMG;GALETTE_IMG={};
+  var F={perso:"img/defis/galette.webp",arrivee:"img/defis/galette-arrivee.webp"};
+  Object.keys(F).forEach(function(k){var i=new Image();i.src=F[k];GALETTE_IMG[k]=i});return GALETTE_IMG}
+function galetteSceneHtml(cle){return '<div class="noel-scene galette-scene" data-galette="'+cle+'"></div>'}
+function galetteBrancher(cle,pct){
+  var place=document.querySelector('[data-galette="'+cle+'"]');if(!place||MOUVEMENT_REDUIT)return;
+  var S=GALETTE_SCENES[cle];
+  if(!S){var cv=document.createElement("canvas");S=GALETTE_SCENES[cle]={cv:cv,sc:null};place.appendChild(cv);S.sc=SceneGalette(cv,galetteImages(),{fpsMax:cle==="tv"?24:45,dpr:cle==="tv"?1:0,paillettes:cle==="tv"?30:50})}
+  else if(S.cv.parentNode!==place)place.appendChild(S.cv);
+  S.sc.taille();S.sc.avancer(Math.max(0,pct));
+}
 // ----- Rame en direct : le Sergent-Chef rame avec toi (page rame.html, rameur Concept2 PM5 ou SkiErg en Bluetooth) -----
 function lienRame(){return lienAppli().replace(/[?#].*$/,"").replace(/index\.html$/,"").replace(/\/?$/,"/")+"rame.html"}
 function estIphoneSansBT(){return /iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.bluetooth}
@@ -8639,7 +8831,7 @@ function renderDefis(){
   if(dfsForm){box.innerHTML=dfsFormulaire();dfsEnterFx();return}
   var h="",L=dfsVisibles();
   h+=fetesHtml()+gardeProchaineHtml();
-  if(isAdmin) h+='<div class="dfs-barre"><button class="pbtn pri" onclick="dfsNouveau()">➕ Lancer un défi</button>'+boutonBilanCentreHtml()+'</div>'+programmeAnneeHtml()+relanceHtml();
+  if(isAdmin) h+='<div class="dfs-barre"><button class="pbtn pri" onclick="dfsNouveau()">➕ Lancer un défi</button>'+boutonBilanCentreHtml()+bilanMoisBoutonHtml()+'</div>'+programmeAnneeHtml()+relanceHtml();
   if(!L.length){
     h+='<div class="pcard">'+etatVide("trophee","Pas de défi en cours",isAdmin?"Lance le premier : choisis un thème, un objectif et une récompense."
         :"Le prochain défi du centre arrive bientôt. En attendant, garde la forme : ton programme t'attend dans ta fiche 💪")+'</div>';
@@ -8653,7 +8845,7 @@ function renderDefis(){
   }
   box.innerHTML=h+rameCarteHtml()+(pannesChargees?salleHtml():'');
   dfsEnterFx();
-  try{var dn=L&&L[dfsSel];if(dn&&estNoel(dn)&&!dfsAVenir(dn))noelBrancher("app",noelPct(dn,dfsStats(dn)))}catch(e){}
+  try{var dn=L&&L[dfsSel];if(dn&&estNoel(dn)&&!dfsAVenir(dn))noelBrancher("app",noelPct(dn,dfsStats(dn)));if(dn&&estGalette(dn)&&!dfsAVenir(dn))galetteBrancher("app",noelPct(dn,dfsStats(dn)))}catch(e){}
 }
 function dfsVoir(i){dfsSel=i;renderDefis()}
 function dfsCarte(d){
@@ -8669,7 +8861,7 @@ function dfsCarte(d){
              :'<span class="dfs-pill fin">clos</span>')+'</div>'
     +'<div class="dfs-chiffres"><b>'+dfsNum(S.total)+'</b><em>/ '+dfsNum(d.objectif)+' '+dfsEsc(d.unite)+'</em></div>'
     +'<div class="dfs-jauge'+(!dfsAVenir(d)&&themeHumour(d)?' avec-perso':'')+(!dfsAVenir(d)&&S.atteint?' avec-bonus':'')+'">'+jaugeContenu(d,S,dfsAVenir(d),null)+'</div>'
-    +(estNoel(d)&&!dfsAVenir(d)?noelSceneHtml("app"):'')
+    +(estNoel(d)&&!dfsAVenir(d)?noelSceneHtml("app"):'')+(estGalette(d)&&!dfsAVenir(d)&&!MOUVEMENT_REDUIT?galetteSceneHtml("app"):'')
     +(!estNoel(d)&&!dfsAVenir(d)?trajetSvg(d,S,"trajet-app"):'')
     +'<div class="dfs-sous"><span>'+pctAffiche(d,S)+' %</span>'
     +(S.atteint?'<span class="dfs-ok">🎉 Objectif atteint !</span>'
