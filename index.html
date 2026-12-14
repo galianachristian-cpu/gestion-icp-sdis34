@@ -1308,6 +1308,11 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 .anm-v-me{margin-top:2vh;font-size:3vh;color:rgba(250,250,249,.85)}.anm-v-me em{display:block;margin-top:.8vh;font-size:2.6vh;color:#fbbf24;font-style:normal}
 .tva-rec{animation:tvaRec 1.2s ease-in-out infinite alternate}@keyframes tvaRec{to{box-shadow:0 0 12vh rgba(251,191,36,.75)}}
 .tva-rec .tva-t small{color:#fbbf24}
+.vl-moi{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.vl-inv,.vl-choix{margin:6px 0 10px;padding:10px 12px;border-radius:10px;border:1px dashed rgba(244,63,94,.5);background:rgba(244,63,94,.06);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:14px}
+.vl-choix{flex-direction:column;align-items:stretch}.vl-choix small{color:var(--muted);font-size:12.5px}
+.vl-b{display:flex;gap:6px;flex-wrap:wrap}.vl-b select{flex:1;min-width:160px;padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font:inherit}
+.vl-x{background:none;border:none;color:var(--muted);cursor:pointer;font-size:13px;padding:0 0 0 6px}
 /* Qui est à la salle ? */
 .sal-btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
 .sal-bloc{display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px 12px;border:1px solid var(--border);border-radius:14px;background:var(--surface2)}
@@ -4969,6 +4974,7 @@ function renderAccueilPerso(tab){
   try{var s=prochaineSession();if(s)cases.push('<div class="acc-case"><i class="em">📅</i><span><small>Prochaine session ICP</small><b>'+new Date(s.date+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"long"})+(s.heure?" · "+escAttr(s.heure):"")+(estInscrit(s.id,p.id)?" · ✔ inscrit":"")+'</b></span></div>');}catch(e){}
   try{var mA=new Date().getMonth();if(mA===11||mA===0){var anA=mA===0?new Date().getFullYear()-1:new Date().getFullYear();cases.push('<button class="acc-case" onclick="anneeStory('+p.id+','+anA+')"><i class="em">🎁</i><span><small>Rétrospective</small><b>Mon année '+anA+'</b></span></button>')}}catch(e){}
   try{if(isAdmin&&new Date().getDate()<=7&&dfsCharge){var BM=bilanMoisPrecedent();cases.push('<button class="acc-case" onclick="bilanMoisImage('+BM.y+','+BM.m+')"><i class="em">📣</i><span><small>À partager sur WhatsApp</small><b>Bilan de '+nomMoisDe(BM.y,BM.m)+' prêt</b></span></button>')}}catch(e){}
+  try{if(tabAutorise("defis")&&dfsCharge){var bi=binomeInvitCaseHtml();if(bi)cases.unshift(bi)}}catch(e){}
   try{if(tabAutorise("defis"))cases.push(surpriseCaseHtml())}catch(e){}
   try{var sP=prochaineSession(),nP=sP?Math.round((new Date(sP.date+"T12:00:00")-new Date(new Date().setHours(12,0,0,0)))/864e5):-1;if(nP>=0&&nP<=21)cases.push('<button class="acc-case" onclick="switchTab(\'fiche\')"><i class="em">📋</i><span><small>Session ICP dans '+nP+' jour'+(nP>1?'s':'')+'</small><b>Mon plan de préparation</b></span></button>')}catch(e){}
   var salle="";try{if(tabAutorise("defis")&&dfsCharge)salle=presenceBlocHtml()}catch(e){}
@@ -5893,49 +5899,112 @@ function inscriptionHtml(s,p){
   return '<div class="insc">'+(s.places?'<span class="insc-places'+(plein?' plein':'')+'">'+n+' / '+s.places+' places</span>':(n?'<span class="insc-places">'+n+' inscrit'+(n>1?'s':'')+'</span>':''))
     +(peut?'<button class="insc-btn'+(ins?' on':'')+'"'+(plein?' disabled':'')+' onclick="basculerInscription('+s.id+','+p.id+')">'+(ins?'✔ Inscrit · se désinscrire':plein?'Complet':'S\'inscrire')+'</button>':'')+'</div>';
 }
-// ===== SAINT-VALENTIN EN BINÔME (février) : binômes tirés au sort par l'admin (reglages_icp « binomes_<id> »), podium des duos, cœurs =====
-var BINOMES={};
+// ===== SAINT-VALENTIN EN BINÔME (février) : chacun invite un ou une collègue, l'invité accepte (table defis_binomes) ;
+// la veille du départ, l'admin tire au sort ceux qui restent seuls. Podium des duos, cœurs.
+var BINOMES={},BINOMES_L=[];
 function estValentin(d){return !!d&&/valentin|bin[ôo]me/i.test((d.titre||"")+" "+(d.theme||""))}
 async function chargerBinomes(){
-  try{var r=await supabaseClient.from("reglages_icp").select("cle,valeur").like("cle","binomes_%");
-    if(!r.error){BINOMES={};(r.data||[]).forEach(function(x){BINOMES[x.cle.slice(8)]=(x.valeur&&x.valeur.paires)||[]})}}catch(e){}
+  try{var r=await supabaseClient.from("defis_binomes").select("*").order("cree_le");
+    if(!r.error){BINOMES_L=r.data||[];BINOMES={};BINOMES_L.forEach(function(x){if(x.statut!=="ok")return;
+      (BINOMES[String(x.defi_id)]=BINOMES[String(x.defi_id)]||[]).push([x.pompier_a,x.pompier_b].concat(x.pompier_c?[x.pompier_c]:[]))})}}catch(e){}
 }
 function binomesDe(d){return (d&&BINOMES[String(d.id)])||[]}
 function monBinome(d,pid){return binomesDe(d).filter(function(g){return g.indexOf(pid)!==-1})[0]||null}
+function binomeLigne(d,pid){return BINOMES_L.filter(function(x){return x.defi_id===d.id&&x.statut==="ok"&&[x.pompier_a,x.pompier_b,x.pompier_c].indexOf(pid)!==-1})[0]||null}
+function binomeRecues(d,pid){return BINOMES_L.filter(function(x){return x.defi_id===d.id&&x.statut==="attente"&&x.pompier_b===pid&&!monBinome(d,x.pompier_a)})}
+function binomeEnvoyee(d,pid){return BINOMES_L.filter(function(x){return x.defi_id===d.id&&x.statut==="attente"&&x.pompier_a===pid&&!monBinome(d,x.pompier_b)})[0]||null}
+function binomeLibres(d,pid){
+  return personnes().filter(function(p){return p.id!==pid&&EXCLUS_TITRES.indexOf(p.id)===-1&&!monBinome(d,p.id)})
+    .sort(function(a,b){return String(a.prenom).localeCompare(String(b.prenom),"fr")});
+}
 function duoNom(g){return g.map(function(p){return prenomDe(p)}).join(" & ")}
 function duosClassement(d,S){
   S=S||dfsStats(d);var par={};S.classement.forEach(function(c){par[c.pid]=c.v});
   return binomesDe(d).map(function(g){return {g:g,v:g.reduce(function(a,p){return a+(par[p]||0)},0)}}).sort(function(a,b){return b.v-a.v});
 }
-// Tirage parmi ceux qui ont noté au moins une séance ces 4 derniers mois (nombre impair : le dernier groupe est un trio)
-function binomesCandidats(){
+function binomeErreur(e){var m=String(e&&e.message||e);showToast(/déjà un binôme/.test(m)?"Cette personne a déjà un binôme 😉":/row-level|policy/i.test(m)?"Les choix sont fermés : le défi a commencé":"Impossible : "+m,"error")}
+async function binomeApres(){await chargerBinomes();renderDefis();try{renderAccueilPerso()}catch(e){}}
+async function binomeInviter(id){
+  var d=dfsListe.filter(function(x){return x.id===id})[0],moi=dfsMoi(),sel=document.getElementById("vlChoix"),v=sel?+sel.value:0;
+  if(!d||!moi)return;if(!v){showToast("Choisis d'abord un ou une collègue","info");return}
+  // si cette personne m'a déjà invité, on accepte directement
+  var deja=binomeRecues(d,moi.id).filter(function(x){return x.pompier_a===v})[0];if(deja){binomeAccepter(deja.id);return}
+  try{var r=await supabaseClient.from("defis_binomes").insert({defi_id:id,pompier_a:moi.id,pompier_b:v,statut:"attente"});if(r.error)throw r.error;
+    showToast("💌 Invitation envoyée à "+prenomDe(v)+" ! Il ou elle la verra en ouvrant l'app.","success");await binomeApres();
+  }catch(e){binomeErreur(e)}
+}
+async function binomeAccepter(rowId){
+  var x=BINOMES_L.filter(function(z){return z.id===rowId})[0];if(!x)return;
+  try{var r=await supabaseClient.from("defis_binomes").update({statut:"ok"}).eq("id",rowId);if(r.error)throw r.error;
+    // mes autres invitations (envoyées ou reçues) pour ce défi n'ont plus lieu d'être
+    var moi=dfsMoi();BINOMES_L.filter(function(z){return z.id!==rowId&&z.defi_id===x.defi_id&&z.statut==="attente"&&moi&&(z.pompier_a===moi.id||z.pompier_b===moi.id)})
+      .forEach(function(z){supabaseClient.from("defis_binomes").delete().eq("id",z.id).then(function(){},function(){})});
+    confettis("coeur");vibrer();showToast("💞 C'est fait : "+prenomDe(x.pompier_a)+" et toi formez un binôme !","success");await binomeApres();
+  }catch(e){binomeErreur(e)}
+}
+async function binomeRetirer(rowId,quoi){
+  if(quoi==="quitte"&&!confirm("Défaire ce binôme ? Vous pourrez chacun en choisir un autre."))return;
+  try{var r=await supabaseClient.from("defis_binomes").delete().eq("id",rowId);if(r.error)throw r.error;
+    showToast(quoi==="refus"?"Invitation déclinée":quoi==="annule"?"Invitation annulée":"Binôme défait","success");await binomeApres();
+  }catch(e){binomeErreur(e)}
+}
+// Tirage au sort (admin) de ceux qui n'ont pas de binôme : ceux qui ont noté une séance ces 4 derniers mois, plus ceux qui ont lancé une invitation
+function binomesCandidats(d){
   var lim=dfsIso(new Date(Date.now()-120*864e5)),vu={};
-  dfsContrib.forEach(function(x){if(x.date>=lim&&EXCLUS_TITRES.indexOf(x.pompier_id)===-1)vu[x.pompier_id]=1});
-  return Object.keys(vu).map(Number);
+  dfsContrib.forEach(function(x){if(x.date>=lim)vu[x.pompier_id]=1});
+  if(d)BINOMES_L.forEach(function(x){if(x.defi_id===d.id){vu[x.pompier_a]=1;vu[x.pompier_b]=1}});
+  return Object.keys(vu).map(Number).filter(function(p){return EXCLUS_TITRES.indexOf(p)===-1&&!(d&&monBinome(d,p))});
 }
 async function binomesTirer(id){
   var d=dfsListe.filter(function(x){return x.id===id})[0];if(!d||!isAdmin)return;
-  var L=binomesCandidats();
-  if(L.length<2){showToast("Pas assez de participants récents pour former des binômes","error");return}
-  if(binomesDe(d).length&&!confirm("Refaire le tirage ? Les binômes actuels seront remplacés."))return;
+  var L=binomesCandidats(d),deja=BINOMES_L.filter(function(x){return x.defi_id===id&&x.statut==="ok"&&!x.pompier_c});
+  if(!L.length){showToast("Tout le monde a déjà son binôme 💞","info");return}
+  if(L.length===1&&!deja.length){showToast(prenomDe(L[0])+" est seul(e) : pas assez de monde pour un binôme","error");return}
+  if(!confirm("Tirer au sort les "+L.length+" personnes sans binôme ("+L.map(prenomDe).join(", ")+") ?"))return;
   for(var i=L.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=L[i];L[i]=L[j];L[j]=t}
-  var P=[];for(var k=0;k+1<L.length;k+=2)P.push([L[k],L[k+1]]);if(L.length%2)P[P.length-1].push(L[L.length-1]);
-  try{var r=await supabaseClient.from("reglages_icp").upsert({cle:"binomes_"+id,valeur:{paires:P,tire_le:new Date().toISOString()},maj:new Date().toISOString()},{onConflict:"cle"});
-    if(r.error)throw r.error;BINOMES[String(id)]=P;renderDefis();confettis("coeur");showToast("💞 "+P.length+" binômes tirés au sort !","success");
-  }catch(e){showToast("Tirage non enregistré : "+(e.message||e),"error")}
+  try{
+    var rows=[];for(var k=0;k+1<L.length;k+=2)rows.push({defi_id:id,pompier_a:L[k],pompier_b:L[k+1],statut:"ok"});
+    if(L.length%2){var reste=L[L.length-1];if(rows.length)rows[rows.length-1].pompier_c=reste;
+      else{var r0=await supabaseClient.from("defis_binomes").update({pompier_c:reste}).eq("id",deja[deja.length-1].id);if(r0.error)throw r0.error}}
+    if(rows.length){var r=await supabaseClient.from("defis_binomes").insert(rows);if(r.error)throw r.error}
+    // les invitations restées sans réponse sont effacées
+    var att=BINOMES_L.filter(function(x){return x.defi_id===id&&x.statut==="attente"}).map(function(x){return x.id});
+    if(att.length)await supabaseClient.from("defis_binomes").delete().in("id",att);
+    confettis("coeur");showToast("🎲 Tirage fait : tout le monde a son binôme !","success");await binomeApres();
+  }catch(e){binomeErreur(e)}
 }
 function duosHtml(d){
-  var S=dfsStats(d),D=duosClassement(d,S),moi=dfsMoi(),mg=moi?monBinome(d,moi.id):null,h='<div class="pcard vl-duos"><div class="sec">💞 Les binômes</div>';
-  if(!D.length)h+='<p class="note">'+(isAdmin?'Tire les binômes au sort avant le départ : ils s\'affichent ici, chez chacun et sur la télé.':'Les binômes seront tirés au sort avant le départ. Patience 😉')+'</p>';
-  else{
-    if(mg){var mv=D.filter(function(x){return x.g===mg})[0];
-      h+='<div class="vl-moi">💞 Ton binôme : <b>'+dfsEsc(mg.filter(function(p){return p!==moi.id}).map(function(p){return prenomDe(p)}).join(" et "))+'</b>'+(dfsAVenir(d)?'':' · à vous deux : <b>'+dfsNum(mv?mv.v:0)+' '+dfsEsc(d.unite)+'</b>')+'</div>'}
-    h+=D.map(function(x,i){return '<div class="dfs-l'+(x.g===mg?' vl-me':'')+'"><span class="r">'+(i<3&&!dfsAVenir(d)?MEDAILLES[i]:(i+1)+'.')+'</span><span class="n">'+x.g.map(function(p){return avatarMini(p,initialesDe(p))}).join("")+dfsEsc(duoNom(x.g))+'</span>'
-      +'<span class="v">'+dfsNum(x.v)+' '+dfsEsc(d.unite)+'</span></div>'}).join("");
+  var S=dfsStats(d),D=duosClassement(d,S),moi=dfsMoi(),mg=moi?monBinome(d,moi.id):null,av=dfsAVenir(d),h='<div class="pcard vl-duos"><div class="sec">💞 Les binômes</div>';
+  if(moi&&mg){var mv=D.filter(function(x){return x.g===mg})[0],ml=binomeLigne(d,moi.id);
+    h+='<div class="vl-moi"><span>💞 Ton binôme : <b>'+dfsEsc(mg.filter(function(p){return p!==moi.id}).map(function(p){return prenomDe(p)}).join(" et "))+'</b>'
+      +(av?'':' · à vous deux : <b>'+dfsNum(mv?mv.v:0)+' '+dfsEsc(d.unite)+'</b>')+'</span>'
+      +(av&&ml?'<button class="pbtn" onclick="binomeRetirer('+ml.id+',\'quitte\')">Changer</button>':'')+'</div>';}
+  else if(moi&&!av)h+='<div class="vl-moi">Pas encore de binôme : l\'admin va t\'en attribuer un.</div>';
+  else if(moi){
+    binomeRecues(d,moi.id).forEach(function(x){h+='<div class="vl-inv"><span>💌 <b>'+dfsEsc(prenomDe(x.pompier_a))+'</b> te propose d\'être son binôme</span>'
+      +'<span class="vl-b"><button class="pbtn pri" onclick="binomeAccepter('+x.id+')">Accepter</button><button class="pbtn" onclick="binomeRetirer('+x.id+',\'refus\')">Non merci</button></span></div>'});
+    var env=binomeEnvoyee(d,moi.id);
+    if(env)h+='<div class="vl-inv"><span>⏳ Invitation envoyée à <b>'+dfsEsc(prenomDe(env.pompier_b))+'</b> : en attente de sa réponse</span><span class="vl-b"><button class="pbtn" onclick="binomeRetirer('+env.id+',\'annule\')">Annuler</button></span></div>';
+    else h+='<div class="vl-choix"><b>Choisis ton binôme</b><div class="vl-b"><select id="vlChoix"><option value="">Un ou une collègue…</option>'
+      +binomeLibres(d,moi.id).map(function(p){return '<option value="'+p.id+'">'+dfsEsc((p.prenom||"")+" "+(p.nom||""))+'</option>'}).join("")+'</select>'
+      +'<button class="pbtn pri" onclick="binomeInviter('+d.id+')">💌 Inviter</button></div>'
+      +'<small>Il ou elle reçoit l\'invitation dans l\'app et l\'accepte. Choix possible jusqu\'au '+new Date(new Date(d.debut+"T12:00:00").getTime()-864e5).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+' ; ceux qui restent seuls sont tirés au sort.</small></div>';
   }
-  if(isAdmin)h+='<div class="prow" style="margin-top:10px"><button class="pbtn'+(D.length?'':' pri')+'" onclick="binomesTirer('+d.id+')">🎲 '+(D.length?'Refaire le tirage':'Tirer les binômes au sort')+'</button></div>'
-    +'<p class="note">Tirés parmi ceux qui ont noté au moins une séance ces 4 derniers mois ('+binomesCandidats().length+' personnes). Nombre impair : un trio.</p>';
+  if(D.length)h+='<div class="ss" style="margin-top:12px">'+(av?'Binômes déjà formés':'Classement des binômes')+'</div>'+D.map(function(x,i){var lg=isAdmin?binomeLigne(d,x.g[0]):null;
+    return '<div class="dfs-l'+(x.g===mg?' vl-me':'')+'"><span class="r">'+(i<3&&!av?MEDAILLES[i]:(i+1)+'.')+'</span><span class="n">'+x.g.map(function(p){return avatarMini(p,initialesDe(p))}).join("")+dfsEsc(duoNom(x.g))+'</span>'
+      +'<span class="v">'+(av?'':dfsNum(x.v)+' '+dfsEsc(d.unite))+(lg?' <button class="vl-x" title="Défaire ce binôme" onclick="binomeRetirer('+lg.id+',\'quitte\')">✕</button>':'')+'</span></div>'}).join("");
+  else if(!moi||mg)h+='<p class="note">Aucun binôme formé pour l\'instant.</p>';
+  if(isAdmin){var nb=binomesCandidats(d).length;
+    h+='<div class="prow" style="margin-top:10px"><button class="pbtn'+(nb?' pri':'')+'" onclick="binomesTirer('+d.id+')">🎲 Tirer au sort ceux qui sont seuls ('+nb+')</button></div>'
+      +'<p class="note">À faire la veille du départ. Sont tirés au sort : ceux qui ont noté au moins une séance ces 4 derniers mois et n\'ont pas de binôme. Nombre impair : un trio.</p>';}
   return h+'</div>';
+}
+// case d'accueil quand quelqu'un m'invite
+function binomeInvitCaseHtml(){
+  var moi=dfsMoi();if(!moi)return "";var L=dfsVisibles().filter(function(d){return estValentin(d)&&dfsAVenir(d)});
+  for(var i=0;i<L.length;i++){var R=binomeRecues(L[i],moi.id);if(R.length&&!monBinome(L[i],moi.id))
+    return '<button class="acc-case sp-new" onclick="dfsSel='+dfsVisibles().indexOf(L[i])+';switchTab(\'defis\')"><i class="em">💌</i><span><small>Défi de la Saint-Valentin</small><b>'+dfsEsc(prenomDe(R[0].pompier_a))+' t\'invite en binôme</b></span></button>'}
+  return "";
 }
 function duosTvHtml(d,S){
   var D=duosClassement(d,S).slice(0,3);
@@ -8796,9 +8865,10 @@ function dfsAVenir(d){return !!d&&d.debut>dfsIso(new Date())}
 // Annoncé aux pompiers 7 jours avant le départ ; l'admin le voit dès sa création.
 function dfsVisibles(){
   var t=dfsIso(new Date()),rang=function(d){return dfsAVenir(d)?1:(d.actif&&d.fin>=t)?0:2};
-  return (isAdmin?dfsListe.filter(function(d){return !dfsAVenir(d)||dfsJoursAvant(d)<=45}):dfsListe.filter(function(d){return !dfsAVenir(d)||dfsJoursAvant(d)<=7}))
+  return (isAdmin?dfsListe.filter(function(d){return !dfsAVenir(d)||dfsJoursAvant(d)<=45}):dfsListe.filter(function(d){return !dfsAVenir(d)||dfsJoursAvant(d)<=dfsDelaiAnnonce(d)}))
     .slice().sort(function(a,b){return (rang(a)-rang(b))||(rang(a)===2?b.fin.localeCompare(a.fin):a.debut.localeCompare(b.debut))});
 }
+function dfsDelaiAnnonce(d){return estValentin(d)?21:7}   // jours d'annonce avant le départ (3 semaines pour choisir son binôme)
 function dfsJoursAvant(d){var j=new Date(d.debut+"T00:00:00"),t=new Date();t.setHours(0,0,0,0);return Math.round((j-t)/864e5)}
 function dfsTexteAnnonce(d){
   var n=dfsJoursAvant(d),jour=new Date(d.debut+"T00:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
@@ -9128,7 +9198,7 @@ function dfsCarte(d){
   if(dfsAVenir(d)){
     h+='<div class="pcard"><div class="ptitre"><i>⏳</i> Bientôt le départ</div><p class="psous" style="font-size:14px">'+dfsEsc(dfsTexteAnnonce(d))
       +'<br>La saisie de tes '+dfsEsc(d.unite)+' s\'ouvrira le jour du départ.</p>'
-      +(isAdmin?'<p class="note">'+(dfsJoursAvant(d)<=7?'Les pompiers voient cette annonce et le compte à rebours.':'Les pompiers verront l\'annonce à partir du '+new Date(new Date(d.debut+"T00:00:00").getTime()-7*864e5).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+' (7 jours avant le départ).')+'</p>':'')+'</div>';
+      +(isAdmin?'<p class="note">'+(dfsJoursAvant(d)<=dfsDelaiAnnonce(d)?'Les pompiers voient cette annonce et le compte à rebours.':'Les pompiers verront l\'annonce à partir du '+new Date(new Date(d.debut+"T00:00:00").getTime()-dfsDelaiAnnonce(d)*864e5).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+' ('+dfsDelaiAnnonce(d)+' jours avant le départ).')+'</p>':'')+'</div>';
   }
   if(moi&&d.actif&&!dfsAVenir(d)){
     h+='<div class="pcard"><div class="sec">Ma part'+(d.par_garde&&gardeDe(moi.id)?' · <span class="garde-pastille" style="--g:'+couleurGarde(gardeDe(moi.id))+'">'+dfsEsc(nomGarde(gardeDe(moi.id)))+'</span>':'')+'</div>'
