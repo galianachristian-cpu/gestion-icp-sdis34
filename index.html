@@ -3778,11 +3778,13 @@ function renderTV(){
     +(d.par_garde&&!avenir?'<div class="tv-gardes">'+gardesLigneHtml(d)+'</div>':'')
     +(hu?'<div class="tv-humour"><img src="img/mascotte/'+(function(){var x=humeurSergent();return x==="buste"?"sergent-chef-buste":"sergent-"+x})()+'.webp" alt="">« '+dfsEsc(phraseDuJour(hu[etat],d.id))+' »</div>':'')
     +(d.recompense?'<div class="tv-reco">🎁 À la clé : '+dfsEsc(d.recompense)+'</div>':'')+'</div>';
-  var pod=avenir?[]:dfsPodium(d,0),sem=dfsSemaine(d,0);
-  var podium='<div class="tv-carte"><div class="tv-sec">🏅 Les plus réguliers'+(sem?' · semaine '+sem.num:'')+'</div>'
+  // podium au total depuis le départ du défi (le plus de km, reps…), jours d'entraînement en petit
+  var jrs={};S.contribs.forEach(function(x){(jrs[x.pompier_id]=jrs[x.pompier_id]||{})[x.date]=1});
+  var pod=avenir?[]:S.classement.filter(function(c){return EXCLUS_TITRES.indexOf(c.pid)===-1}).slice(0,3).map(function(c){return {pid:c.pid,v:c.v,jours:Object.keys(jrs[c.pid]||{}).length}});
+  var podium='<div class="tv-carte"><div class="tv-sec">🏅 Podium · le plus de '+dfsEsc(d.unite)+'</div>'
     +(pod.length?pod.map(function(c,i){return '<div class="tv-l"><span class="r">'+MEDAILLES[i]+'</span>'+avatarMini(c.pid,initialesDe(c.pid))
-      +'<span class="n">'+dfsEsc(dfsNom(c.pid))+'</span><span class="v">'+c.jours+' j · '+dfsNum(c.v)+' '+dfsEsc(d.unite)+'</span></div>'}).join("")
-      :'<p class="tv-note">'+(avenir?'Le podium s\'ouvre au départ du défi.':'Personne cette semaine… pour l\'instant. La place est chaude !')+'</p>')+'</div>';
+      +'<span class="n">'+dfsEsc(dfsNom(c.pid))+'</span><span class="v"><b>'+dfsNum(c.v)+' '+dfsEsc(d.unite)+'</b> · '+c.jours+' j</span></div>'}).join("")
+      :'<p class="tv-note">'+(avenir?'Le podium s\'ouvre au départ du défi.':'Personne pour l\'instant. La place est chaude !')+'</p>')+'</div>';
   var fil=S.contribs.slice().sort(function(a,b){return String(b.cree_le||b.date).localeCompare(String(a.cree_le||a.date))}).slice(0,5);
   var dernieres='<div class="tv-carte"><div class="tv-sec">💪 Dernières séances</div>'
     +(fil.length?fil.map(function(x){return '<div class="tv-l">'+avatarMini(x.pompier_id,initialesDe(x.pompier_id))+'<span class="n">'+dfsEsc(dfsNom(x.pompier_id).split(" ")[0])+'</span>'
