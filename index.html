@@ -1313,7 +1313,10 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 .vl-choix{flex-direction:column;align-items:stretch}.vl-choix small{color:var(--muted);font-size:12.5px}
 .vl-b{display:flex;gap:6px;flex-wrap:wrap}.vl-b select{flex:1;min-width:160px;padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font:inherit}
 .vl-x{background:none;border:none;color:var(--muted);cursor:pointer;font-size:13px;padding:0 0 0 6px}
+.dfs-machine{padding:9px 8px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font:inherit;font-size:14px;max-width:46%}
+.dfs-mc{display:block;color:var(--muted);font-size:11.5px;font-weight:400}
 /* Qui est à la salle ? */
+.sal-bloc{flex-wrap:wrap}.sal-bloc .sal-l{flex:1 1 190px;min-width:0}
 .sal-btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
 .sal-bloc{display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px 12px;border:1px solid var(--border);border-radius:14px;background:var(--surface2)}
 .sal-bloc.on{border-color:#16a34a;background:rgba(22,163,74,.12)}
@@ -6006,6 +6009,12 @@ function binomeInvitCaseHtml(){
     return '<button class="acc-case sp-new" onclick="dfsSel='+dfsVisibles().indexOf(L[i])+';switchTab(\'defis\')"><i class="em">💌</i><span><small>Défi de la Saint-Valentin</small><b>'+dfsEsc(prenomDe(R[0].pompier_a))+' t\'invite en binôme</b></span></button>'}
   return "";
 }
+// Machines du défi en binôme : tout compte, mais ramené à l'effort d'un km de rameur (le vélo va 3 fois plus vite)
+var MACHINES_DEFI=[{k:"rameur",ic:"🚣",nom:"Rameur",coef:1},{k:"skierg",ic:"⛷️",nom:"SkiErg",coef:1},{k:"course",ic:"🏃",nom:"Course",coef:1},{k:"velo",ic:"🚴",nom:"Vélo",coef:1/3}];
+function dfsMachines(d){return estValentin(d)&&d.unite==="km"}
+function machineChoisie(){var el=document.getElementById("dfsMachine"),k=el?el.value:"rameur";try{localStorage.setItem("icp_machine",k)}catch(e){}return MACHINES_DEFI.filter(function(m){return m.k===k})[0]||MACHINES_DEFI[0]}
+function machineChoixHtml(){var k="rameur";try{k=localStorage.getItem("icp_machine")||"rameur"}catch(e){}
+  return '<select id="dfsMachine" class="dfs-machine" title="Machine utilisée">'+MACHINES_DEFI.map(function(m){return '<option value="'+m.k+'"'+(m.k===k?' selected':'')+'>'+m.ic+' '+m.nom+(m.coef!==1?' ÷3':'')+'</option>'}).join("")+'</select>'}
 function duosTvHtml(d,S){
   var D=duosClassement(d,S).slice(0,3);
   return '<div class="tv-carte"><div class="tv-sec">💞 Podium des binômes</div>'+D.map(function(x,i){return '<div class="tv-l"><span class="r">'+MEDAILLES[i]+'</span>'
@@ -9204,9 +9213,9 @@ function dfsCarte(d){
     h+='<div class="pcard"><div class="sec">Ma part'+(d.par_garde&&gardeDe(moi.id)?' · <span class="garde-pastille" style="--g:'+couleurGarde(gardeDe(moi.id))+'">'+dfsEsc(nomGarde(gardeDe(moi.id)))+'</span>':'')+'</div>'
       +(titreHumour(d,maPart?maPart.v:0,moi.id)?'<div class="titre-moi">Ton grade : <b>'+titreHumour(d,maPart?maPart.v:0,moi.id)+'</b></div>':'')
       +'<div class="dfs-moi"><div class="dfs-mv"><b>'+dfsNum(maPart?maPart.v:0)+'</b><em>'+dfsEsc(d.unite)+'</em></div>'
-      +'<div class="dfs-add"><input type="number" id="dfsVal" step="'+t.pas+'" min="0" placeholder="+ '+t.pas+'" inputmode="decimal">'
+      +'<div class="dfs-add">'+(dfsMachines(d)?machineChoixHtml():'')+'<input type="number" id="dfsVal" step="'+t.pas+'" min="0" placeholder="+ '+t.pas+'" inputmode="decimal">'
       +'<button class="pbtn pri" onclick="dfsAjouter('+d.id+')">Ajouter</button>'+ocrBoutonHtml(d)+'</div></div>'
-      +'<p class="note">Tu ajoutes ce que tu viens de faire : ça s\'additionne à ta part et au total du centre.</p>'
+      +'<p class="note">Tu ajoutes ce que tu viens de faire : ça s\'additionne à ta part et au total du centre.'+(dfsMachines(d)?' Toutes les machines comptent, où que tu sois (salle de la caserne ou ailleurs) ; le vélo va 3 fois plus vite, donc ses km sont divisés par 3.':'')+'</p>'
       +dfsRecordHtml(d,moi.id)+dfsMesLignes(d,moi)+presenceBlocHtml()
       +'<div class="prow" style="margin-top:10px"><button class="pbtn" onclick="dfsCarteBilan('+d.id+')">🖼️ Ma carte du défi (à partager)</button></div></div>';
   }
@@ -9294,7 +9303,7 @@ function dfsMesLignes(d,moi){
   if(!mine.length)return "";
   return '<div class="dfs-hist">'+mine.map(function(x){
     return '<div class="dfs-hl"><span>'+new Date(x.date+"T00:00:00").toLocaleDateString("fr-FR")+'</span>'
-      +'<b>+'+dfsNum(x.valeur)+'</b>'
+      +'<b>+'+dfsNum(x.valeur)+'</b>'+(x.note&&/^\S+ (Rameur|SkiErg|Course|Vélo) :/.test(x.note)?'<small class="dfs-mc">'+dfsEsc(x.note)+'</small>':'')
       +(function(){var ph=photoDeContrib(x.id);return ph?'<button class="dfs-x" title="'+(ph.valide?'Photo publiée':'Photo en attente de validation')+'" onclick="voirPhotoSeance('+ph.id+')">'+(ph.valide?'🖼️':'⏳')+'</button>':'<button class="dfs-x" title="Ajouter une photo de la séance" onclick="ajouterPhotoSeance('+x.id+')">📷</button>'})()
       +'<button class="dfs-x" title="Retirer" onclick="dfsRetirer('+x.id+')">✕</button></div>'}).join("")+'</div>';
 }
@@ -9307,8 +9316,10 @@ async function dfsAjouter(id){
   dfsOccupe=true;
   try{
     var dRec=dfsListe.filter(function(x){return x.id===id})[0],ancien=dRec?dfsRecord(dRec,moi.id):null;
-    var r=await supabaseClient.from("defis_contrib")
-      .insert({defi_id:id,pompier_id:moi.id,valeur:v,date:dfsIso(new Date())});
+    // défi multi-machines : les km sont ramenés à un « km rameur » (vélo ÷ 3), la machine est notée
+    var ligne={defi_id:id,pompier_id:moi.id,valeur:v,date:dfsIso(new Date())},mc=dRec&&dfsMachines(dRec)?machineChoisie():null;
+    if(mc){ligne.valeur=Math.round(v*mc.coef*100)/100;ligne.note=mc.ic+" "+mc.nom+" : "+dfsNum(v)+" km"+(mc.coef!==1?" (÷"+Math.round(1/mc.coef)+")":"");v=ligne.valeur}
+    var r=await supabaseClient.from("defis_contrib").insert(ligne);
     if(r.error)throw r.error;
     if(NOEL_ON)confettis("noel");
     if(ancien&&v>Number(ancien.valeur))setTimeout(function(){confettis();showToast("🏆 Nouveau record personnel : "+dfsNum(v)+" "+dRec.unite+" ! (ancien : "+dfsNum(ancien.valeur)+")","success")},900);
