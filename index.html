@@ -1322,6 +1322,33 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 /* Code de la boîte à clé */
 .cs-case{cursor:pointer;position:relative}.cs-case small{padding-right:16px}.cs-code{font-family:var(--titre);font-size:26px;letter-spacing:.18em;color:#fbbf24}
 .cs-modif{position:absolute;top:6px;right:6px;background:none;border:none;font-size:14px;cursor:pointer;opacity:.7;padding:2px}
+/* Message du chef */
+.tv-msg{overflow:hidden;white-space:nowrap;margin:0 0 1vh;padding:.9vh 0;border-radius:1.4vh;background:linear-gradient(90deg,#9a3412,#c2410c);border:1px solid #fbbf24;font-size:3vh;font-weight:800;color:#fff}
+.tv-msg-l{display:inline-flex;animation:tvMsg 28s linear infinite;will-change:transform}.tv-msg-l span{padding:0 6vw}.tv-msg-l i{font-style:normal;padding:0 3vw;color:#fbbf24}
+@keyframes tvMsg{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.msg-acc{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.msg-l{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 12px;border-radius:12px;border:1px solid rgba(251,146,60,.55);background:linear-gradient(120deg,rgba(234,88,12,.16),transparent);font-size:14px}
+.msg-l b{display:block;color:#fb923c;font-size:12px;text-transform:uppercase;letter-spacing:.06em}.msg-l small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.msg-l>span:not(.msg-ic){flex:1}
+.msg-ic{font-size:20px}
+.msg-modal textarea,.idb textarea{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font:inherit;font-size:15px;resize:vertical}
+.msg-date{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px}.msg-date input,.msg-date select{padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font:inherit}
+.msg-modal .pbtn,.pz-modal .pbtn,.msg-acc .pbtn,.pz-on .pbtn{padding:9px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.msg-modal .pbtn.pri,.pz-modal .pbtn.pri{background:linear-gradient(135deg,#ef4444,#ea580c);border-color:transparent;color:#fff}
+/* Pause de la flamme */
+.pz-btn{margin-top:10px;background:none;border:1px dashed var(--border);border-radius:10px;padding:8px 12px;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;width:100%;text-align:left}
+.pz-on{margin-top:10px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 12px;border-radius:12px;border:1px solid rgba(56,189,248,.5);background:rgba(56,189,248,.08);font-size:14px}
+.pz-on small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.pz-motifs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0;font-size:14px}.pz-motifs label{padding:8px;border:1px solid var(--border);border-radius:10px;cursor:pointer}
+.flamme.pz{background:rgba(56,189,248,.18);color:#7dd3fc}
+/* Boîte à idées */
+.idb-l{margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--surface2)}.idb-l.nv{border-color:rgba(251,191,36,.6)}
+.idb-h{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted)}.idb-h b{color:var(--text)}
+.idb-l p{margin:6px 0 0;font-size:14.5px;white-space:pre-wrap}
+.idb-s{font-weight:700;white-space:nowrap}.idb-s.adoptee{color:#4ade80}.idb-s.pas_retenue{color:#f87171}.idb-s.lue{color:#7dd3fc}
+.idb-r{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(251,191,36,.08);font-size:13.5px}
+.idb-b{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.idb-b .pbtn{padding:6px 10px;font-size:12.5px}
+.ev-camp{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:99px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.45);font-weight:700;font-size:14px}
+#modeTV .ev-camp{font-size:2.4vh;padding:.6vh 1.2vw}
 /* Qui est à la salle ? */
 .sal-bloc{flex-wrap:wrap}.sal-bloc .sal-l{flex:1 1 190px;min-width:0}
 .sal-btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
@@ -3844,7 +3871,7 @@ function renderTV(){
     +(NOEL_ON&&joursAvantNoel()<=31?'<span class="tv-noel">🎄 '+(joursAvantNoel()===0?"Joyeux Noël !":"J-"+joursAvantNoel()+" avant Noël")+'</span>':'')
     +gardeBoutonHtml()+radioHtml()+animBoutonHtml()+'<div class="tv-heure">'+now.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+'</div>'
     +'<button class="tv-x" onclick="fermerModeTV()" title="Quitter le mode TV">✕</button></div>';
-  if(!d){el.innerHTML='<div class="tv">'+haut+'<div class="tv-vide">'+etatVide("trophee","Pas de défi en cours","Le prochain défi du centre arrive bientôt. En attendant : on garde la forme 💪")+'</div></div>';return;}
+  if(!d){el.innerHTML='<div class="tv">'+haut+messageTvHtml()+'<div class="tv-vide">'+etatVide("trophee","Pas de défi en cours","Le prochain défi du centre arrive bientôt. En attendant : on garde la forme 💪")+'</div></div>';return;}
   var S=dfsStats(d),avenir=dfsAVenir(d),th=themeHumour(d);
   var deb=new Date(d.debut+"T00:00:00"),fin=new Date(d.fin+"T23:59:59");
   var duree=Math.max(1,(fin-deb)/864e5),attendu=Math.round(100*Math.min(1,Math.max(0,(now-deb)/864e5/duree)));
@@ -3853,16 +3880,17 @@ function renderTV(){
   var rythme=avenir?dfsEsc(dfsTexteAnnonce(d)):S.atteint?'🎉 Objectif atteint ! Bravo à tout le centre !'
     :S.pct>=attendu?'<span class="ok">🔥 En avance sur le rythme</span>'
     :'<span class="ko">⏱️ Il faut '+dfsRythme(reste/jr,d.unite)+' '+dfsEsc(d.unite)+' par jour pour réussir</span>';
-  var gauche='<div class="tv-defi bdf'+((estNoel(d)||estGalette(d))&&!avenir&&!MOUVEMENT_REDUIT?' tv-ng':'')+'" style="--c:'+dfsEsc(d.couleur||"#ea580c")+'">'+(estNoel(d)?neigeHtml():'')+(estValentin(d)&&!avenir?coeursHtml():'')
+  var gauche='<div class="tv-defi bdf'+((estNoel(d)||estGalette(d)||estEverest(d))&&!avenir&&!MOUVEMENT_REDUIT?' tv-ng':'')+'" style="--c:'+dfsEsc(d.couleur||"#ea580c")+'">'+(estNoel(d)?neigeHtml():'')+(estValentin(d)&&!avenir?coeursHtml():'')
     +'<div class="tv-titre"><span class="tv-ic">'+iconeDefi(d)+'</span><div><div>'+dfsEsc(d.titre)+(estMovember(d)?MOUSTACHE:'')+'</div>'
     +'<small>Défi collectif du centre · du '+deb.toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+' au '+new Date(d.fin+"T00:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+'</small></div>'
     +'<span class="tv-pill">'+(avenir?'J-'+dfsJoursAvant(d):S.reste<=0?'dernier jour':'J-'+S.reste)+'</span></div>'
     +'<div class="tv-chiffres"><b data-n="'+S.total+'">'+dfsNum(S.total)+'</b><em>/ '+dfsNum(d.objectif)+' '+dfsEsc(d.unite)+(S.atteint?' ✅':'')+'</em><span class="pct">'+pctAffiche(d,S)+' %</span></div>'
-    +(estNoel(d)&&!avenir&&!MOUVEMENT_REDUIT?noelSceneHtml("tv"):estGalette(d)&&!avenir&&!MOUVEMENT_REDUIT?galetteSceneHtml("tv"):'<div class="tv-jauge"><div class="bdf-jauge'+(!avenir&&th?' avec-perso':'')+(!avenir&&S.atteint?' avec-bonus':'')+'">'+jaugeContenu(d,S,avenir,attendu)+'</div></div>')
+    +(estNoel(d)&&!avenir&&!MOUVEMENT_REDUIT?noelSceneHtml("tv"):estGalette(d)&&!avenir&&!MOUVEMENT_REDUIT?galetteSceneHtml("tv"):estEverest(d)&&!avenir&&!MOUVEMENT_REDUIT?everestSceneHtml("tv"):'<div class="tv-jauge"><div class="bdf-jauge'+(!avenir&&th?' avec-perso':'')+(!avenir&&S.atteint?' avec-bonus':'')+'">'+jaugeContenu(d,S,avenir,attendu)+'</div></div>')
     +(function(){var tj=!estNoel(d)&&!avenir?trajetSvg(d,S,"trajet-tv"):"",txt='<div class="tv-rythme">'+rythme+'</div>'+dfsBonusHtml(d,S,"tv")+dfsCompteurHtml(d,S,"tv");
       // avec une carte : carte à gauche (grande), texte à droite ; sinon le texte seul, comme avant
       return tj?'<div class="tv-duo">'+tj+'<div class="tv-duo-t">'+txt+'</div></div>':txt})()
     +(estNoel(d)&&!avenir?'<div><span class="etape-noel">'+etapeNoel(S.pct)+'</span></div>':'')
+    +(estEverest(d)&&!avenir?'<div><span class="ev-camp">'+everestCampTxt(noelPct(d,S))+'</span></div>':'')
     +(d.par_garde&&!avenir?'<div class="tv-gardes">'+gardesLigneHtml(d)+'</div>':'')
     +(hu?'<div class="tv-humour"><img src="img/mascotte/'+(function(){var x=humeurSergent();return x==="buste"?"sergent-chef-buste":"sergent-"+x})()+'.webp" alt="">« '+dfsEsc(phraseDuJour(hu[etat],d.id))+' »</div>':'')
     +(d.recompense?'<div class="tv-reco">🎁 À la clé : '+dfsEsc(d.recompense)+'</div>':'')+'</div>';
@@ -3883,9 +3911,10 @@ function renderTV(){
   var hs=pannesOuvertes();
   if(hs.length)dernieres+='<div class="tv-carte tv-hs"><div class="tv-sec">⚠️ Hors service</div>'+hs.map(function(p){return '<div class="tv-l"><span class="n">🔧 '+dfsEsc(p.machine)+'</span><span class="v">'+(p.description?dfsEsc(p.description).slice(0,40):'en attente de réparation')+'</span></div>'}).join("")+'</div>';
   var qr='<div class="tv-qr">'+qrSvg(lienAjout())+'<div><b>Fini ta séance ?</b><span>Scanne avec ton téléphone<br>et ajoute ce que tu viens de faire.</span></div></div>';
-  el.innerHTML='<div class="tv">'+haut+'<div class="tv-corps"><div class="tv-g">'+gauche+'</div><div class="tv-d">'+aventTvHtml()+fetesTvHtml()+salleTvHtml()+podium+dernieres+seanceDuJourHtml()+qr+'</div></div></div>';
+  el.innerHTML='<div class="tv">'+haut+messageTvHtml()+'<div class="tv-corps"><div class="tv-g">'+gauche+'</div><div class="tv-d">'+aventTvHtml()+fetesTvHtml()+salleTvHtml()+podium+dernieres+seanceDuJourHtml()+qr+'</div></div></div>';
   if(estNoel(d)&&!avenir)noelBrancher("tv",noelPct(d,S));
   if(estGalette(d)&&!avenir)galetteBrancher("tv",noelPct(d,S));
+  if(estEverest(d)&&!avenir)everestBrancher("tv",noelPct(d,S));
   tvAjuster();
 }
 // ===== SÉANCE DE GARDE (mode TV) : séance guidée au poids du corps, Sergent-Chef ou Sergente-Chef à l'écran =====
@@ -4988,9 +5017,10 @@ function renderAccueilPerso(tab){
   try{if(isAdmin&&new Date().getDate()<=7&&dfsCharge){var BM=bilanMoisPrecedent();cases.push('<button class="acc-case" onclick="bilanMoisImage('+BM.y+','+BM.m+')"><i class="em">📣</i><span><small>À partager sur WhatsApp</small><b>Bilan de '+nomMoisDe(BM.y,BM.m)+' prêt</b></span></button>')}}catch(e){}
   try{if(tabAutorise("defis")&&dfsCharge){var bi=binomeInvitCaseHtml();if(bi)cases.unshift(bi)}}catch(e){}
   try{if(tabAutorise("defis"))cases.push(surpriseCaseHtml())}catch(e){}
+  try{if(isAdmin&&ideesNouvelles())cases.unshift('<button class="acc-case sp-new" onclick="switchTab(\'defis\');setTimeout(function(){var b=document.getElementById(\'boiteIdees\');if(b)b.scrollIntoView({behavior:\'smooth\'})},400)"><i class="em">💡</i><span><small>Boîte à idées</small><b>'+ideesNouvelles()+' nouvelle'+(ideesNouvelles()>1?'s':'')+' idée'+(ideesNouvelles()>1?'s':'')+' à lire</b></span></button>')}catch(e){}
   try{var sP=prochaineSession(),nP=sP?Math.round((new Date(sP.date+"T12:00:00")-new Date(new Date().setHours(12,0,0,0)))/864e5):-1;if(nP>=0&&nP<=21)cases.push('<button class="acc-case" onclick="switchTab(\'fiche\')"><i class="em">📋</i><span><small>Session ICP dans '+nP+' jour'+(nP>1?'s':'')+'</small><b>Mon plan de préparation</b></span></button>')}catch(e){}
   var salle="";try{if(tabAutorise("defis")&&dfsCharge)salle=presenceBlocHtml()}catch(e){}
-  el.innerHTML='<div class="accueil"><div class="acc-salut">'+avatarMini(p.id,initialesDe(p.id))+'<span>'+salut+' <b>'+escAttr(qui)+'</b> 👋</span></div><div class="acc-cases">'+cases.join("")+'</div>'+salle+notifPersoHtml(p)+annivPersoHtml(p)+'</div>';
+  el.innerHTML='<div class="accueil"><div class="acc-salut">'+avatarMini(p.id,initialesDe(p.id))+'<span>'+salut+' <b>'+escAttr(qui)+'</b> 👋</span></div>'+messageAccHtml()+'<div class="acc-cases">'+cases.join("")+'</div>'+salle+notifPersoHtml(p)+annivPersoHtml(p)+'</div>';
 }
 // ===== CODE DE LA BOÎTE À CLÉ DE LA SALLE (table salle_code : lu par les comptes connectés, pas par la télé ; saisi par l'admin) =====
 // Gardé aussi sur le téléphone, pour l'avoir devant la porte même sans réseau.
@@ -5026,11 +5056,12 @@ async function codeSalleModifier(){
 // La semaine en cours compte si elle a déjà une séance ; sinon la série tient jusqu'à dimanche.
 function flammeDe(pid){
   var sem={};dfsContrib.forEach(function(x){if(x.pompier_id!==pid)return;var d=new Date(x.date+"T12:00:00");d.setDate(d.getDate()-((d.getDay()+6)%7));sem[dfsIso(d)]=1});
-  var l=dfsLundi(0),n=0;if(!sem[dfsIso(l)])l.setDate(l.getDate()-7);
-  while(sem[dfsIso(l)]){n++;l.setDate(l.getDate()-7)}
+  var l=dfsLundi(0),n=0,k=0;if(!sem[dfsIso(l)])l.setDate(l.getDate()-7);
+  // une semaine sans séance mais couverte par une pause (blessure, congés…) ne casse pas la série
+  while(k++<520){if(sem[dfsIso(l)])n++;else if(!semaineEnPause(pid,l))break;l.setDate(l.getDate()-7)}
   return n;
 }
-function flammeHtml(pid){var n=flammeDe(pid);return n>=2?' <span class="flamme" title="'+n+' semaines de suite avec au moins une séance">🔥 '+n+' sem.</span>':''}
+function flammeHtml(pid){var n=flammeDe(pid);if(n>=1&&pauseActive(pid))return ' <span class="flamme pz" title="Flamme en pause (blessure, congés…) : la série est gardée">⏸️ '+n+' sem.</span>';return n>=2?' <span class="flamme" title="'+n+' semaines de suite avec au moins une séance">🔥 '+n+' sem.</span>':''}
 // Bravos : un 👏 par collègue sur chaque séance (table defis_bravos)
 var dfsBravos=[],bravoOccupe=false;
 async function chargerBravos(){
@@ -6200,6 +6231,180 @@ function chronoTic(){
   B.style.width=s.etat==="fini"?"100%":(100*(1-s.reste/(s.dur||1))).toFixed(1)+"%";
 }
 function chronoFermer(){if(CHR&&CHR.tic)clearInterval(CHR.tic);CHR=null;var el=document.getElementById("tvChrono");if(el)el.remove();try{if(!tvAlerteOcc&&tvAlerteFile.length)tvAlerteSuivante()}catch(e){}}
+// ===== SCÈNE « L'EVEREST À L'ESCALIER » (mars) : le pompier grimpe la montagne, les camps se débloquent (1 étage = 3 m) =====
+function estEverest(d){return !!d&&/everest/i.test((d.titre||"")+" "+(d.theme||""))}
+var EV_CAMPS=[[5364,"Camp de base"],[6065,"Camp 1"],[6400,"Camp 2"],[7162,"Camp 3"],[7950,"Camp 4"],[8848,"Sommet"]];
+var EV_POS=[[0,0],[5364,.34],[6065,.48],[6400,.60],[7162,.73],[7950,.86],[8848,1]];
+function evPos(alt){for(var i=1;i<EV_POS.length;i++){var a=EV_POS[i-1],b=EV_POS[i];if(alt<=b[0])return a[1]+(b[1]-a[1])*(alt-a[0])/(b[0]-a[0])}return 1}
+function SceneEverest(cv,opt){
+  opt=opt||{};let g=cv.getContext('2d'),W=0,H=0,dpr=1,t0=performance.now(),pct=0,pctAff=0,vivant=true;
+  const R=(()=>{let s=8848;return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}})();
+  const etoiles=[...Array(40)].map(()=>({x:R(),y:R()*.45,r:.4+R()*1.2,p:R()*6}));
+  const flocons=[...Array(opt.flocons||40)].map(()=>({x:R(),y:R(),v:.05+R()*.12,r:.6+R()*1.6}));
+  const nuages=[...Array(4)].map((_,i)=>({x:R(),y:.18+i*.12,l:.18+R()*.16,v:.004+R()*.008}));
+  // chemin en lacets, du pied (gauche) au sommet (droite)
+  const P=[[.06,.92],[.30,.86],[.22,.76],[.44,.70],[.36,.60],[.55,.53],[.48,.43],[.62,.35],[.57,.26],[.68,.16]];
+  const L=[];let tot=0;for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],(P[i][1]-P[i-1][1])*.6);L.push(d);tot+=d}
+  function sur(u){let r=u*tot;for(let i=0;i<L.length;i++){if(r<=L[i]||i===L.length-1){const k=Math.min(1,r/L[i]);return [(P[i][0]+(P[i+1][0]-P[i][0])*k)*W,(P[i][1]+(P[i+1][1]-P[i][1])*k)*H]}r-=L[i]}}
+  let confs=[];
+  function taille(){const r=cv.getBoundingClientRect();dpr=opt.dpr||Math.min(2,window.devicePixelRatio||1);W=Math.max(10,r.width);H=Math.max(10,r.height);cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)}
+  function ciel(t){const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#0b1a3a');gr.addColorStop(.55,'#3b5b9a');gr.addColorStop(1,'#f0a77a');g.fillStyle=gr;g.fillRect(0,0,W,H);
+    etoiles.forEach(e=>{g.fillStyle='rgba(255,255,255,'+(.3+.4*Math.abs(Math.sin(t+e.p))).toFixed(2)+')';g.beginPath();g.arc(e.x*W,e.y*H,e.r,0,7);g.fill()});
+    const sx=W*.86,sy=H*.22,sl=g.createRadialGradient(sx,sy,0,sx,sy,H*.25);sl.addColorStop(0,'rgba(255,214,150,.9)');sl.addColorStop(1,'rgba(255,214,150,0)');g.fillStyle=sl;g.fillRect(0,0,W,H)}
+  function montagnes(){
+    g.fillStyle='#2e3f63';g.beginPath();g.moveTo(0,H);g.lineTo(0,H*.62);g.lineTo(W*.12,H*.48);g.lineTo(W*.24,H*.6);g.lineTo(W*.86,H*.42);g.lineTo(W*.96,H*.52);g.lineTo(W,H*.5);g.lineTo(W,H);g.fill();
+    // l'Everest
+    const mg=g.createLinearGradient(0,H*.1,0,H);mg.addColorStop(0,'#cfd8e6');mg.addColorStop(.35,'#7d8aa3');mg.addColorStop(1,'#3a4560');g.fillStyle=mg;
+    g.beginPath();g.moveTo(-W*.02,H);g.lineTo(W*.68,H*.13);g.lineTo(W*.74,H*.19);g.lineTo(W*.80,H*.16);g.lineTo(W*1.02,H*.7);g.lineTo(W*1.02,H);g.fill();
+    // neige du sommet
+    g.fillStyle='#f8fafc';g.beginPath();g.moveTo(W*.68,H*.13);g.lineTo(W*.60,H*.25);g.lineTo(W*.64,H*.24);g.lineTo(W*.66,H*.29);g.lineTo(W*.70,H*.24);g.lineTo(W*.75,H*.27);g.lineTo(W*.80,H*.22);g.lineTo(W*.86,H*.30);g.lineTo(W*.80,H*.16);g.lineTo(W*.74,H*.19);g.closePath();g.fill();
+    g.fillStyle='rgba(15,23,42,.18)';g.beginPath();g.moveTo(W*.68,H*.13);g.lineTo(W*.80,H*.16);g.lineTo(W*1.02,H*.7);g.lineTo(W*1.02,H);g.lineTo(W*.7,H);g.closePath();g.fill();
+  }
+  function nuagesAnim(dt){nuages.forEach(n=>{n.x+=n.v*dt;if(n.x>1.2)n.x=-.3;g.fillStyle='rgba(255,255,255,.22)';
+    for(let k=0;k<3;k++){g.beginPath();g.ellipse((n.x+k*n.l*.3)*W,n.y*H+(k%2)*H*.01,n.l*W*.25,H*.025,0,0,7);g.fill()}})}
+  function chemin(u){g.setLineDash([Math.max(3,W*.006),Math.max(3,W*.006)]);g.lineWidth=Math.max(1.5,W*.003);g.strokeStyle='rgba(255,255,255,.55)';
+    g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0]*W,p[1]*H):g.moveTo(p[0]*W,p[1]*H));g.stroke();g.setLineDash([]);
+    // partie déjà grimpée
+    g.strokeStyle='#fbbf24';g.lineWidth=Math.max(2.5,W*.005);g.beginPath();const n=60;for(let i=0;i<=n;i++){const q=sur(u*i/n);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])}g.stroke()}
+  function camps(u,t){const fs=Math.round(Math.max(10,Math.min(W*.017,H*.04)));g.font='700 '+fs+'px Oswald, sans-serif';
+    const alt=u*8848,proch=EV_CAMPS.filter(c=>c[0]>alt+1)[0];
+    EV_CAMPS.forEach((c,ci)=>{const f=evPos(c[0]),q=sur(f),ok=alt>=c[0]-1,s=Math.max(8,H*.035),dernierOk=ok&&!(EV_CAMPS[ci+1]&&alt>=EV_CAMPS[ci+1][0]-1);
+      if(c[1]==="Sommet"){g.strokeStyle='#e5e7eb';g.lineWidth=2;g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(q[0],q[1]-s*2);g.stroke();
+        if(ok){g.fillStyle='#dc2626';g.beginPath();g.moveTo(q[0],q[1]-s*2);g.lineTo(q[0]+s*1.4+Math.sin(t*6)*2,q[1]-s*1.7);g.lineTo(q[0],q[1]-s*1.4);g.fill()}}
+      else{g.fillStyle=ok?'#f59e0b':'rgba(255,255,255,.35)';g.beginPath();g.moveTo(q[0]-s,q[1]);g.lineTo(q[0],q[1]-s*1.1);g.lineTo(q[0]+s,q[1]);g.closePath();g.fill();
+        if(ok){g.fillStyle='#16a34a';g.fillRect(q[0]-1,q[1]-s*1.9,2,s*.9);g.beginPath();g.moveTo(q[0]+1,q[1]-s*1.9);g.lineTo(q[0]+s*.8,q[1]-s*1.65);g.lineTo(q[0]+1,q[1]-s*1.4);g.fill()}}
+      // on n'écrit que le camp de base, le dernier camp atteint, le prochain et le sommet (sinon ça se chevauche)
+      if(!(ci===0||c===proch||dernierOk||c[1]==="Sommet"))return;
+      const gauche=ci%2===1;g.textAlign=gauche?'right':'left';const dx=gauche?-s*1.4:s*1.4;g.fillStyle=ok?'#fde68a':'rgba(255,255,255,.75)';
+      g.fillText(c[1]+' · '+c[0].toLocaleString('fr-FR')+' m',q[0]+dx,q[1]-s*.3)})}
+  function grimpeur(u,t,up){const q=sur(Math.min(1,up)),s=Math.max(10,H*.06),fini=u>=.999,pas=fini?0:Math.sin(t*6);
+    g.save();g.translate(q[0],q[1]-(fini?Math.abs(Math.sin(t*3))*s*.4:0));g.lineCap='round';
+    g.strokeStyle='#1f2937';g.lineWidth=s*.16;g.beginPath();g.moveTo(0,-s*.9);g.lineTo(-s*.3+pas*s*.18,0);g.moveTo(0,-s*.9);g.lineTo(s*.3-pas*s*.18,0);g.stroke(); // jambes
+    g.fillStyle='#b91c1c';g.fillRect(-s*.22,-s*1.75,s*.44,s*.9); // veste
+    g.fillStyle='#fbbf24';g.fillRect(-s*.22,-s*1.3,s*.44,s*.08); // bande réfléchissante
+    g.fillStyle='#374151';g.fillRect(-s*.5,-s*1.7,s*.3,s*.65); // sac
+    g.strokeStyle='#b91c1c';g.lineWidth=s*.13;g.beginPath();g.moveTo(s*.15,-s*1.6);g.lineTo(s*.5,fini?-s*2.3:-s*1.2+pas*s*.15);g.stroke(); // bras
+    g.strokeStyle='#9ca3af';g.lineWidth=s*.06;g.beginPath();g.moveTo(s*.5,fini?-s*2.3:-s*1.2);g.lineTo(s*.65,fini?-s*2.9:0);g.stroke(); // bâton
+    g.fillStyle='#fcd9b6';g.beginPath();g.arc(0,-s*2,s*.24,0,7);g.fill();
+    g.fillStyle='#dc2626';g.beginPath();g.arc(0,-s*2.07,s*.28,Math.PI,0);g.fill();g.fillRect(-s*.34,-s*2.09,s*.68,s*.07); // casque
+    g.restore();
+    const alt=Math.round(Math.min(1,u)*8848),fs=Math.round(Math.max(12,H*.055));g.font='700 '+fs+'px Oswald, sans-serif';g.textAlign='center';
+    g.fillStyle='rgba(0,0,0,.45)';const tx=Math.min(W-fs*3,Math.max(fs*3,q[0])),ty=q[1]-s*2.6;g.fillText(alt.toLocaleString('fr-FR')+' m',tx+2,ty+2);g.fillStyle='#fff';g.fillText(alt.toLocaleString('fr-FR')+' m',tx,ty)}
+  function vent(dt){flocons.forEach(f=>{f.x+=f.v*dt*1.4;f.y+=f.v*dt*.4;if(f.x>1.05){f.x=-.05;f.y=Math.random()*.6}if(f.y>1)f.y=0;
+    g.fillStyle='rgba(255,255,255,.7)';g.beginPath();g.arc(f.x*W,f.y*H,f.r,0,7);g.fill()})}
+  function fete(dt){if(pctAff>=99.5&&Math.random()<dt*5)for(let i=0;i<4;i++)confs.push({x:Math.random()*W,y:-10,vx:(Math.random()-.5)*40,vy:60+Math.random()*80,r:Math.random()*6.28,c:['#fbbf24','#dc2626','#fff','#38bdf8'][i]});
+    confs=confs.filter(c=>c.y<H+10);confs.forEach(c=>{c.x+=c.vx*dt;c.y+=c.vy*dt;c.r+=dt*4;g.save();g.translate(c.x,c.y);g.rotate(c.r);g.fillStyle=c.c;g.fillRect(-4,-2,8,4);g.restore()})}
+  let avant=performance.now(),dernTaille=0,dernImg=0;const fpsMax=opt.fpsMax||60;
+  function image(){if(!vivant)return;requestAnimationFrame(image);if(document.hidden||!cv.isConnected||!cv.offsetWidth)return;
+    const tn=performance.now();if(tn-dernImg<1000/fpsMax-2)return;dernImg=tn;
+    if(tn-dernTaille>2000){dernTaille=tn;const rb=cv.getBoundingClientRect();if(Math.abs(rb.width-W)>2||Math.abs(rb.height-H)>2)taille()}
+    const dt=Math.min(.1,(tn-avant)/1000),t=(tn-t0)/1000;avant=tn;pctAff+=(pct-pctAff)*Math.min(1,dt*1.2);const u=Math.min(1,pctAff/100);
+    const up=evPos(u*8848);ciel(t);nuagesAnim(dt);montagnes();chemin(up);camps(u,t);grimpeur(u,t,up);vent(dt);fete(dt);
+  }
+  taille();addEventListener('resize',taille);requestAnimationFrame(image);
+  return {avancer(p){pct=Math.max(0,p)},arreter(){vivant=false},taille};
+}
+var EVEREST_SCENES={};
+function everestSceneHtml(cle){return '<div class="noel-scene everest-scene" data-everest="'+cle+'"></div>'}
+function everestBrancher(cle,pct){
+  var place=document.querySelector('[data-everest="'+cle+'"]');if(!place||MOUVEMENT_REDUIT)return;
+  var S=EVEREST_SCENES[cle];
+  if(!S){var cv=document.createElement("canvas");S=EVEREST_SCENES[cle]={cv:cv,sc:null};place.appendChild(cv);S.sc=SceneEverest(cv,{fpsMax:cle==="tv"?24:45,dpr:cle==="tv"?1:0,flocons:cle==="tv"?25:40})}
+  else if(S.cv.parentNode!==place)place.appendChild(S.cv);
+  S.sc.taille();S.sc.avancer(Math.max(0,pct));
+}
+function everestCampTxt(pct){var alt=Math.min(1,pct/100)*8848,c=null;EV_CAMPS.forEach(function(x){if(alt>=x[0])c=x});
+  return c?(c[1]==="Sommet"?"🚩 Sommet atteint : 8 848 m !":"⛺ "+c[1]+" atteint · prochain : "+EV_CAMPS[EV_CAMPS.indexOf(c)+1][1]):"🥾 En route vers le camp de base (5 364 m)"}
+// ===== MESSAGE DU CHEF (table messages_centre) : bandeau sur la télé et l'accueil de chacun jusqu'à la date choisie =====
+var MESSAGES=[];
+async function chargerMessages(){try{var r=await supabaseClient.from("messages_centre").select("*").gte("jusqua",dfsIso(new Date())).order("cree_le",{ascending:false});if(!r.error)MESSAGES=(r.data||[]).filter(function(m){return m.jusqua>=dfsIso(new Date())})}catch(e){}}
+function messagesActifs(){var t=dfsIso(new Date());return MESSAGES.filter(function(m){return m.jusqua>=t})}
+function messageTvHtml(){var L=messagesActifs();if(!L.length)return "";var txt=L.map(function(m){return '📢 '+dfsEsc(m.texte)}).join('<i>•</i>');
+  return '<div class="tv-msg"><div class="tv-msg-l"><span>'+txt+'</span><span aria-hidden="true">'+txt+'</span></div></div>'}
+function messageAccHtml(){var L=messagesActifs();if(!L.length)return "";
+  return '<div class="msg-acc">'+L.map(function(m){return '<div class="msg-l"><span class="msg-ic">📢</span><span><b>Message du chef</b>'+dfsEsc(m.texte)+'<small>jusqu\'au '+new Date(m.jusqua+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+'</small></span></div>'}).join("")+'</div>'}
+function messageOuvrir(){
+  if(!isAdmin)return;var m=document.getElementById("modalMessage");
+  if(!m){m=document.createElement("div");m.id="modalMessage";m.className="modal-overlay";m.onclick=function(e){if(e.target===m)m.remove()};document.body.appendChild(m)}
+  var j7=dfsIso(new Date(Date.now()+7*864e5)),L=messagesActifs();
+  m.innerHTML='<div class="modal msg-modal"><h3>📢 Message à tout le centre</h3><p class="note" style="margin-top:0">Il défile sur la télé de la salle et s\'affiche sur l\'accueil de chacun jusqu\'à la date choisie.</p>'
+    +'<textarea id="msgTxt" maxlength="200" rows="3" placeholder="Ex. : Manœuvre jeudi 18 h. Salle fermée samedi pour le ménage."></textarea>'
+    +'<label class="msg-date">Affiché jusqu\'au <input type="date" id="msgJ" value="'+j7+'" min="'+dfsIso(new Date())+'"></label>'
+    +'<div class="prow" style="justify-content:flex-end;margin-top:10px"><button class="pbtn" onclick="document.getElementById(\'modalMessage\').remove()">Fermer</button><button class="pbtn pri" onclick="messageEnvoyer()">📢 Publier</button></div>'
+    +(L.length?'<div class="ss" style="margin-top:14px">En cours</div>'+L.map(function(x){return '<div class="msg-l"><span>'+dfsEsc(x.texte)+'<small>jusqu\'au '+new Date(x.jusqua+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+'</small></span><button class="pbtn" onclick="messageRetirer('+x.id+')">Retirer</button></div>'}).join(""):'')+'</div>';
+}
+async function messageEnvoyer(){
+  var t=(document.getElementById("msgTxt").value||"").trim(),j=document.getElementById("msgJ").value;
+  if(!t){showToast("Écris d'abord le message","error");return}if(!j||j<dfsIso(new Date())){showToast("Choisis une date à venir","error");return}
+  try{var r=await supabaseClient.from("messages_centre").insert({texte:t.slice(0,200),jusqua:j});if(r.error)throw r.error;
+    await chargerMessages();showToast("📢 Message publié : télé et accueil de chacun","success");messageOuvrir();try{renderAccueilPerso()}catch(e){}
+  }catch(e){showToast("Impossible : "+(e.message||e),"error")}
+}
+async function messageRetirer(id){
+  try{var r=await supabaseClient.from("messages_centre").delete().eq("id",id);if(r.error)throw r.error;await chargerMessages();messageOuvrir();try{renderAccueilPerso()}catch(e){}showToast("Message retiré","success")}
+  catch(e){showToast("Impossible : "+(e.message||e),"error")}
+}
+// ===== JOKER BLESSURE / CONGÉS (table flamme_pauses) : la flamme de régularité ne s'éteint pas pendant la pause =====
+var PAUSES=[],PAUSE_MOTIFS={blessure:["🩹","Blessure","Bon rétablissement ! Le Sergent-Chef garde ta flamme au chaud."],conges:["🏖️","Congés","Bonnes vacances ! Ta flamme t'attend au retour."],stage:["🎓","Stage ou formation","Bon stage ! Ta flamme ne bouge pas."],autre:["⏸️","Autre raison","C'est noté. Ta flamme est à l'abri."]};
+async function chargerPauses(){try{var r=await supabaseClient.from("flamme_pauses").select("*");if(!r.error)PAUSES=r.data||[]}catch(e){}}
+function semaineEnPause(pid,lundi){var a=dfsIso(lundi),d=new Date(lundi);d.setDate(d.getDate()+6);var b=dfsIso(d);
+  return PAUSES.some(function(p){return p.pompier_id===pid&&p.debut<=b&&p.fin>=a})}
+function pauseActive(pid){var t=dfsIso(new Date());return PAUSES.filter(function(p){return p.pompier_id===pid&&p.debut<=t&&p.fin>=t})[0]||null}
+function pauseHtml(pid){
+  var p=pauseActive(pid);
+  if(p){var M=PAUSE_MOTIFS[p.motif]||PAUSE_MOTIFS.autre;return '<div class="pz-on"><span>'+M[0]+' <b>Flamme en pause</b> jusqu\'au '+new Date(p.fin+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+' ('+M[1].toLowerCase()+')<small>'+M[2]+'</small></span><button class="pbtn" onclick="pauseFinir('+p.id+')">Je reprends</button></div>'}
+  return '<button class="pz-btn" onclick="pauseOuvrir()">🩹 Blessé·e ou en congés ? Mets ta flamme en pause</button>';
+}
+function pauseOuvrir(){
+  var m=document.getElementById("modalPause");
+  if(!m){m=document.createElement("div");m.id="modalPause";m.className="modal-overlay";m.onclick=function(e){if(e.target===m)m.remove()};document.body.appendChild(m)}
+  m.innerHTML='<div class="modal pz-modal"><h3>🩹 Mettre ma flamme en pause</h3><p class="note" style="margin-top:0">Pendant la pause, tes semaines sans séance ne cassent pas ta série. Tu peux reprendre quand tu veux.</p>'
+    +'<div class="pz-motifs">'+Object.keys(PAUSE_MOTIFS).map(function(k,i){return '<label><input type="radio" name="pzMotif" value="'+k+'"'+(i?'':' checked')+'> '+PAUSE_MOTIFS[k][0]+' '+PAUSE_MOTIFS[k][1]+'</label>'}).join("")+'</div>'
+    +'<label class="msg-date">Durée <select id="pzDuree">'+[1,2,3,4,6,8].map(function(n){return '<option value="'+n+'"'+(n===2?' selected':'')+'>'+n+' semaine'+(n>1?'s':'')+'</option>'}).join("")+'</select></label>'
+    +'<div class="prow" style="justify-content:flex-end;margin-top:12px"><button class="pbtn" onclick="document.getElementById(\'modalPause\').remove()">Annuler</button><button class="pbtn pri" onclick="pauseEnvoyer()">⏸️ Mettre en pause</button></div></div>';
+}
+async function pauseEnvoyer(){
+  var moi=dfsMoi();if(!moi)return;var k=(document.querySelector('input[name="pzMotif"]:checked')||{}).value||"blessure",n=+document.getElementById("pzDuree").value||2;
+  var d=new Date(),f=new Date(Date.now()+(n*7-1)*864e5);
+  try{var r=await supabaseClient.from("flamme_pauses").insert({pompier_id:moi.id,debut:dfsIso(d),fin:dfsIso(f),motif:k});if(r.error)throw r.error;
+    await chargerPauses();var el=document.getElementById("modalPause");if(el)el.remove();showToast(PAUSE_MOTIFS[k][0]+" « "+PAUSE_MOTIFS[k][2]+" »","success");renderDefis();try{renderAccueilPerso()}catch(e){}
+  }catch(e){showToast("Impossible : "+(e.message||e),"error")}
+}
+async function pauseFinir(id){
+  var hier=dfsIso(new Date(Date.now()-864e5)),p=PAUSES.filter(function(x){return x.id===id})[0];if(!p)return;
+  try{var r=p.debut>hier?await supabaseClient.from("flamme_pauses").delete().eq("id",id):await supabaseClient.from("flamme_pauses").update({fin:hier}).eq("id",id);if(r.error)throw r.error;
+    await chargerPauses();showToast("💪 Content de te revoir ! La flamme repart.","success");renderDefis();try{renderAccueilPerso()}catch(e){}
+  }catch(e){showToast("Impossible : "+(e.message||e),"error")}
+}
+// ===== BOÎTE À IDÉES (table idees_boite) : chacun propose, l'admin répond ; les idées adoptées sont visibles de tous =====
+var IDEES=[],IDEE_STATUTS={nouvelle:["🆕","Envoyée"],lue:["👀","Lue par le chef"],adoptee:["🎉","Adoptée !"],pas_retenue:["🙅","Pas retenue"]};
+async function chargerIdees(){try{var r=await supabaseClient.from("idees_boite").select("*").order("cree_le",{ascending:false});if(!r.error)IDEES=r.data||[]}catch(e){}}
+function ideesNouvelles(){return IDEES.filter(function(x){return x.statut==="nouvelle"}).length}
+function ideesHtml(){
+  var moi=dfsMoi(),h='<div class="pcard idb" id="boiteIdees"><div class="ptitre"><i>💡</i> Boîte à idées</div>';
+  if(moi&&!isAdmin)h+='<p class="psous" style="font-size:14px">Un défi, une musique pour la salle, une amélioration de l\'appli ? Le chef lit tout et te répond.</p>'
+    +'<textarea id="ideeTxt" maxlength="600" rows="3" placeholder="Mon idée…"></textarea><div class="prow" style="justify-content:flex-end;margin-top:8px"><button class="pbtn pri" onclick="ideeEnvoyer()">💡 Envoyer mon idée</button></div>';
+  var mes=moi&&!isAdmin?IDEES.filter(function(x){return x.pompier_id===moi.id}):[],adop=IDEES.filter(function(x){return x.statut==="adoptee"});
+  var ligne=function(x,admin){var S=IDEE_STATUTS[x.statut]||IDEE_STATUTS.nouvelle;
+    return '<div class="idb-l'+(x.statut==="nouvelle"&&admin?' nv':'')+'"><div class="idb-h"><span>'+(admin||x.statut==="adoptee"?'<b>'+dfsEsc(prenomDe(x.pompier_id))+'</b> · ':'')+new Date(x.cree_le).toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+'</span><span class="idb-s '+x.statut+'">'+S[0]+' '+S[1]+'</span></div>'
+      +'<p>'+dfsEsc(x.texte)+'</p>'+(x.reponse?'<div class="idb-r">🎖️ <b>Réponse du chef :</b> '+dfsEsc(x.reponse)+'</div>':'')
+      +(admin?'<div class="idb-b"><button class="pbtn pri" onclick="ideeStatut('+x.id+',\'adoptee\')">🎉 Adoptée</button><button class="pbtn" onclick="ideeStatut('+x.id+',\'lue\')">👀 Lue</button><button class="pbtn" onclick="ideeStatut('+x.id+',\'pas_retenue\')">🙅 Pas retenue</button><button class="pbtn" onclick="ideeRepondre('+x.id+')">💬 Répondre</button><button class="pbtn" onclick="ideeSupprimer('+x.id+')">🗑️</button></div>'
+        :(moi&&x.pompier_id===moi.id&&x.statut==="nouvelle"?'<div class="idb-b"><button class="pbtn" onclick="ideeSupprimer('+x.id+')">Retirer</button></div>':''))+'</div>'};
+  if(isAdmin)h+=IDEES.length?'<p class="note" style="margin-top:0">'+ideesNouvelles()+' nouvelle'+(ideesNouvelles()>1?'s':'')+' · seul toi vois les noms et les idées non adoptées.</p>'+IDEES.map(function(x){return ligne(x,true)}).join(""):'<p class="note">Aucune idée pour l\'instant.</p>';
+  else{if(mes.length)h+='<div class="ss" style="margin-top:12px">Mes idées</div>'+mes.map(function(x){return ligne(x,false)}).join("");
+    var autres=adop.filter(function(x){return !moi||x.pompier_id!==moi.id});if(autres.length)h+='<div class="ss" style="margin-top:12px">🎉 Idées adoptées</div>'+autres.map(function(x){return ligne(x,false)}).join("");}
+  return h+'</div>';
+}
+async function ideeEnvoyer(){
+  var moi=dfsMoi(),t=(document.getElementById("ideeTxt").value||"").trim();if(!moi)return;if(t.length<3){showToast("Écris ton idée en quelques mots","error");return}
+  try{var r=await supabaseClient.from("idees_boite").insert({pompier_id:moi.id,texte:t.slice(0,600)});if(r.error)throw r.error;
+    await chargerIdees();renderDefis();showToast("💡 Merci ! Ton idée est dans la boîte, le chef va la lire.","success");
+  }catch(e){showToast("Impossible : "+(e.message||e),"error")}
+}
+async function ideeStatut(id,st){try{var r=await supabaseClient.from("idees_boite").update({statut:st}).eq("id",id);if(r.error)throw r.error;await chargerIdees();renderDefis();try{renderAccueilPerso()}catch(e){}if(st==="adoptee")confettis()}catch(e){showToast("Impossible : "+(e.message||e),"error")}}
+async function ideeRepondre(id){var x=IDEES.filter(function(z){return z.id===id})[0];if(!x)return;var v=prompt("Ta réponse (visible par l'auteur, et par tous si l'idée est adoptée) :",x.reponse||"");if(v===null)return;
+  try{var r=await supabaseClient.from("idees_boite").update({reponse:v.trim().slice(0,400)||null,statut:x.statut==="nouvelle"?"lue":x.statut}).eq("id",id);if(r.error)throw r.error;await chargerIdees();renderDefis();try{renderAccueilPerso()}catch(e){}}catch(e){showToast("Impossible : "+(e.message||e),"error")}}
+async function ideeSupprimer(id){if(!confirm("Supprimer cette idée ?"))return;try{var r=await supabaseClient.from("idees_boite").delete().eq("id",id);if(r.error)throw r.error;await chargerIdees();renderDefis();try{renderAccueilPerso()}catch(e){}}catch(e){showToast("Impossible : "+(e.message||e),"error")}}
 // ===== BILAN DU MOIS EN IMAGE (admin, à partager sur WhatsApp ; proposé sur l'accueil du 1er au 7 du mois) =====
 function bilanMoisPrecedent(){var t=new Date();return {y:t.getMonth()===0?t.getFullYear()-1:t.getFullYear(),m:(t.getMonth()+11)%12}}
 function nomMoisDe(y,m){return new Date(y,m,15).toLocaleDateString("fr-FR",{month:"long"})}
@@ -6792,7 +6997,7 @@ function etapeNoel(pct){
 // 4 + 5. Bateau sur la jauge et touche Movember
 function estGalette(d){return /galette|rois/i.test((d.titre||"")+" "+(d.theme||""))}
 // forme des confettis selon le thème du défi
-function formeConfettis(d){return estMovember(d)?"moustache":estNoel(d)?"flocon":estGalette(d)?"galette":estValentin(d)?"coeur":null}
+function formeConfettis(d){return estMovember(d)?"moustache":estNoel(d)||estEverest(d)?"flocon":estGalette(d)?"galette":estValentin(d)?"coeur":null}
 function estMovember(d){return /movember/i.test((d.titre||"")+" "+(d.theme||""))}
 var MOUSTACHE='<img class="moustache" src="img/defis/moustache.webp" alt="" draggable="false">';
 function bateauHtml(d,pct,bn){
@@ -8879,7 +9084,7 @@ async function chargerDefis(force){
     dfsContrib=b.data||[];
     await chargerBravos();
     await chargerPannes();
-    await chargerDuels();await chargerPhotosSeances();await chargerPresence();await chargerBinomes();
+    await chargerDuels();await chargerPhotosSeances();await chargerPresence();await chargerBinomes();await chargerMessages();await chargerPauses();await chargerIdees();
     if(!casesChargees)chargerCases();
   }catch(e){
     dfsErreur=/defis/i.test(e.message||"")
@@ -9203,7 +9408,7 @@ function renderDefis(){
   if(dfsForm){box.innerHTML=dfsFormulaire();dfsEnterFx();return}
   var h="",L=dfsVisibles();
   h+=fetesHtml()+gardeProchaineHtml();
-  if(isAdmin) h+='<div class="dfs-barre"><button class="pbtn pri" onclick="dfsNouveau()">➕ Lancer un défi</button>'+boutonBilanCentreHtml()+bilanMoisBoutonHtml()+'</div>'+programmeAnneeHtml()+relanceHtml();
+  if(isAdmin) h+='<div class="dfs-barre"><button class="pbtn pri" onclick="dfsNouveau()">➕ Lancer un défi</button>'+boutonBilanCentreHtml()+bilanMoisBoutonHtml()+'<button class="pbtn" onclick="messageOuvrir()">📢 Message à tous'+(messagesActifs().length?' ('+messagesActifs().length+')':'')+'</button></div>'+programmeAnneeHtml()+relanceHtml();
   if(!L.length){
     h+='<div class="pcard">'+etatVide("trophee","Pas de défi en cours",isAdmin?"Lance le premier : choisis un thème, un objectif et une récompense."
         :"Le prochain défi du centre arrive bientôt. En attendant, garde la forme : ton programme t'attend dans ta fiche 💪")+'</div>';
@@ -9215,9 +9420,9 @@ function renderDefis(){
         +'<i>'+(themeHumour(d)?iconeDefi(d).replace('ic-illu','ic-theme'):themeIc(d.theme,t.ic))+'</i>'+dfsEsc(d.titre)+'</button>'}).join("")+'</div>';
     h+=dfsCarte(L[dfsSel]);
   }
-  box.innerHTML=h+palmaresHtml()+rameCarteHtml()+(pannesChargees?salleHtml():'');
+  box.innerHTML=h+palmaresHtml()+ideesHtml()+rameCarteHtml()+(pannesChargees?salleHtml():'');
   dfsEnterFx();
-  try{var dn=L&&L[dfsSel];if(dn&&estNoel(dn)&&!dfsAVenir(dn))noelBrancher("app",noelPct(dn,dfsStats(dn)));if(dn&&estGalette(dn)&&!dfsAVenir(dn))galetteBrancher("app",noelPct(dn,dfsStats(dn)))}catch(e){}
+  try{var dn=L&&L[dfsSel];if(dn&&estNoel(dn)&&!dfsAVenir(dn))noelBrancher("app",noelPct(dn,dfsStats(dn)));if(dn&&estGalette(dn)&&!dfsAVenir(dn))galetteBrancher("app",noelPct(dn,dfsStats(dn)));if(dn&&estEverest(dn)&&!dfsAVenir(dn))everestBrancher("app",noelPct(dn,dfsStats(dn)))}catch(e){}
 }
 function dfsVoir(i){dfsSel=i;renderDefis()}
 function dfsCarte(d){
@@ -9233,7 +9438,7 @@ function dfsCarte(d){
              :'<span class="dfs-pill fin">clos</span>')+'</div>'
     +'<div class="dfs-chiffres"><b>'+dfsNum(S.total)+'</b><em>/ '+dfsNum(d.objectif)+' '+dfsEsc(d.unite)+'</em></div>'
     +'<div class="dfs-jauge'+(!dfsAVenir(d)&&themeHumour(d)?' avec-perso':'')+(!dfsAVenir(d)&&S.atteint?' avec-bonus':'')+'">'+jaugeContenu(d,S,dfsAVenir(d),null)+'</div>'
-    +(estNoel(d)&&!dfsAVenir(d)?noelSceneHtml("app"):'')+(estGalette(d)&&!dfsAVenir(d)&&!MOUVEMENT_REDUIT?galetteSceneHtml("app"):'')
+    +(estNoel(d)&&!dfsAVenir(d)?noelSceneHtml("app"):'')+(estGalette(d)&&!dfsAVenir(d)&&!MOUVEMENT_REDUIT?galetteSceneHtml("app"):'')+(estEverest(d)&&!dfsAVenir(d)&&!MOUVEMENT_REDUIT?everestSceneHtml("app")+'<span class="ev-camp">'+everestCampTxt(noelPct(d,S))+'</span>':'')
     +(!estNoel(d)&&!dfsAVenir(d)?trajetSvg(d,S,"trajet-app"):'')
     +'<div class="dfs-sous"><span>'+pctAffiche(d,S)+' %</span>'
     +(S.atteint?'<span class="dfs-ok">🎉 Objectif atteint !</span>'
@@ -9254,7 +9459,7 @@ function dfsCarte(d){
       +'<div class="dfs-add">'+(dfsMachines(d)?machineChoixHtml():'')+'<input type="number" id="dfsVal" step="'+t.pas+'" min="0" placeholder="+ '+t.pas+'" inputmode="decimal">'
       +'<button class="pbtn pri" onclick="dfsAjouter('+d.id+')">Ajouter</button>'+ocrBoutonHtml(d)+'</div></div>'
       +'<p class="note">Tu ajoutes ce que tu viens de faire : ça s\'additionne à ta part et au total du centre.'+(dfsMachines(d)?' Toutes les machines comptent, où que tu sois (salle de la caserne ou ailleurs) ; le vélo va 3 fois plus vite, donc ses km sont divisés par 3.':'')+'</p>'
-      +dfsRecordHtml(d,moi.id)+dfsMesLignes(d,moi)+presenceBlocHtml()
+      +dfsRecordHtml(d,moi.id)+dfsMesLignes(d,moi)+pauseHtml(moi.id)+presenceBlocHtml()
       +'<div class="prow" style="margin-top:10px"><button class="pbtn" onclick="dfsCarteBilan('+d.id+')">🖼️ Ma carte du défi (à partager)</button></div></div>';
   }
   if(moi&&!dfsAVenir(d)&&!(d.actif&&d.fin>=dfsIso(new Date()))){var MB=dfsMonBilan(d,moi.id);
