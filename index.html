@@ -1319,6 +1319,9 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 .tv-pod{border-color:rgba(251,191,36,.55)!important;background:linear-gradient(135deg,rgba(251,191,36,.10),transparent 70%)!important}
 .tv-pod .tv-l{font-size:3vh;padding:1vh 0}.tv-pod .tv-l .r{font-size:3.4vh}.tv-pod .tv-l .n{font-weight:800}
 .tv-pod .tv-l .v{color:#e7e5e4;font-size:2.4vh}.tv-pod .tv-l .v b{color:#fbbf24;font-size:3.4vh;font-family:var(--titre)}
+/* Code de la boîte à clé */
+.cs-case{cursor:pointer;position:relative}.cs-case small{padding-right:16px}.cs-code{font-family:var(--titre);font-size:26px;letter-spacing:.18em;color:#fbbf24}
+.cs-modif{position:absolute;top:6px;right:6px;background:none;border:none;font-size:14px;cursor:pointer;opacity:.7;padding:2px}
 /* Qui est à la salle ? */
 .sal-bloc{flex-wrap:wrap}.sal-bloc .sal-l{flex:1 1 190px;min-width:0}
 .sal-btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
@@ -4973,6 +4976,8 @@ function renderAccueilPerso(tab){
   var h=new Date().getHours(),salut=h<5?"Bonne nuit":h<18?"Bonjour":"Bonsoir";
   var qui=p.grade&&/^(CNE|CDT|LTN|LCL|COL)/.test(p.grade)?gradeComplet(p.grade):p.prenom;
   var n=getNiveauGlobal(p),c=COULEURS_NIVEAU[n],cases=[];
+  if(!codeSalleCharge&&!estEcran()){codeSalleCharge=true;chargerCodeSalle()}
+  try{var cs=codeSalleCaseHtml();if(cs)cases.push(cs)}catch(e){}
   cases.push('<button class="acc-case" onclick="switchTab(\'fiche\')"><i style="background:'+(c?c.hex:"var(--border)")+'"></i><span><small>Mon niveau ICP</small><b>'+(c?c.txt:"À évaluer")+'</b></span></button>');
   try{var d=tabAutorise("defis")&&dfsCharge?dfsDefiDuBandeau():null;
     if(d&&!dfsAVenir(d)){var M=dfsMonBilan(d,p.id);
@@ -4986,6 +4991,35 @@ function renderAccueilPerso(tab){
   try{var sP=prochaineSession(),nP=sP?Math.round((new Date(sP.date+"T12:00:00")-new Date(new Date().setHours(12,0,0,0)))/864e5):-1;if(nP>=0&&nP<=21)cases.push('<button class="acc-case" onclick="switchTab(\'fiche\')"><i class="em">📋</i><span><small>Session ICP dans '+nP+' jour'+(nP>1?'s':'')+'</small><b>Mon plan de préparation</b></span></button>')}catch(e){}
   var salle="";try{if(tabAutorise("defis")&&dfsCharge)salle=presenceBlocHtml()}catch(e){}
   el.innerHTML='<div class="accueil"><div class="acc-salut">'+avatarMini(p.id,initialesDe(p.id))+'<span>'+salut+' <b>'+escAttr(qui)+'</b> 👋</span></div><div class="acc-cases">'+cases.join("")+'</div>'+salle+notifPersoHtml(p)+annivPersoHtml(p)+'</div>';
+}
+// ===== CODE DE LA BOÎTE À CLÉ DE LA SALLE (table salle_code : lu par les comptes connectés, pas par la télé ; saisi par l'admin) =====
+// Gardé aussi sur le téléphone, pour l'avoir devant la porte même sans réseau.
+var SALLE_CODE=null,codeSalleCharge=false,codeSalleT=null;
+function cleCodeSalle(){return "icp_code_salle_"+(emailConnecte||"x")}
+async function chargerCodeSalle(){
+  try{SALLE_CODE=localStorage.getItem(cleCodeSalle())}catch(e){}
+  try{var r=await supabaseClient.from("salle_code").select("code").eq("id",1).maybeSingle();
+    if(!r.error){SALLE_CODE=r.data&&r.data.code?r.data.code:null;try{if(SALLE_CODE)localStorage.setItem(cleCodeSalle(),SALLE_CODE);else localStorage.removeItem(cleCodeSalle())}catch(e){}}}catch(e){}
+  try{renderAccueilPerso()}catch(e){}
+}
+function codeSalleCaseHtml(){
+  if(!SALLE_CODE&&!isAdmin)return "";
+  return '<div class="acc-case cs-case" role="button" tabindex="0" onclick="codeSalleVoir()"><i class="em">🔑</i><span><small>Boîte à clé de la salle</small><b id="csVal">'+(SALLE_CODE?'Touche pour voir le code':'Code à renseigner')+'</b></span>'
+    +(isAdmin?'<button class="cs-modif" title="Changer le code" onclick="event.stopPropagation();codeSalleModifier()">✏️</button>':'')+'</div>';
+}
+function codeSalleVoir(){
+  if(!SALLE_CODE){if(isAdmin)codeSalleModifier();return}
+  var el=document.getElementById("csVal");if(!el)return;
+  el.innerHTML='<span class="cs-code">'+dfsEsc(SALLE_CODE)+'</span>';vibrer();
+  clearTimeout(codeSalleT);codeSalleT=setTimeout(function(){var e=document.getElementById("csVal");if(e)e.textContent="Touche pour voir le code"},20000);
+}
+async function codeSalleModifier(){
+  if(!isAdmin)return;
+  var v=prompt("Code de la boîte à clé de la salle.\nIl sera visible dans l'app par les comptes connectés (jamais sur la télé).\nLaisse vide pour l'effacer.",SALLE_CODE||"");
+  if(v===null)return;v=v.trim().slice(0,40);
+  try{var r=v?await supabaseClient.from("salle_code").upsert({id:1,code:v,maj:new Date().toISOString()},{onConflict:"id"}):await supabaseClient.from("salle_code").delete().eq("id",1);
+    if(r.error)throw r.error;showToast(v?"🔑 Code enregistré : tout le monde le voit sur son accueil":"Code effacé","success");await chargerCodeSalle();
+  }catch(e){showToast("Impossible : "+(e.message||e),"error")}
 }
 // ===== FLAMME DE RÉGULARITÉ, BRAVOS, MOT DU SERGENT SUR LE NIVEAU =====
 // Flamme : nombre de semaines (lundi-dimanche) de suite avec au moins une séance notée, tous défis confondus.
