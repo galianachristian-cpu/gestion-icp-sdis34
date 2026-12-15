@@ -1315,6 +1315,10 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 .vl-x{background:none;border:none;color:var(--muted);cursor:pointer;font-size:13px;padding:0 0 0 6px}
 .dfs-machine{padding:9px 8px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font:inherit;font-size:14px;max-width:46%}
 .dfs-mc{display:block;color:var(--muted);font-size:11.5px;font-weight:400}
+/* Podium de la télé : bien lisible de loin */
+.tv-pod{border-color:rgba(251,191,36,.55)!important;background:linear-gradient(135deg,rgba(251,191,36,.10),transparent 70%)!important}
+.tv-pod .tv-l{font-size:3vh;padding:1vh 0}.tv-pod .tv-l .r{font-size:3.4vh}.tv-pod .tv-l .n{font-weight:800}
+.tv-pod .tv-l .v{color:#e7e5e4;font-size:2.4vh}.tv-pod .tv-l .v b{color:#fbbf24;font-size:3.4vh;font-family:var(--titre)}
 /* Qui est à la salle ? */
 .sal-bloc{flex-wrap:wrap}.sal-bloc .sal-l{flex:1 1 190px;min-width:0}
 .sal-btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
@@ -3862,7 +3866,7 @@ function renderTV(){
   // podium au total depuis le départ du défi (le plus de km, reps…), jours d'entraînement en petit
   var jrs={};S.contribs.forEach(function(x){(jrs[x.pompier_id]=jrs[x.pompier_id]||{})[x.date]=1});
   var pod=avenir?[]:S.classement.filter(function(c){return EXCLUS_TITRES.indexOf(c.pid)===-1}).slice(0,3).map(function(c){return {pid:c.pid,v:c.v,jours:Object.keys(jrs[c.pid]||{}).length}});
-  var podium='<div class="tv-carte"><div class="tv-sec">🏅 Podium · le plus de '+dfsEsc(d.unite)+'</div>'
+  var podium='<div class="tv-carte tv-pod"><div class="tv-sec">🏅 Podium · le plus de '+dfsEsc(d.unite)+'</div>'
     +(pod.length?pod.map(function(c,i){return '<div class="tv-l"><span class="r">'+MEDAILLES[i]+'</span>'+avatarMini(c.pid,initialesDe(c.pid))
       +'<span class="n">'+dfsEsc(dfsNom(c.pid))+'</span><span class="v"><b>'+dfsNum(c.v)+' '+dfsEsc(d.unite)+'</b> · '+c.jours+' j</span></div>'}).join("")
       :'<p class="tv-note">'+(avenir?'Le podium s\'ouvre au départ du défi.':'Personne pour l\'instant. La place est chaude !')+'</p>')+'</div>';
@@ -6017,7 +6021,7 @@ function machineChoixHtml(){var k="rameur";try{k=localStorage.getItem("icp_machi
   return '<select id="dfsMachine" class="dfs-machine" title="Machine utilisée">'+MACHINES_DEFI.map(function(m){return '<option value="'+m.k+'"'+(m.k===k?' selected':'')+'>'+m.ic+' '+m.nom+(m.coef!==1?' ÷3':'')+'</option>'}).join("")+'</select>'}
 function duosTvHtml(d,S){
   var D=duosClassement(d,S).slice(0,3);
-  return '<div class="tv-carte"><div class="tv-sec">💞 Podium des binômes</div>'+D.map(function(x,i){return '<div class="tv-l"><span class="r">'+MEDAILLES[i]+'</span>'
+  return '<div class="tv-carte tv-pod"><div class="tv-sec">💞 Podium des binômes</div>'+D.map(function(x,i){return '<div class="tv-l"><span class="r">'+MEDAILLES[i]+'</span>'
     +x.g.map(function(p){return avatarMini(p,initialesDe(p))}).join("")+'<span class="n">'+dfsEsc(duoNom(x.g))+'</span><span class="v"><b>'+dfsNum(x.v)+' '+dfsEsc(d.unite)+'</b></span></div>'}).join("")+'</div>';
 }
 function coeursHtml(){
