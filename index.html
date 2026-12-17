@@ -8997,6 +8997,9 @@ function renderAide(){
   h+='</div>';
 
   h+='<div class="card"><div class="card-title">💬 Questions fréquentes</div>'+aideBloc(AIDE_FAQ,"f")+'</div>';
+  h+='<div class="card"><div class="card-title">📺 La télé de la salle</div>'
+    +'<p class="aide-intro">La télé est éteinte ou affiche autre chose ? Suis l\'affiche en 5 étapes : une minute suffit.</p>'
+    +'<a class="btn btn-primary" style="margin-top:10px;display:inline-block;text-decoration:none" href="'+lienRame().replace("rame.html","tuto-tele.html")+'">📺 Allumer la télé de la salle</a></div>';
   if(isAdmin) h+='<div class="card"><div class="card-title">🔧 Côté administrateur</div>'+aideBloc(AIDE_ADMIN,"a")+'</div>';
 
   h+='<div class="card aide-fin"><div class="card-title">🚨 À ne jamais oublier</div>'

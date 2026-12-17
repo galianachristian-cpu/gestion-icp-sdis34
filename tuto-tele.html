@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Allumer la télé de la salle · CIS Cruzy-Quarante</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--rouge:#c81e1e;--or:#f2b52a;--encre:#1c1917;--gris:#57534e;--fond:#fafaf9;--bleu:#2563eb;--vert:#16a34a}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--encre);background:#e7e5e4}
+.page{max-width:820px;margin:16px auto;background:var(--fond);border-radius:18px;padding:26px 28px 20px;box-shadow:0 6px 30px rgba(0,0,0,.12)}
+.tete{display:flex;align-items:center;gap:16px;border-bottom:4px solid var(--rouge);padding-bottom:12px}
+.tete img{width:92px;height:auto}
+h1{font-family:Oswald,sans-serif;font-size:38px;margin:0;letter-spacing:.02em;line-height:1.02}h1 b{color:var(--rouge)}
+.tete p{margin:6px 0 0;color:var(--gris);font-weight:700;font-size:16px}
+.etapes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.et{background:#fff;border:3px solid #e7e5e4;border-radius:18px;padding:12px 14px 14px;position:relative}
+.et .n{position:absolute;top:-14px;left:-10px;width:44px;height:44px;border-radius:50%;background:var(--rouge);color:#fff;font:700 26px Oswald,sans-serif;display:grid;place-items:center;box-shadow:0 3px 0 #7f1d1d}
+.et h2{font-family:Oswald,sans-serif;font-size:23px;margin:0 0 4px 30px;line-height:1.1}
+.et p{margin:0 0 10px;font-size:16px;line-height:1.4}
+.et.si{border-style:dashed;border-color:var(--or);background:#fffbeb}
+.et.fin{border-color:var(--vert);background:#f0fdf4}.et.fin .n{background:var(--vert);box-shadow:0 3px 0 #14532d}
+/* mini télé dessinée */
+.tv{background:#111;border-radius:10px;padding:6px 6px 12px;position:relative}
+.tv::after{content:"";position:absolute;left:50%;bottom:3px;width:36px;height:3px;margin-left:-18px;background:#444;border-radius:2px}
+.ec{border-radius:5px;height:118px;overflow:hidden;position:relative;font-size:10px}
+.ec.noir{background:#050505;display:grid;place-items:center}
+.tele-cmd{display:flex;align-items:center;justify-content:center;gap:14px;height:118px}
+.cmd{width:46px;height:110px;background:#27272a;border-radius:20px;display:grid;justify-items:center;align-content:start;padding-top:12px;gap:8px}
+.cmd i{width:20px;height:20px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 4px rgba(239,68,68,.3);animation:pulse 1.4s infinite}
+.cmd s{width:24px;height:5px;background:#52525b;border-radius:3px}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(239,68,68,0)}}
+.ec.acc{background:linear-gradient(160deg,#1e3a8a,#0f172a);padding:10px}
+.apps{display:flex;gap:5px;margin-top:40px}
+.apps span{width:34px;height:26px;border-radius:4px;background:#334155}
+.apps .br{background:#2563eb;outline:3px solid #fff;color:#fff;font-weight:800;font-size:8px;display:grid;place-items:center;transform:scale(1.25);margin:0 6px}
+.ec.nav{background:#eef2f7;color:#334155}
+.barre{background:#4f5d95;height:20px;display:flex;align-items:center;gap:4px;padding:0 6px}
+.barre i{width:10px;height:10px;border-radius:50%;background:#94a3b8}.barre b{flex:1;height:10px;background:#cbd5e1;border-radius:3px}
+.onglets{display:flex;justify-content:space-around;padding:7px 4px;font-weight:700;font-size:9px;color:#94a3b8}
+.onglets .on{color:#0f172a;outline:2px solid var(--bleu);border-radius:3px;padding:1px 4px;background:#fff}
+.vign{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:0 8px}.vign span{height:26px;background:#cbd5e1;border-radius:3px}
+.hist{padding:4px 10px;font-size:9px;color:#64748b}
+.hist .ligne{margin-top:8px;display:flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--bleu);border-radius:4px;padding:6px 8px;color:#0f172a;font-weight:800;font-size:11px;width:72%}
+.hist .ligne img{width:16px;height:16px;border-radius:3px}
+.ec.chg{background:radial-gradient(circle at 50% 45%,#7c2d12,#0f172a 65%);display:grid;place-items:center;color:#fff;text-align:center}
+.ec.chg img{width:40px;display:block;margin:0 auto 4px}
+.ec.chg b{font:700 13px Oswald,sans-serif}.ec.chg b em{font-style:normal;color:var(--or)}
+.ec.chg u{display:block;margin:5px auto 0;width:60px;height:3px;background:#334155;border-radius:2px;text-decoration:none;overflow:hidden}
+.ec.chg u::before{content:"";display:block;height:100%;width:40%;background:var(--or);animation:ch 1.6s infinite}
+@keyframes ch{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+.ec.salle{background:linear-gradient(135deg,#1c1917,#3b0d0d);padding:8px;color:#fff;display:grid;grid-template-columns:1.5fr 1fr;gap:6px}
+.ec.salle .g{background:linear-gradient(#1e3a8a,#93c5fd 70%,#fff);border-radius:4px;position:relative}
+.ec.salle .g::after{content:"🛷";position:absolute;right:12px;bottom:14px;font-size:20px}
+.ec.salle .g b{position:absolute;left:6px;top:4px;font:700 18px Oswald,sans-serif}
+.ec.salle .d{display:grid;gap:4px}.ec.salle .d span{background:rgba(255,255,255,.12);border-radius:3px}
+.doigt{position:absolute;font-size:26px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.astuce{margin-top:16px;background:#fff7e0;border:2px dashed var(--or);border-radius:14px;padding:12px 16px;font-size:15.5px;line-height:1.5}
+.astuce b{color:var(--rouge)}
+.astuce h3{margin:0 0 4px;font-family:Oswald,sans-serif;font-size:20px}
+.pied{margin-top:12px;display:flex;justify-content:space-between;color:var(--gris);font-size:12px;font-weight:700;gap:10px;flex-wrap:wrap}
+kbd{font-family:inherit;background:#1c1917;color:#fff;border-radius:6px;padding:1px 7px;font-size:14px;white-space:nowrap}
+.url{white-space:normal;word-break:break-all}
+.imp{text-align:center;margin:10px}.imp button,.imp a{font:800 15px Inter;border:0;border-radius:12px;padding:10px 18px;background:var(--rouge);color:#fff;cursor:pointer;text-decoration:none;display:inline-block;margin:3px}
+.imp a{background:#57534e}
+@media (max-width:640px){.etapes{grid-template-columns:1fr}h1{font-size:29px}.page{padding:18px}.tete img{width:70px}}
+@media print{body{background:#fff}.page{box-shadow:none;margin:0;max-width:none;border-radius:0;padding:9mm 11mm 6mm}.imp{display:none}@page{size:A4;margin:0}
+  .tete img{width:70px}h1{font-size:32px}.tete p{font-size:14px}.etapes{gap:16px 12px;margin-top:18px}.et{padding:9px 12px 10px}.et h2{font-size:20px}.et p{font-size:13.5px;margin-bottom:7px}.ec,.ec.chg,.ec.salle{height:88px!important}.tele-cmd{height:88px}.cmd{height:80px;padding-top:8px;gap:6px}.apps{margin-top:28px}.astuce{font-size:13px;margin-top:12px;padding:9px 14px}.astuce h3{font-size:17px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="imp"><button onclick="print()">🖨️ Imprimer l'affiche</button> <a href="./">⬅️ Retour à l'appli</a></div>
+<div class="page">
+  <div class="tete">
+    <img src="img/mascotte/grand/sergent-fier.webp" alt="">
+    <div><h1>📺 ALLUMER LA <b>TÉLÉ</b><br>DE LA SALLE</h1><p>5 étapes, 1 minute, même pas besoin d'être caporal 😎</p></div>
+  </div>
+
+  <div class="etapes">
+    <div class="et"><div class="n">1</div><h2>J'allume la télé</h2>
+      <p>Je prends la <b>télécommande</b> et j'appuie sur le <b>bouton rouge</b> ⏻.</p>
+      <div class="tv"><div class="ec noir"><div class="tele-cmd"><div class="cmd"><i></i><s></s><s></s><s></s></div><span style="font-size:34px">👉</span></div></div></div></div>
+
+    <div class="et"><div class="n">2</div><h2>J'ouvre « Browser »</h2>
+      <p>Sur l'accueil, je descends jusqu'à la ligne des applis. Je choisis la <b>bulle bleue « Browser »</b> 🌐 et j'appuie sur <kbd>OK</kbd>.</p>
+      <div class="tv"><div class="ec acc"><div class="apps"><span></span><span></span><span></span><span class="br">🌐<br>Browser</span><span></span><span></span></div></div></div></div>
+
+    <div class="et si"><div class="n">?</div><h2>Ça s'ouvre tout seul ?</h2>
+      <p><b>Oui</b> 🎉 : je saute directement à l'étape <b>5</b>.<br><b>Non</b>, je vois plein de petites images (YouTube, Google…) : je fais les étapes <b>3</b> et <b>4</b>.</p>
+      <div class="tv"><div class="ec nav"><div class="barre"><i></i><i></i><b></b></div><div class="onglets"><span>Recommandé</span><span>Les plus visités</span><span>Signets</span><span>Regarder plus tard</span></div><div class="vign"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div></div>
+
+    <div class="et"><div class="n">3</div><h2>« Regarder plus tard »</h2>
+      <p>En haut de la page, je vais sur l'onglet <b>« Regarder plus tard »</b> et j'appuie sur <kbd>OK</kbd>.</p>
+      <div class="tv"><div class="ec nav"><div class="barre"><i></i><i></i><b></b></div><div class="onglets"><span>Recommandé</span><span>Les plus visités</span><span>Signets</span><span class="on">Regarder plus tard</span></div><div class="vign"><span></span><span></span><span></span><span></span><span></span></div><span class="doigt" style="right:22px;top:30px">👆</span></div></div></div>
+
+    <div class="et"><div class="n">4</div><h2>« Gestion ICP »</h2>
+      <p>En bas, sous <b>« Vous avez regardé cela »</b>, je choisis <b>« Gestion ICP - SDIS 34 »</b> et j'appuie sur <kbd>OK</kbd>.</p>
+      <div class="tv"><div class="ec nav"><div class="hist">Aucun élément dans « Regarder plus tard ».<br><br>Vous avez regardé cela.<div class="ligne"><img src="icons/icon-192.png" alt="" onerror="this.remove()">Gestion ICP - SDIS 34</div></div><span class="doigt" style="left:46%;top:66px">👆</span></div></div></div>
+
+    <div class="et fin"><div class="n">5</div><h2>J'attends… c'est gagné !</h2>
+      <p>Le logo apparaît, puis l'écran de la salle se lance <b>tout seul</b>. Je ne touche plus à rien : il tourne toute la journée 💪</p>
+      <div class="tv"><div class="ec chg" style="width:50%;float:left;height:118px"><div><img src="img/mascotte/grand/sergent-fier.webp" alt=""><b>ICP <em>CRUZY-QUARANTE</em></b><u></u></div></div><div class="ec salle" style="height:118px"><div class="g"><b>114</b></div><div class="d"><span></span><span></span><span></span></div></div></div></div>
+  </div>
+
+  <div class="astuce"><h3>🎖️ Petits soucis</h3>
+  • <b>Une flèche de souris</b> reste au milieu de l'écran ? J'appuie sur une flèche de la télécommande pour la pousser dans un coin.
+  <br>• <b>« Gestion ICP » n'est pas dans la liste</b> ? Je vais dans la barre en haut, j'écris l'adresse <kbd class="url">galianachristian-cpu.github.io/gestion-icp-sdis34</kbd> et j'appuie sur <kbd>OK</kbd>.
+  <br>• <b>La page demande un mot de passe</b> ? Je ne cherche pas : je préviens l'admin.
+  <br>• <b>L'écran est figé</b> ? J'éteins la télé, je la rallume et je recommence à l'étape 2.
+  <br><i>« Une télé qui marche, c'est une salle qui bosse. » — Le Sergent-Chef</i></div>
+
+  <div class="pied"><span>CIS CRUZY-QUARANTE · SDIS 34</span><span>Affiche à coller à côté de la télé 📌</span></div>
+</div>
+</body>
+</html>
