@@ -3857,6 +3857,9 @@ function tvAjuster(){
     var z=1;el.style.zoom=1;
     while(z>0.55&&el.scrollHeight>el.clientHeight+2){z=Math.round((z-0.04)*100)/100;el.style.zoom=z}
   });
+  // En-tête : si le navigateur de la télé le dessine plus large que prévu, on rétrécit tout le bandeau pour que l'heure reste entière
+  var h=document.querySelector("#modeTV .tv-haut");
+  if(h){var zh=1;h.style.zoom=1;while(zh>0.6&&h.scrollWidth>h.clientWidth+1){zh=Math.round((zh-0.03)*100)/100;h.style.zoom=zh}}
 }
 window.addEventListener("resize",function(){if(document.body.classList.contains("tv-on"))tvAjuster()});
 // Case du jour du calendrier de l'Avent, en grand sur la télé de la salle (1er au 24 décembre)
