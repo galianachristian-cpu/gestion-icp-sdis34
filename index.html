@@ -1449,23 +1449,24 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 .gp-admin .gp-champs{flex-wrap:wrap;gap:10px}.gp-admin .gp-champs label{display:flex;align-items:center;gap:6px}.gp-admin .prow{margin-top:8px}
 .gp-carte{flex-direction:column;align-items:stretch}.gp-l{display:flex;align-items:center;gap:12px}
 .gp-prog{margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px}.gp-mod small{display:block;color:var(--muted)}
-.gp-exos{display:flex;flex-wrap:wrap;gap:8px}.gp-exos span{display:flex;flex-direction:column;align-items:center;width:72px;font-size:11px;text-align:center;gap:3px}.gp-exos img{width:64px;height:64px;object-fit:cover;border-radius:10px;background:#fff}
+.gp-exos{display:flex;flex-wrap:wrap;gap:8px}.gp-exos span{display:flex;flex-direction:column;align-items:center;width:72px;font-size:11px;text-align:center;gap:3px}.anim-coach{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:12px;color:var(--muted)}.anim-coach button{border:1px solid var(--border,#444);background:var(--surface);color:var(--text);border-radius:16px;padding:4px 10px;font-size:12px;cursor:pointer}.anim-coach button.on{background:var(--accent);color:#fff;border-color:var(--accent)}.anim-coach small{flex-basis:100%;font-size:11px}
+.gp-exos img,.gp-exos video{width:64px;height:64px;object-fit:cover;border-radius:10px;background:#fff}
 .gp-txt{font-size:14px;line-height:1.4}
 .gp-bloc{margin-top:12px}.gp-t{font-weight:700;font-size:14px;margin-bottom:6px;cursor:pointer}.gp-t small{font-weight:400;color:var(--muted)}
 .gp-admin select,.gp-admin textarea{width:100%;box-sizing:border-box}.gp-admin textarea{resize:vertical;font:inherit}
 .gp-zone{font-size:12px;color:var(--accent);font-weight:700;margin:8px 0 4px;text-transform:uppercase;letter-spacing:.06em}
 .gp-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
 .gp-ex{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px;border:2px solid var(--border);border-radius:12px;cursor:pointer;font-size:11px;text-align:center;line-height:1.15}
-.gp-ex input{position:absolute;top:5px;left:5px;width:16px;height:16px;margin:0}.gp-ex img{width:64px;height:64px;object-fit:cover;border-radius:8px;background:#fff}
+.gp-ex input{position:absolute;top:5px;left:5px;width:16px;height:16px;margin:0}.gp-ex img,.gp-ex video{width:64px;height:64px;object-fit:cover;border-radius:8px;background:#fff}
 .gp-ex:has(input:checked){border-color:var(--primary);background:color-mix(in srgb,var(--primary) 15%,transparent)}
 .anm-gp-exos{display:grid;grid-template-columns:repeat(4,1fr);gap:2vh 2vw;max-width:150vh;margin:3vh auto 0}.anm-gp-exos.n1,.anm-gp-exos.n2,.anm-gp-exos.n3{display:flex;justify-content:center}
 .anm-gp-exos div{display:flex;flex-direction:column;align-items:center;gap:1vh;animation:anmIn .7s cubic-bezier(.2,.9,.3,1) both}
-.anm-gp-exos img{width:22vh;height:22vh;object-fit:cover;border-radius:2.4vh;background:#fff;box-shadow:0 0 3vh rgba(234,88,12,.3)}
-.anm-gp-exos.n5 img,.anm-gp-exos.n6 img,.anm-gp-exos.n7 img,.anm-gp-exos.n8 img{width:17vh;height:17vh}
+.anm-gp-exos img,.anm-gp-exos video{width:22vh;height:22vh;object-fit:cover;border-radius:2.4vh;background:#fff;box-shadow:0 0 3vh rgba(234,88,12,.3)}
+.anm-gp-exos.n5 img,.anm-gp-exos.n6 img,.anm-gp-exos.n7 img,.anm-gp-exos.n8 img,.anm-gp-exos.n5 video,.anm-gp-exos.n6 video,.anm-gp-exos.n7 video,.anm-gp-exos.n8 video{width:17vh;height:17vh}
 .anm-gp-exos span{font-family:var(--titre);font-size:3.2vh}
 .anm-gp-prog .anm-sur{font-size:2.8vh}.anm-gp-prog .anm-titre{font-size:5.5vh}.anm-gp-prog .anm-sous{font-size:2.8vh;margin-top:1.2vh}
 .anm-gp-prog .anm-gp-exos{margin-top:2.4vh}.anm-gp-exos.n5{grid-template-columns:repeat(5,1fr)}
-.anm-gp-exos.n6 img,.anm-gp-exos.n7 img,.anm-gp-exos.n8 img{width:14vh!important;height:14vh!important}.anm-gp-exos.n6 span,.anm-gp-exos.n7 span,.anm-gp-exos.n8 span{font-size:2.6vh}
+.anm-gp-exos.n6 img,.anm-gp-exos.n7 img,.anm-gp-exos.n8 img,.anm-gp-exos.n6 video,.anm-gp-exos.n7 video,.anm-gp-exos.n8 video{width:14vh!important;height:14vh!important}.anm-gp-exos.n6 span,.anm-gp-exos.n7 span,.anm-gp-exos.n8 span{font-size:2.6vh}
 .anm-gp-prog .anm-gp-txt{font-size:3.2vh;margin-top:2.4vh}
 .anm-gp-txt{margin:3vh auto 0;max-width:140vh;font-size:3.8vh;line-height:1.35;color:var(--text)}
 .pbtn.gp-wa{background:#25d366;color:#fff;border-color:#25d366}
@@ -1506,7 +1507,7 @@ div.anm-veille:not(#tvAnim){display:flex;flex-direction:column;align-items:cente
 .anm-reg .anm-l{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;margin:8px 0;font-size:15px;text-align:left}.anm-reg .anm-l input[type=checkbox]{width:18px;height:18px;flex:none;margin:0}.anm-reg .anm-l select{margin-left:auto;width:auto;min-width:110px}
 .anm-liste{margin-top:10px;border-top:1px solid var(--border);padding-top:6px}.anm-lg{display:flex;align-items:center;gap:8px}.anm-lg .anm-l{flex:1}
 .anm-note{font-size:12px;color:var(--muted);margin:10px 0 0}
-@media (orientation:portrait){.anm-gp-exos{grid-template-columns:repeat(2,1fr)}.anm-gp-exos img,.anm-gp-exos.n5 img,.anm-gp-exos.n6 img,.anm-gp-exos.n7 img,.anm-gp-exos.n8 img{width:12vh;height:12vh}.anm-gp-exos span{font-size:2vh}.anm-gp-txt{font-size:2.4vh}.anm-gp{flex-direction:column;text-align:center}.anm-gp-sgt{height:24vh}.anm-gp-j{font-size:5vh;white-space:normal}.anm-gp-h{font-size:10vh}.anm-cd.petit{justify-content:center}.anm-cd.petit b{font-size:5vh}.anm-cd{gap:2vw}.anm-cd div{min-width:0;flex:1;padding:1.4vh 1vw}.anm-cd b{font-size:6vh}.anm-cd small{font-size:1.4vh}.anm-sv{font-size:4.2vh}.anm-sv-ic{font-size:9vh}.anm-tl{grid-template-columns:5vh 5vh 1fr 12vh;gap:2vw}.anm-tl .b{display:none}.anm-tl .n,.anm-tl:first-child .n{font-size:3vh}.anm-tl b,.anm-tl:first-child b{font-size:3vh}.anm-tl .avatar-mini{width:5vh!important;height:5vh!important}.anm-corps{align-items:flex-start;overflow-y:auto;padding:9vh 4vw 4vh}.anm-coin{font-size:1.8vh}.anm-titre{font-size:5vh}.anm-sur{font-size:2.4vh}.anm-aide,.anm-obj{font-size:2.4vh}.anm-obj small{font-size:2.2vh}.anm-chrono b{font-size:12vh}.anm-chrono small{font-size:2.4vh}.anm-ex{grid-template-columns:1fr;text-align:center}.anm-ex-img{max-height:34vh;width:auto;margin:0 auto}.anm-cit{font-size:6vh}.anm-geant b{font-size:16vh}.anm-titre.geant{font-size:9vh}.anm-pod{gap:2vw}.anm-av .avatar-mini{width:11vh!important;height:11vh!important}}
+@media (orientation:portrait){.anm-gp-exos{grid-template-columns:repeat(2,1fr)}.anm-gp-exos img,.anm-gp-exos.n5 img,.anm-gp-exos.n6 img,.anm-gp-exos.n7 img,.anm-gp-exos.n8 img,.anm-gp-exos video{width:12vh;height:12vh}.anm-gp-exos span{font-size:2vh}.anm-gp-txt{font-size:2.4vh}.anm-gp{flex-direction:column;text-align:center}.anm-gp-sgt{height:24vh}.anm-gp-j{font-size:5vh;white-space:normal}.anm-gp-h{font-size:10vh}.anm-cd.petit{justify-content:center}.anm-cd.petit b{font-size:5vh}.anm-cd{gap:2vw}.anm-cd div{min-width:0;flex:1;padding:1.4vh 1vw}.anm-cd b{font-size:6vh}.anm-cd small{font-size:1.4vh}.anm-sv{font-size:4.2vh}.anm-sv-ic{font-size:9vh}.anm-tl{grid-template-columns:5vh 5vh 1fr 12vh;gap:2vw}.anm-tl .b{display:none}.anm-tl .n,.anm-tl:first-child .n{font-size:3vh}.anm-tl b,.anm-tl:first-child b{font-size:3vh}.anm-tl .avatar-mini{width:5vh!important;height:5vh!important}.anm-corps{align-items:flex-start;overflow-y:auto;padding:9vh 4vw 4vh}.anm-coin{font-size:1.8vh}.anm-titre{font-size:5vh}.anm-sur{font-size:2.4vh}.anm-aide,.anm-obj{font-size:2.4vh}.anm-obj small{font-size:2.2vh}.anm-chrono b{font-size:12vh}.anm-chrono small{font-size:2.4vh}.anm-ex{grid-template-columns:1fr;text-align:center}.anm-ex-img{max-height:34vh;width:auto;margin:0 auto}.anm-cit{font-size:6vh}.anm-geant b{font-size:16vh}.anm-titre.geant{font-size:9vh}.anm-pod{gap:2vw}.anm-av .avatar-mini{width:11vh!important;height:11vh!important}}
 @media (prefers-reduced-motion:reduce){#tvAnim *{animation:none!important}}
 body.tv-on.tv-souris-cachee,body.tv-on.tv-souris-cachee *{cursor:none!important}
 .cer{width:min(92vw,170vh);text-align:center;color:var(--text)}
@@ -4419,7 +4420,7 @@ function animHtmlGarde(){
     +'<div class="anm-sous">Tout le monde est attendu. On y va ensemble ! 💪</div></div></div></div>';
   if(prog)h+='<div class="anm-ph anm-gp-prog" data-ph="1"><div class="anm-sur">📋 Au programme · '+dfsEsc(gardeJourTxt(g))+(g.heure?' à '+dfsEsc(gardeHeureTxt(g)):'')+'</div>'
     +(g.seance&&g.seance.titre?'<h1 class="anm-titre">'+dfsEsc(g.seance.titre)+'</h1>'+(g.seance.detail?'<div class="anm-sous">'+dfsEsc(g.seance.detail)+'</div>':''):'')
-    +(g.exos&&g.exos.length?'<div class="anm-gp-exos n'+Math.min(g.exos.length,8)+'">'+g.exos.map(function(e,i){return '<div style="animation-delay:'+(.2+i*.15).toFixed(2)+'s"><img '+exoSrc(e.img)+' alt=""><span>'+dfsEsc(e.nom)+'</span></div>'}).join("")+'</div>':'')
+    +(g.exos&&g.exos.length?'<div class="anm-gp-exos n'+Math.min(g.exos.length,8)+'">'+g.exos.map(function(e,i){return '<div style="animation-delay:'+(.2+i*.15).toFixed(2)+'s">'+exoMedia(e.img,'alt=""')+'<span>'+dfsEsc(e.nom)+'</span></div>'}).join("")+'</div>':'')
     +(g.note?'<div class="anm-gp-txt">'+dfsEsc(g.note).replace(/\n/g,"<br>")+'</div>':'')+'</div>';
   return {fond:"braises",html:h,phases:prog?2:1,rebours:true};
 }
@@ -6638,7 +6639,7 @@ function gardePartager(){
 function gardeProgrammeHtml(g){
   if(!gardeAContenu(g))return "";
   return '<div class="gp-prog">'+(g.seance&&g.seance.titre?'<div class="gp-mod">📋 <b>'+dfsEsc(g.seance.titre)+'</b>'+(g.seance.detail?' <small>'+dfsEsc(g.seance.detail)+'</small>':'')+'</div>':'')
-    +(g.exos&&g.exos.length?'<div class="gp-exos">'+g.exos.map(function(e){return '<span><img '+exoSrc(e.img)+' alt="" loading="lazy">'+dfsEsc(e.nom)+'</span>'}).join("")+'</div>':'')
+    +(g.exos&&g.exos.length?'<div class="gp-exos">'+g.exos.map(function(e){return '<span>'+exoMedia(e.img,'alt="" loading="lazy"')+''+dfsEsc(e.nom)+'</span>'}).join("")+'</div>':'')
     +(g.note?'<div class="gp-txt">'+dfsEsc(g.note).replace(/\n/g,"<br>")+'</div>':'')+'</div>';
 }
 function gardeProchaineHtml(){
@@ -6659,7 +6660,7 @@ function gardeProchaineHtml(){
       +groupes.map(function(gr){return '<optgroup label="'+escAttr(gr)+'">'+mods.filter(function(m){return m.groupe===gr}).map(function(m){return '<option value="'+escAttr(m.id)+'"'+(v.seance&&v.seance.id===m.id?' selected':'')+'>'+dfsEsc(m.titre)+'</option>'}).join("")+'</optgroup>'}).join("")+'</select></div>'
     +'<details class="gp-bloc"'+((v.exos||[]).length?' open':'')+'><summary class="gp-t">🏋️ Exercices à cocher <small id="gpNb">'+((v.exos||[]).length?(v.exos.length+' choisi'+(v.exos.length>1?'s':'')):'(facultatif)')+'</small></summary>'
       +zones.map(function(z){return '<div class="gp-zone">'+dfsEsc(z)+'</div><div class="gp-grille">'+banque.filter(function(e){return e.zone===z}).map(function(e){
-        return '<label class="gp-ex"><input type="checkbox" data-img="'+escAttr(e.img)+'" data-nom="'+escAttr(e.nom)+'"'+(sel[e.img]?' checked':'')+' onchange="gardeCompterExos()"><img '+exoSrc(e.img)+' alt="" loading="lazy"><span>'+dfsEsc(e.nom)+'</span></label>'}).join("")+'</div>'}).join("")+'</details>'
+        return '<label class="gp-ex"><input type="checkbox" data-img="'+escAttr(e.img)+'" data-nom="'+escAttr(e.nom)+'"'+(sel[e.img]?' checked':'')+' onchange="gardeCompterExos()">'+exoMedia(e.img,'alt="" loading="lazy"')+'<span>'+dfsEsc(e.nom)+'</span></label>'}).join("")+'</div>'}).join("")+'</details>'
     +'<div class="gp-bloc"><div class="gp-t">📝 Texte libre <small>(facultatif, affiché tel quel)</small></div><textarea id="gpNote" maxlength="400" rows="3" placeholder="Ex. : échauffement 10 min au rameur, puis 3 tours du circuit, on finit par des étirements.">'+dfsEsc(v.note||"")+'</textarea></div>'
     +'<div class="prow" style="flex-wrap:wrap;gap:8px"><button class="pbtn pri" onclick="sauverGardeProchaine()">Enregistrer</button>'
     +(g?'<button class="pbtn gp-wa" onclick="gardePartager()">📲 Partager sur WhatsApp</button><button class="pbtn" onclick="effacerGardeProchaine()">Effacer</button>':'')+'</div></div>';
@@ -8223,8 +8224,42 @@ var ANIM_EXOS={
  leg_curl:DF_GIF+"2022/02/leg-curl-debout-machine.gif",
  leg_curl_swiss_ball:DF_GIF+"2000/12/leg-curl-ballon-gym.gif",
  crunch_swiss_ball:DF_GIF+"2000/07/crunch-swiss-ball-exercice-musculation.gif",
- rotations_med_ball:DF_GIF+"2022/04/rotations-russes-obliques.gif"
+ rotations_med_ball:DF_GIF+"2022/04/rotations-russes-obliques.gif",
+ front_squat:DF_GIF+"2021/11/squat-barre-devant-front.gif",
+ developpe_couche:DF_GIF+"2019/08/developpe-couche.gif",
+ tirage_horizontal:DF_GIF+"2022/01/traction-australienne-rowing-poids-du-corps.gif",
+ australian_pullups:DF_GIF+"2022/01/traction-australienne-rowing-poids-du-corps.gif",
+ hip_thrust:DF_GIF+"2021/12/hips-thrust.gif",
+ extension_lombaire:DF_GIF+"2021/08/extension-lombaire-au-banc-45.gif",
+ mollets_debout:DF_GIF+"2021/10/extension-mollets-barre-debout.gif",
+ pompes:DF_GIF+"2020/10/pompe-musculation.gif",
+ dips:DF_GIF+"2000/01/dips-pectoraux.gif",
+ squat_jumps:DF_GIF+"2022/04/squat-saute-exercice-musculation-jambes.gif",
+ burpees:DF_GIF+"2019/08/burpee-muscle-sollicites.gif",
+ kettlebell_swings:DF_GIF+"2021/12/kettlebell-swing.gif",
+ chaise_isometrique:DF_GIF+"2021/12/squat-statique-contre-mur-exercice-chaise.gif",
+ tirage_vertical:DF_GIF+"2025/11/tirage-alterne-vertical-elastique.gif",
+ bird_dog:DF_GIF+"2022/04/bird-dog.gif",
+ good_morning:DF_GIF+"2022/01/good-morning-exercice.gif",
+ mountain_climbers:DF_GIF+"2000/06/mountain-climber-exercice-musculation.gif",
+ superman:DF_GIF+"2022/02/superman.gif",
+ planche:DF_GIF+"2022/05/planche-abdos.gif"
 };
+// Vidéos du Sergent-Chef (-h) et de la Sergente-Chef (-f) : img/garde/<nom>-h.mp4 / -f.mp4
+var SERGENT_VID={pompes:"pompes",mountain_climbers:"mountain_climbers",burpees:"burpee",superman:"superman",planche:"gainage",
+ chaise_isometrique:"chaise",fente_arriere:"fentes",presse_pectorale:"presse_pectorale"};
+// Qui montre les exercices : "doc" (Docteur Fitness, par défaut), "h" (Sergent-Chef) ou "f" (Sergente-Chef), réglé sur chaque appareil
+var ANIM_COACHS=[["doc","🩺 Docteur"],["h","👨‍🚒 Sergent-Chef"],["f","👩‍🚒 Sergente-Chef"]];
+function animCoach(){try{var c=localStorage.getItem("icp_anim_coach");if(c==="h"||c==="f")return c}catch(e){}return "doc"}
+function animCoachChoisir(c){try{localStorage.setItem("icp_anim_coach",c)}catch(e){}try{renderSeance()}catch(e){}}
+function animCoachHtml(){var a=animCoach();
+  return '<div class="anim-coach"><span>Animations :</span>'+ANIM_COACHS.map(function(x){return '<button type="button" class="'+(a===x[0]?'on':'')+'" onclick="animCoachChoisir(\''+x[0]+'\')">'+x[1]+'</button>'}).join("")
+    +(a!=="doc"?'<small>Sergent-Chef et Sergente-Chef : pompes, gainage, chaise, fentes, superman, mountain climbers, burpees, presse pectorale. Les autres gardent le Docteur.</small>':'')+'</div>'}
+// L'animation d'un exercice selon le choix : vidéo du Sergent/de la Sergente si elle existe, sinon le GIF du Docteur, sinon la fiche
+function exoMedia(k,attrs){var c=animCoach(),v=SERGENT_VID[k],f=gardeImg(k);attrs=attrs||"";
+  if(c!=="doc"&&v)return '<video src="img/garde/'+v+'-'+c+'.mp4" poster="'+escAttr(f)+'" autoplay muted loop playsinline '+attrs+'></video>';
+  return '<img '+exoSrc(k)+' '+attrs+'>'}
+// Choix de l'animation (Docteur, Sergent-Chef, Sergente-Chef)
 // ===== FICHE DE SEANCE — nouveau rendu (pictogrammes uniformises, photos perso Cross Training) =====
 // Banque d'ateliers pour les seances de type "Circuit" : 6 zones du corps, chacune avec 1 a 3 options
 // (variete via le bouton "Autre proposition"). Photos issues du dossier Drive "Cross Training-photos exercices".
@@ -10607,8 +10642,9 @@ function renderSeance(){
     zonesTirees=zonesCircuit.map(function(z,i){return {muscle:z.muscle,options:z.options,ex:getExerciceZone(z,i)}});
     html+='<tr><td style="vertical-align:top"><b>Corps de séance</b></td><td>'
       +'<div style="color:var(--muted);font-size:12px;margin-bottom:8px">'+format+' — '+s.consigne+' <span style="opacity:.8">(chaque atelier peut être choisi manuellement ci-dessous, ou laissé en tirage aléatoire)</span></div>'
+      +animCoachHtml()
       +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">'
-      +zonesTirees.map(function(z,i){return '<div class="ex-photo-wrap" style="text-align:center;animation-delay:'+(i*0.06)+'s"><img loading="lazy" '+exoSrc(z.ex.img)+' style="width:100%;display:block;margin-bottom:4px">'+(ANIM_EXOS[z.ex.img]?'<div style="color:var(--muted);font-size:10px;margin:-2px 0 4px">Animation : Docteur Fitness</div>':'')+'<b style="font-size:12px">'+z.ex.nom+'</b><div style="color:var(--muted);font-size:11px">'+z.muscle+'</div>'+zoneSelectHtml(z)+'</div>'}).join("")
+      +zonesTirees.map(function(z,i){return '<div class="ex-photo-wrap" style="text-align:center;animation-delay:'+(i*0.06)+'s">'+exoMedia(z.ex.img,'loading="lazy" style="width:100%;display:block;margin-bottom:4px"')+(ANIM_EXOS[z.ex.img]&&!(animCoach()!=="doc"&&SERGENT_VID[z.ex.img])?'<div style="color:var(--muted);font-size:10px;margin:-2px 0 4px">Animation : Docteur Fitness</div>':'')+'<b style="font-size:12px">'+z.ex.nom+'</b><div style="color:var(--muted);font-size:11px">'+z.muscle+'</div>'+zoneSelectHtml(z)+'</div>'}).join("")
       +'</div></td></tr>';
   }else{
     var rm=parseFloat(document.getElementById("seanceRm").value);
