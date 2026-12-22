@@ -8203,17 +8203,17 @@ var gardeRegles=[
 // Photos des exercices : fichiers separes (img/seance/<cle>.jpg) charges a la demande,
 // au lieu de 1,4 Mo de base64 dans la page.
 var IMG_SEANCE={};
-["front_squat", "developpe_couche", "tirage_horizontal", "hip_thrust", "extension_lombaire", "mollets_debout", "pompes", "dips", "australian_pullups", "squat_jumps", "burpees", "kettlebell_swings", "etir_quadriceps", "etir_pectoraux", "etir_dos", "etir_fessiers", "etir_mollets", "etir_lombaires", "chaise_isometrique", "fente_arriere", "tirage_vertical", "bird_dog", "good_morning", "mountain_climbers", "releve_jambes", "superman", "planche"].forEach(function(k){IMG_SEANCE[k]="img/seance/"+k+".jpg";});
+["front_squat", "developpe_couche", "tirage_horizontal", "hip_thrust", "extension_lombaire", "mollets_debout", "pompes", "dips", "australian_pullups", "squat_jumps", "burpees", "kettlebell_swings", "etir_quadriceps", "etir_pectoraux", "etir_dos", "etir_fessiers", "etir_mollets", "etir_lombaires", "chaise_isometrique", "fente_arriere", "tirage_vertical", "bird_dog", "good_morning", "mountain_climbers", "releve_jambes", "superman", "planche", "presse_pectorale", "butterfly", "pompes_sangles", "tirage_poulie_haute", "rowing_poulie_basse", "rowing_sangles", "leg_extension", "montees_step", "leg_curl", "leg_curl_swiss_ball", "med_ball_slam", "crunch_swiss_ball", "rotations_med_ball"].forEach(function(k){IMG_SEANCE[k]="img/seance/"+k+".jpg";});
 
 // ===== FICHE DE SEANCE — nouveau rendu (pictogrammes uniformises, photos perso Cross Training) =====
 // Banque d'ateliers pour les seances de type "Circuit" : 6 zones du corps, chacune avec 1 a 3 options
 // (variete via le bouton "Autre proposition"). Photos issues du dossier Drive "Cross Training-photos exercices".
 var zonesCircuit=[
- {muscle:"Quadriceps",options:[{nom:"Front Squat",img:"front_squat"},{nom:"Squat Jumps",img:"squat_jumps"},{nom:"Chaise isometrique",img:"chaise_isometrique"},{nom:"Fente arriere",img:"fente_arriere"}]},
- {muscle:"Pectoraux",options:[{nom:"Developpe couche",img:"developpe_couche"},{nom:"Pompes",img:"pompes"},{nom:"Dips",img:"dips"}]},
- {muscle:"Dos",options:[{nom:"Tirage horizontal",img:"tirage_horizontal"},{nom:"Tractions australiennes",img:"australian_pullups"},{nom:"Tirage vertical elastique",img:"tirage_vertical"}]},
- {muscle:"Fessiers",options:[{nom:"Hip Thrust",img:"hip_thrust"},{nom:"Kettlebell swings",img:"kettlebell_swings"},{nom:"Burpees",img:"burpees"},{nom:"Mountain climbers",img:"mountain_climbers"}]},
- {muscle:"Gainage / lombaires",options:[{nom:"Extension lombaire",img:"extension_lombaire"},{nom:"Planche",img:"planche"},{nom:"Superman",img:"superman"},{nom:"Bird dog",img:"bird_dog"},{nom:"Releve de jambes",img:"releve_jambes"},{nom:"Good morning",img:"good_morning"}]},
+ {muscle:"Quadriceps",options:[{nom:"Front Squat",img:"front_squat"},{nom:"Squat Jumps",img:"squat_jumps"},{nom:"Chaise isometrique",img:"chaise_isometrique"},{nom:"Fente arriere",img:"fente_arriere"},{nom:"Leg extension (Kettler)",img:"leg_extension"},{nom:"Montees sur step",img:"montees_step"}]},
+ {muscle:"Pectoraux",options:[{nom:"Developpe couche",img:"developpe_couche"},{nom:"Pompes",img:"pompes"},{nom:"Dips",img:"dips"},{nom:"Presse pectorale (Kettler)",img:"presse_pectorale"},{nom:"Butterfly (Kettler)",img:"butterfly"},{nom:"Pompes aux sangles",img:"pompes_sangles"}]},
+ {muscle:"Dos",options:[{nom:"Tirage horizontal",img:"tirage_horizontal"},{nom:"Tractions australiennes",img:"australian_pullups"},{nom:"Tirage vertical elastique",img:"tirage_vertical"},{nom:"Tirage poulie haute (Kettler)",img:"tirage_poulie_haute"},{nom:"Rowing poulie basse (Kettler)",img:"rowing_poulie_basse"},{nom:"Rowing aux sangles",img:"rowing_sangles"}]},
+ {muscle:"Fessiers",options:[{nom:"Hip Thrust",img:"hip_thrust"},{nom:"Kettlebell swings",img:"kettlebell_swings"},{nom:"Burpees",img:"burpees"},{nom:"Mountain climbers",img:"mountain_climbers"},{nom:"Leg curl (Kettler)",img:"leg_curl"},{nom:"Leg curl au swiss ball",img:"leg_curl_swiss_ball"},{nom:"Med ball slam",img:"med_ball_slam"}]},
+ {muscle:"Gainage / lombaires",options:[{nom:"Extension lombaire",img:"extension_lombaire"},{nom:"Planche",img:"planche"},{nom:"Superman",img:"superman"},{nom:"Bird dog",img:"bird_dog"},{nom:"Releve de jambes",img:"releve_jambes"},{nom:"Good morning",img:"good_morning"},{nom:"Crunch au swiss ball",img:"crunch_swiss_ball"},{nom:"Rotations med ball",img:"rotations_med_ball"}]},
  {muscle:"Mollets",options:[{nom:"Mollets debout",img:"mollets_debout"}]}
 ];
 // Etirements de retour au calme, un par zone ci-dessus (memes photos perso)
@@ -8254,13 +8254,13 @@ var MOUVEMENT_IMG={
  "Dips":"dips"
 };
 // Materiel indicatif par type de seance (a ajuster librement selon la caserne)
-var MATERIEL_CIRCUIT=["Un banc ou banc a lombaires","Une barre + disques (developpe couche, front squat)","Une paire d'halteres moyens","Un rack ou une barre de tirage","Un step ou surelevation pour les mollets","Tapis de sol"];
+var MATERIEL_CIRCUIT=["La multi-station Kettler (presse pectorale, butterfly, poulies haute et basse, leg extension / leg curl)","Les sangles de suspension","Swiss ball et med balls","Les steps","Un banc ou banc a lombaires","Une barre + disques (developpe couche, front squat)","Une paire d'halteres moyens","Un rack ou une barre de tirage","Un step ou surelevation pour les mollets","Tapis de sol"];
 var MATERIEL_MUSCU=["Une barre + disques","Un rack de squat / developpe","Tapis de sol"];
-var MATERIEL_CARDIO=["Selon le format choisi : tapis de course, velo, rameur, ou terrain exterieur"];
+var MATERIEL_CARDIO=["Selon le format choisi : rameur, SkiErg, Assault Bike, velo de biking ou d'appartement, tapis de course, ou terrain exterieur"];
 function getMateriel(type,s){if(type==="cardio")return MATERIEL_CARDIO;return isCircuit(s)?MATERIEL_CIRCUIT:MATERIEL_MUSCU;}
 // Petites icones devant chaque ligne de materiel (idee visuelle) — simple correspondance par mot-cle,
 // premiere correspondance trouvee dans le libelle ; sinon puce neutre.
-var ICONES_MATERIEL=[["banc","🪑"],["barre","🏋️"],["haltere","🏋️"],["rack","🗄️"],["tirage","🪢"],["step","🧱"],["surelevation","🧱"],["tapis de course","🏃"],["velo","🚴"],["rameur","🚣"],["tapis","🧘"],["terrain","🌳"]];
+var ICONES_MATERIEL=[["kettler","🏋️"],["sangles","🪢"],["swiss","⚽"],["steps","🧱"],["banc","🪑"],["barre","🏋️"],["haltere","🏋️"],["rack","🗄️"],["tirage","🪢"],["step","🧱"],["surelevation","🧱"],["tapis de course","🏃"],["velo","🚴"],["rameur","🚣"],["tapis","🧘"],["terrain","🌳"]];
 function iconeMateriel(txt){
   var low=txt.toLowerCase();
   for(var i=0;i<ICONES_MATERIEL.length;i++){if(low.indexOf(ICONES_MATERIEL[i][0])!==-1)return ICONES_MATERIEL[i][1];}
