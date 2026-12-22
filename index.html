@@ -4419,7 +4419,7 @@ function animHtmlGarde(){
     +'<div class="anm-sous">Tout le monde est attendu. On y va ensemble ! 💪</div></div></div></div>';
   if(prog)h+='<div class="anm-ph anm-gp-prog" data-ph="1"><div class="anm-sur">📋 Au programme · '+dfsEsc(gardeJourTxt(g))+(g.heure?' à '+dfsEsc(gardeHeureTxt(g)):'')+'</div>'
     +(g.seance&&g.seance.titre?'<h1 class="anm-titre">'+dfsEsc(g.seance.titre)+'</h1>'+(g.seance.detail?'<div class="anm-sous">'+dfsEsc(g.seance.detail)+'</div>':''):'')
-    +(g.exos&&g.exos.length?'<div class="anm-gp-exos n'+Math.min(g.exos.length,8)+'">'+g.exos.map(function(e,i){return '<div style="animation-delay:'+(.2+i*.15).toFixed(2)+'s"><img src="'+escAttr(gardeImg(e.img))+'" alt=""><span>'+dfsEsc(e.nom)+'</span></div>'}).join("")+'</div>':'')
+    +(g.exos&&g.exos.length?'<div class="anm-gp-exos n'+Math.min(g.exos.length,8)+'">'+g.exos.map(function(e,i){return '<div style="animation-delay:'+(.2+i*.15).toFixed(2)+'s"><img '+exoSrc(e.img)+' alt=""><span>'+dfsEsc(e.nom)+'</span></div>'}).join("")+'</div>':'')
     +(g.note?'<div class="anm-gp-txt">'+dfsEsc(g.note).replace(/\n/g,"<br>")+'</div>':'')+'</div>';
   return {fond:"braises",html:h,phases:prog?2:1,rebours:true};
 }
@@ -6615,6 +6615,10 @@ function gardeModelisations(){
 }
 function gardeExosBanque(){var L=[];(typeof zonesCircuit!=="undefined"?zonesCircuit:[]).forEach(function(z){z.options.forEach(function(o){L.push({nom:o.nom,img:o.img,zone:z.muscle})})});return L}
 function gardeImg(k){return (typeof IMG_SEANCE!=="undefined"&&IMG_SEANCE[k])||"img/seance/"+k+".jpg"}
+// Animation du mouvement (GIF de Docteur Fitness, utilisé avec l'accord de Chris) quand elle existe ;
+// si elle ne se charge pas, on revient à la fiche de l'exercice.
+function exoSrc(k){var a=(typeof ANIM_EXOS!=="undefined"&&ANIM_EXOS[k])||"",f=gardeImg(k);
+  return a?'src="'+escAttr(a)+'" data-repli="'+escAttr(f)+'" onerror="this.onerror=null;this.src=this.dataset.repli"':'src="'+escAttr(f)+'"'}
 function gardeAContenu(g){return !!(g&&((g.seance&&g.seance.titre)||(g.exos&&g.exos.length)||g.note))}
 function gardeMessage(g){
   var m="🚒 Séance de garde "+gardeQuand(g)+" : "+gardeJourTxt(g).toLowerCase()+(g.heure?" à "+gardeHeureTxt(g):"")+" au CIS Cruzy-Quarante.";
@@ -6634,7 +6638,7 @@ function gardePartager(){
 function gardeProgrammeHtml(g){
   if(!gardeAContenu(g))return "";
   return '<div class="gp-prog">'+(g.seance&&g.seance.titre?'<div class="gp-mod">📋 <b>'+dfsEsc(g.seance.titre)+'</b>'+(g.seance.detail?' <small>'+dfsEsc(g.seance.detail)+'</small>':'')+'</div>':'')
-    +(g.exos&&g.exos.length?'<div class="gp-exos">'+g.exos.map(function(e){return '<span><img src="'+escAttr(gardeImg(e.img))+'" alt="" loading="lazy">'+dfsEsc(e.nom)+'</span>'}).join("")+'</div>':'')
+    +(g.exos&&g.exos.length?'<div class="gp-exos">'+g.exos.map(function(e){return '<span><img '+exoSrc(e.img)+' alt="" loading="lazy">'+dfsEsc(e.nom)+'</span>'}).join("")+'</div>':'')
     +(g.note?'<div class="gp-txt">'+dfsEsc(g.note).replace(/\n/g,"<br>")+'</div>':'')+'</div>';
 }
 function gardeProchaineHtml(){
@@ -6655,7 +6659,7 @@ function gardeProchaineHtml(){
       +groupes.map(function(gr){return '<optgroup label="'+escAttr(gr)+'">'+mods.filter(function(m){return m.groupe===gr}).map(function(m){return '<option value="'+escAttr(m.id)+'"'+(v.seance&&v.seance.id===m.id?' selected':'')+'>'+dfsEsc(m.titre)+'</option>'}).join("")+'</optgroup>'}).join("")+'</select></div>'
     +'<details class="gp-bloc"'+((v.exos||[]).length?' open':'')+'><summary class="gp-t">🏋️ Exercices à cocher <small id="gpNb">'+((v.exos||[]).length?(v.exos.length+' choisi'+(v.exos.length>1?'s':'')):'(facultatif)')+'</small></summary>'
       +zones.map(function(z){return '<div class="gp-zone">'+dfsEsc(z)+'</div><div class="gp-grille">'+banque.filter(function(e){return e.zone===z}).map(function(e){
-        return '<label class="gp-ex"><input type="checkbox" data-img="'+escAttr(e.img)+'" data-nom="'+escAttr(e.nom)+'"'+(sel[e.img]?' checked':'')+' onchange="gardeCompterExos()"><img src="'+escAttr(gardeImg(e.img))+'" alt="" loading="lazy"><span>'+dfsEsc(e.nom)+'</span></label>'}).join("")+'</div>'}).join("")+'</details>'
+        return '<label class="gp-ex"><input type="checkbox" data-img="'+escAttr(e.img)+'" data-nom="'+escAttr(e.nom)+'"'+(sel[e.img]?' checked':'')+' onchange="gardeCompterExos()"><img '+exoSrc(e.img)+' alt="" loading="lazy"><span>'+dfsEsc(e.nom)+'</span></label>'}).join("")+'</div>'}).join("")+'</details>'
     +'<div class="gp-bloc"><div class="gp-t">📝 Texte libre <small>(facultatif, affiché tel quel)</small></div><textarea id="gpNote" maxlength="400" rows="3" placeholder="Ex. : échauffement 10 min au rameur, puis 3 tours du circuit, on finit par des étirements.">'+dfsEsc(v.note||"")+'</textarea></div>'
     +'<div class="prow" style="flex-wrap:wrap;gap:8px"><button class="pbtn pri" onclick="sauverGardeProchaine()">Enregistrer</button>'
     +(g?'<button class="pbtn gp-wa" onclick="gardePartager()">📲 Partager sur WhatsApp</button><button class="pbtn" onclick="effacerGardeProchaine()">Effacer</button>':'')+'</div></div>';
@@ -8205,6 +8209,22 @@ var gardeRegles=[
 var IMG_SEANCE={};
 ["front_squat", "developpe_couche", "tirage_horizontal", "hip_thrust", "extension_lombaire", "mollets_debout", "pompes", "dips", "australian_pullups", "squat_jumps", "burpees", "kettlebell_swings", "etir_quadriceps", "etir_pectoraux", "etir_dos", "etir_fessiers", "etir_mollets", "etir_lombaires", "chaise_isometrique", "fente_arriere", "tirage_vertical", "bird_dog", "good_morning", "mountain_climbers", "releve_jambes", "superman", "planche", "presse_pectorale", "butterfly", "pompes_sangles", "tirage_poulie_haute", "rowing_poulie_basse", "rowing_sangles", "leg_extension", "montees_step", "leg_curl", "leg_curl_swiss_ball", "med_ball_slam", "crunch_swiss_ball", "rotations_med_ball"].forEach(function(k){IMG_SEANCE[k]="img/seance/"+k+".jpg";});
 
+// Animations des exercices faits avec le matériel de la salle : GIF hébergés par docteur-fitness.com
+var DF_GIF="https://www.docteur-fitness.com/wp-content/uploads/";
+var ANIM_EXOS={
+ presse_pectorale:DF_GIF+"2022/11/developpe-machine-assis-pectoraux.gif",
+ butterfly:DF_GIF+"2000/06/pec-deck-butterfly-exercice-musculation.gif",
+ pompes_sangles:DF_GIF+"2023/08/pompes-inclinees-avec-sangles-de-suspension.gif",
+ tirage_poulie_haute:DF_GIF+"2021/11/tirage-vertical-poitrine.gif",
+ rowing_poulie_basse:DF_GIF+"2026/12/rowing-assis-a-la-poulie-avec-dossier.gif.gif",
+ rowing_sangles:DF_GIF+"2022/10/rowing-avec-sangles-de-suspension.gif",
+ leg_extension:DF_GIF+"2000/06/leg-extension-exercice-musculation.gif",
+ montees_step:DF_GIF+"2026/12/montee-sur-step-au-poids-du-corps.gif",
+ leg_curl:DF_GIF+"2022/02/leg-curl-debout-machine.gif",
+ leg_curl_swiss_ball:DF_GIF+"2000/12/leg-curl-ballon-gym.gif",
+ crunch_swiss_ball:DF_GIF+"2000/07/crunch-swiss-ball-exercice-musculation.gif",
+ rotations_med_ball:DF_GIF+"2022/04/rotations-russes-obliques.gif"
+};
 // ===== FICHE DE SEANCE — nouveau rendu (pictogrammes uniformises, photos perso Cross Training) =====
 // Banque d'ateliers pour les seances de type "Circuit" : 6 zones du corps, chacune avec 1 a 3 options
 // (variete via le bouton "Autre proposition"). Photos issues du dossier Drive "Cross Training-photos exercices".
@@ -10588,7 +10608,7 @@ function renderSeance(){
     html+='<tr><td style="vertical-align:top"><b>Corps de séance</b></td><td>'
       +'<div style="color:var(--muted);font-size:12px;margin-bottom:8px">'+format+' — '+s.consigne+' <span style="opacity:.8">(chaque atelier peut être choisi manuellement ci-dessous, ou laissé en tirage aléatoire)</span></div>'
       +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">'
-      +zonesTirees.map(function(z,i){return '<div class="ex-photo-wrap" style="text-align:center;animation-delay:'+(i*0.06)+'s"><img loading="lazy" src="'+IMG_SEANCE[z.ex.img]+'" style="width:100%;display:block;margin-bottom:4px"><b style="font-size:12px">'+z.ex.nom+'</b><div style="color:var(--muted);font-size:11px">'+z.muscle+'</div>'+zoneSelectHtml(z)+'</div>'}).join("")
+      +zonesTirees.map(function(z,i){return '<div class="ex-photo-wrap" style="text-align:center;animation-delay:'+(i*0.06)+'s"><img loading="lazy" '+exoSrc(z.ex.img)+' style="width:100%;display:block;margin-bottom:4px">'+(ANIM_EXOS[z.ex.img]?'<div style="color:var(--muted);font-size:10px;margin:-2px 0 4px">Animation : Docteur Fitness</div>':'')+'<b style="font-size:12px">'+z.ex.nom+'</b><div style="color:var(--muted);font-size:11px">'+z.muscle+'</div>'+zoneSelectHtml(z)+'</div>'}).join("")
       +'</div></td></tr>';
   }else{
     var rm=parseFloat(document.getElementById("seanceRm").value);
