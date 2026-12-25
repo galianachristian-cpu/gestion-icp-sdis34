@@ -1351,6 +1351,18 @@ textarea{width:100%;min-height:200px;background:var(--bg);border:1px solid var(-
 .idb-b{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.idb-b .pbtn{padding:6px 10px;font-size:12.5px}
 .ev-camp{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:99px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.45);font-weight:700;font-size:14px}
 #modeTV .ev-camp{font-size:2.4vh;padding:.6vh 1.2vw}
+/* Proposer et voter les défis */
+.pv-l{margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface2)}
+.pv-l.nv{border-color:rgba(251,191,36,.6)}.pv-l.moi{border-color:#22c55e}.pv-l.gagne{border-color:#fbbf24;background:rgba(251,191,36,.1)}
+.pv-t{display:flex;gap:10px;align-items:flex-start}.pv-t>i{font-style:normal;font-size:24px;flex:none}.pv-t>div{min-width:0;overflow-wrap:anywhere}
+.pv-t b{display:block;font-size:16px}.pv-t span{display:block;font-size:14px;margin-top:2px}.pv-t small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.pv-q{margin:8px 0 0;font-size:14px;font-style:italic;overflow-wrap:anywhere}
+.pv-score{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;white-space:nowrap}
+.pv-jauge{flex:1;height:10px;border-radius:99px;background:var(--border);overflow:hidden}.pv-jauge i{display:block;height:100%;border-radius:99px;background:#ea580c}
+.pv-noms{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pv-noms span{font-size:13px;padding:3px 9px;border-radius:99px;border:1px solid var(--border)}
+#tab-defis .pv-v{width:100%;margin-top:10px}#tab-defis .pv-v.on{border-color:#22c55e;color:#22c55e;opacity:1}
+.pv label.ss,#dfsContent label.ss{display:block}
+.pv-alerte{display:flex;gap:10px;align-items:center;width:100%;margin-bottom:12px;padding:12px 14px;border-radius:14px;border:1px solid #ea580c;background:rgba(234,88,12,.12);color:var(--text);font:inherit;font-size:15px;text-align:left;cursor:pointer}
 /* Qui est à la salle ? */
 .sal-bloc{flex-wrap:wrap}.sal-bloc .sal-l{flex:1 1 190px;min-width:0}
 .sal-btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
@@ -3899,7 +3911,8 @@ function renderTV(){
     +(estEverest(d)&&!avenir?'<div><span class="ev-camp">'+everestCampTxt(noelPct(d,S))+'</span></div>':'')
     +(d.par_garde&&!avenir?'<div class="tv-gardes">'+gardesLigneHtml(d)+'</div>':'')
     +(hu?'<div class="tv-humour"><img src="img/mascotte/'+(function(){var x=humeurSergent();return x==="buste"?"sergent-chef-buste":"sergent-"+x})()+'.webp" alt="">« '+dfsEsc(phraseDuJour(hu[etat],d.id))+' »</div>':'')
-    +(d.recompense?'<div class="tv-reco">🎁 À la clé : '+dfsEsc(d.recompense)+'</div>':'')+'</div>';
+    +(d.recompense?'<div class="tv-reco">🎁 À la clé : '+dfsEsc(d.recompense)+'</div>':'')
+    +(propAuteurDuDefi(d)?'<div class="tv-reco">💡 Proposé par '+dfsEsc(propAuteurDuDefi(d))+', choisi par le centre</div>':'')+'</div>';
   // podium au total depuis le départ du défi (le plus de km, reps…), jours d'entraînement en petit
   var jrs={};S.contribs.forEach(function(x){(jrs[x.pompier_id]=jrs[x.pompier_id]||{})[x.date]=1});
   var pod=avenir?[]:S.classement.filter(function(c){return EXCLUS_TITRES.indexOf(c.pid)===-1}).slice(0,3).map(function(c){return {pid:c.pid,v:c.v,jours:Object.keys(jrs[c.pid]||{}).length}});
@@ -5023,6 +5036,7 @@ function renderAccueilPerso(tab){
   try{if(isAdmin&&new Date().getDate()<=7&&dfsCharge){var BM=bilanMoisPrecedent();cases.push('<button class="acc-case" onclick="bilanMoisImage('+BM.y+','+BM.m+')"><i class="em">📣</i><span><small>À partager sur WhatsApp</small><b>Bilan de '+nomMoisDe(BM.y,BM.m)+' prêt</b></span></button>')}}catch(e){}
   try{if(tabAutorise("defis")&&dfsCharge){var bi=binomeInvitCaseHtml();if(bi)cases.unshift(bi)}}catch(e){}
   try{if(tabAutorise("defis"))cases.push(surpriseCaseHtml())}catch(e){}
+  try{if(tabAutorise("defis")&&dfsCharge){var pV=propAccueilHtml();if(pV)cases.unshift(pV)}}catch(e){}
   try{if(isAdmin&&ideesNouvelles())cases.unshift('<button class="acc-case sp-new" onclick="switchTab(\'defis\');setTimeout(function(){var b=document.getElementById(\'boiteIdees\');if(b)b.scrollIntoView({behavior:\'smooth\'})},400)"><i class="em">💡</i><span><small>Boîte à idées</small><b>'+ideesNouvelles()+' nouvelle'+(ideesNouvelles()>1?'s':'')+' idée'+(ideesNouvelles()>1?'s':'')+' à lire</b></span></button>')}catch(e){}
   try{var sP=prochaineSession(),nP=sP?Math.round((new Date(sP.date+"T12:00:00")-new Date(new Date().setHours(12,0,0,0)))/864e5):-1;if(nP>=0&&nP<=21)cases.push('<button class="acc-case" onclick="switchTab(\'fiche\')"><i class="em">📋</i><span><small>Session ICP dans '+nP+' jour'+(nP>1?'s':'')+'</small><b>Mon plan de préparation</b></span></button>')}catch(e){}
   var salle="";try{if(tabAutorise("defis")&&dfsCharge)salle=presenceBlocHtml()}catch(e){}
@@ -6388,7 +6402,7 @@ async function chargerIdees(){try{var r=await supabaseClient.from("idees_boite")
 function ideesNouvelles(){return IDEES.filter(function(x){return x.statut==="nouvelle"}).length}
 function ideesHtml(){
   var moi=dfsMoi(),h='<div class="pcard idb" id="boiteIdees"><div class="ptitre"><i>💡</i> Boîte à idées</div>';
-  if(moi&&!isAdmin)h+='<p class="psous" style="font-size:14px">Un défi, une musique pour la salle, une amélioration de l\'appli ? Le chef lit tout et te répond.</p>'
+  if(moi&&!isAdmin)h+='<p class="psous" style="font-size:14px">Une musique pour la salle, du matériel, une amélioration de l\'appli ? Le chef lit tout et te répond.</p>'
     +'<textarea id="ideeTxt" maxlength="600" rows="3" placeholder="Mon idée…"></textarea><div class="prow" style="justify-content:flex-end;margin-top:8px"><button class="pbtn pri" onclick="ideeEnvoyer()">💡 Envoyer mon idée</button></div>';
   var mes=moi&&!isAdmin?IDEES.filter(function(x){return x.pompier_id===moi.id}):[],adop=IDEES.filter(function(x){return x.statut==="adoptee"});
   var ligne=function(x,admin){var S=IDEE_STATUTS[x.statut]||IDEE_STATUTS.nouvelle;
@@ -6411,6 +6425,190 @@ async function ideeStatut(id,st){try{var r=await supabaseClient.from("idees_boit
 async function ideeRepondre(id){var x=IDEES.filter(function(z){return z.id===id})[0];if(!x)return;var v=prompt("Ta réponse (visible par l'auteur, et par tous si l'idée est adoptée) :",x.reponse||"");if(v===null)return;
   try{var r=await supabaseClient.from("idees_boite").update({reponse:v.trim().slice(0,400)||null,statut:x.statut==="nouvelle"?"lue":x.statut}).eq("id",id);if(r.error)throw r.error;await chargerIdees();renderDefis();try{renderAccueilPerso()}catch(e){}}catch(e){showToast("Impossible : "+(e.message||e),"error")}}
 async function ideeSupprimer(id){if(!confirm("Supprimer cette idée ?"))return;try{var r=await supabaseClient.from("idees_boite").delete().eq("id",id);if(r.error)throw r.error;await chargerIdees();renderDefis();try{renderAccueilPerso()}catch(e){}}catch(e){showToast("Impossible : "+(e.message||e),"error")}}
+// ===== PROPOSER ET VOTER LES DÉFIS (tables defis_propositions, defis_tours, defis_votes) =====
+// Chacun propose un défi, l'admin le retient, l'ajuste ou l'écarte, puis tout le monde vote : une voix par personne,
+// modifiable jusqu'à la fin, avec les noms visibles de tous. L'admin lance ensuite le gagnant comme un défi normal.
+var DEFI_PROPS=[],DEFI_TOURS=[],DEFI_VOTES=[],propDispo=false,propForm=null,propOccupe=false;
+async function chargerPropositions(){
+  try{
+    var R=await Promise.all([supabaseClient.from("defis_propositions").select("*").order("cree_le",{ascending:true}),
+      supabaseClient.from("defis_tours").select("*").order("id",{ascending:false}),supabaseClient.from("defis_votes").select("*").order("cree_le",{ascending:true})]);
+    if(R.some(function(r){return r.error}))return;   // coupure : on garde ce qui est affiché ; tables absentes : bloc masqué
+    DEFI_PROPS=R[0].data||[];DEFI_TOURS=R[1].data||[];DEFI_VOTES=R[2].data||[];propDispo=true;
+  }catch(e){}
+}
+function propDe(id){return DEFI_PROPS.filter(function(p){return p.id===id})[0]||null}
+function propTour(){return DEFI_TOURS[0]||null}
+function voteOuvert(t){return !!t&&!t.clos&&t.fin>=dfsIso(new Date())}
+function propGagnante(t){return t?DEFI_PROPS.filter(function(p){return p.tour_id===t.id&&p.statut==="gagnante"})[0]||null:null}
+// vote terminé, gagnant pas encore lancé
+function voteADepouiller(t){return !!t&&!voteOuvert(t)&&!propGagnante(t)&&propResultats(t).some(function(x){return x.voix.length})}
+function propResultats(t){
+  return DEFI_PROPS.filter(function(p){return p.tour_id===t.id&&(p.statut==="retenue"||p.statut==="gagnante")})
+    .map(function(p){return {p:p,voix:DEFI_VOTES.filter(function(v){return v.tour_id===t.id&&v.proposition_id===p.id})}});
+}
+function monVote(t){var moi=dfsMoi();return moi&&t?DEFI_VOTES.filter(function(v){var p=propDe(v.proposition_id);return v.tour_id===t.id&&v.pompier_id===moi.id&&p&&p.statut!=="ecartee"})[0]||null:null}   // idée écartée en cours de vote : on peut revoter
+function voteAFaire(){var t=propTour();return !modeApercu&&!!dfsMoi()&&voteOuvert(t)&&!monVote(t)}
+function propAValider(){return isAdmin?DEFI_PROPS.filter(function(p){return p.statut==="attente"}):[]}
+function propRetirable(p){return p.tour_id==null||!!propGagnante({id:p.tour_id})}
+function propDuree(p){return p.duree_jours>=28?"1 mois":p.duree_jours%7===0?(p.duree_jours/7)+" semaine"+(p.duree_jours>7?"s":""):p.duree_jours+" jours"}
+function propJour(iso){return new Date(iso+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}
+// « proposé par … » sur la carte du défi et sur la télé
+function propAuteurDuDefi(d){var p=DEFI_PROPS.filter(function(x){return x.defi_id===d.id&&x.statut==="gagnante"})[0];return p?dfsNom(p.pompier_id):""}
+function propTexteHtml(p){
+  var t=dfsTheme(p.theme);
+  return '<div class="pv-t"><i>'+themeIc(p.theme,t.ic)+'</i><div><b>'+dfsEsc(p.titre)+'</b><span>'+dfsNum(Number(p.objectif))+' '+dfsEsc(p.unite)+' tous ensemble · '+propDuree(p)+'</span>'
+    +'<small>proposé par '+dfsEsc(dfsNom(p.pompier_id))+'</small></div></div>'+(p.pourquoi?'<p class="pv-q">« '+dfsEsc(p.pourquoi)+' »</p>':'');
+}
+function propAlerteHtml(){
+  if(!propDispo||!voteAFaire())return "";
+  return '<button class="pv-alerte" onclick="propAller()">🗳️ <span><b>À toi de voter !</b> Choisis le prochain défi du centre.</span></button>';
+}
+function propAller(){var b=document.getElementById("votesDefis");if(b)b.scrollIntoView({behavior:MOUVEMENT_REDUIT?"auto":"smooth"})}
+function propositionsHtml(){
+  if(!propDispo)return "";
+  var moi=modeApercu?null:dfsMoi(),t=propTour(),ouvert=voteOuvert(t),h='<div class="pcard pv" id="votesDefis"><div class="ptitre"><i>🗳️</i> Le prochain défi, c\'est vous qui choisissez</div>';
+  if(t)h+=voteHtml(t,ouvert,moi);
+  // idées retenues qui attendent le prochain vote
+  var pretes=DEFI_PROPS.filter(function(p){return p.statut==="retenue"&&(p.tour_id==null||t&&p.tour_id===t.id&&!ouvert&&propGagnante(t)||t&&p.tour_id!==t.id)});
+  if(pretes.length)h+='<div class="ss">Pour le prochain vote</div>'+pretes.map(function(p){return '<div class="pv-l">'+propTexteHtml(p)+(isAdmin?propAdminBoutons(p):'')+'</div>'}).join("");
+  if(isAdmin)h+=propAdminHtml(t,ouvert,pretes);
+  // ma proposition
+  if(moi){
+    var mes=DEFI_PROPS.filter(function(p){return p.pompier_id===moi.id}),enCours=mes.filter(function(p){return p.statut==="attente"||p.statut==="retenue"})[0],
+      refus=mes.filter(function(p){return p.statut==="ecartee"}).slice(-1)[0];
+    if(enCours){
+      h+='<div class="ss">Ma proposition</div><div class="pv-l"><div class="pv-t"><div><b>'+dfsEsc(enCours.titre)+'</b><span>'
+        +(enCours.statut==="attente"?'⏳ En attente de l\'accord du chef':enCours.tour_id&&t&&enCours.tour_id===t.id&&!propGagnante(t)?'🗳️ Soumise au vote':'✅ Retenue pour le prochain vote')+'</span></div></div>'
+        +(propRetirable(enCours)?'<div class="idb-b"><button class="pbtn" onclick="propSupprimer('+enCours.id+')">Retirer</button></div>':'')+'</div>';
+    }else{
+      if(refus)h+='<div class="pv-l"><div class="pv-t"><div><b>'+dfsEsc(refus.titre)+'</b><span>Pas retenue cette fois</span></div></div>'+(refus.reponse?'<div class="idb-r">🎖️ <b>Réponse du chef :</b> '+dfsEsc(refus.reponse)+'</div>':'')+'</div>';
+      h+='<div class="prow" style="margin-top:12px"><button class="pbtn'+(voteAFaire()?'':' pri')+'" onclick="propNouvelle()">💡 Proposer un défi</button></div>';
+    }
+  }
+  return h+'<p class="note">Les noms de ceux qui proposent et le vote de chacun sont visibles par tous les comptes du centre.</p></div>';
+}
+function voteHtml(t,ouvert,moi){
+  var R=propResultats(t),n=R.reduce(function(a,x){return a+x.voix.length},0),max=Math.max.apply(null,[0].concat(R.map(function(x){return x.voix.length}))),mien=monVote(t),g=propGagnante(t);
+  if(!R.length)return "";
+  if(!ouvert)R.sort(function(a,b){return b.voix.length-a.voix.length});   // pendant le vote, l'ordre ne bouge pas
+  var tetes=R.filter(function(x){return n&&x.voix.length===max}),afaire=!ouvert&&!g;
+  var h='<p class="psous" style="font-size:14px">'+(ouvert?'Vote ouvert jusqu\'au <b>'+propJour(t.fin)+'</b> au soir. Une voix chacun, tu peux changer d\'avis jusqu\'à la fin.'
+      :g?'Dernier vote : <b>'+dfsEsc(g.titre)+'</b> l\'emporte.'
+      :!n?'Le vote est terminé, personne n\'a voté.'
+      :tetes.length>1?'Vote terminé : <b>égalité</b> entre '+tetes.map(function(x){return dfsEsc(x.p.titre)}).join(" et ")+'. L\'administrateur départage.'
+      :'Vote terminé : <b>'+dfsEsc(tetes[0].p.titre)+'</b> l\'emporte.')+' <b>'+n+'</b> vote'+(n>1?'s':'')+'.</p>';
+  h+=R.map(function(x){
+    var choisi=ouvert&&mien&&mien.proposition_id===x.p.id,pct=n?Math.round(100*x.voix.length/n):0;
+    return '<div class="pv-l'+(choisi?' moi':'')+(!ouvert&&(g?g.id===x.p.id:tetes.indexOf(x)>=0)?' gagne':'')+'">'+propTexteHtml(x.p)
+      +'<div class="pv-score"><div class="pv-jauge"><i style="width:'+pct+'%"></i></div><b>'+x.voix.length+' voix</b></div>'
+      +(x.voix.length?'<div class="pv-noms">'+x.voix.map(function(v){return '<span>'+dfsEsc(dfsNom(v.pompier_id))+'</span>'}).join("")+'</div>':'')
+      +(ouvert&&moi?'<button class="pbtn pv-v'+(choisi?' on':mien?'':' pri')+'" aria-pressed="'+!!choisi+'"'+(choisi?' disabled':' onclick="propVoter('+t.id+','+x.p.id+')"')+'>'+(choisi?'✔ Mon vote':mien?'Voter plutôt pour celui-ci':'Voter pour ce défi')+'</button>':'')
+      +(isAdmin&&afaire&&tetes.indexOf(x)>=0?'<div class="idb-b"><button class="pbtn pri" onclick="propLancer('+x.p.id+')">🚀 Lancer ce défi</button></div>':'')+'</div>';
+  }).join("");
+  if(isAdmin&&ouvert)h+='<div class="idb-b"><button class="pbtn" onclick="voteClore('+t.id+')">⏹️ Fermer le vote maintenant</button></div>';
+  return h;
+}
+function propAdminBoutons(p){
+  return '<div class="idb-b">'+(p.statut==="attente"?'<button class="pbtn pri" onclick="propStatut('+p.id+',\'retenue\')">✅ Retenir</button>':'')
+    +'<button class="pbtn" onclick="propModifier('+p.id+')">✏️ Ajuster</button><button class="pbtn" onclick="propEcarter('+p.id+')">🙅 Écarter</button></div>';
+}
+function propAdminHtml(t,ouvert,pretes){
+  var A=propAValider(),h="";
+  if(A.length)h+='<div class="ss">À valider ('+A.length+') · visible par toi et l\'auteur</div>'+A.map(function(p){return '<div class="pv-l nv">'+propTexteHtml(p)+propAdminBoutons(p)+'</div>'}).join("");
+  if(ouvert||voteADepouiller(t))return h;
+  // un vote sans aucune voix : ses idées repartent aussi pour le vote suivant
+  var n=propPourVote().length;
+  if(n<2)return h+'<p class="note">Il faut au moins deux idées retenues pour ouvrir un vote'+(n?' (une pour l\'instant)':'')+'.</p>';
+  return h+'<div class="ss">Ouvrir le vote</div><div class="prow" style="flex-wrap:wrap;gap:8px;align-items:center"><label>'+n+' idées, jusqu\'au <input type="date" id="voteFin" min="'+dfsIso(new Date())+'" value="'+dfsIso(new Date(Date.now()+7*864e5))+'"></label>'
+    +'<button class="pbtn pri" onclick="voteOuvrir()">🗳️ Ouvrir le vote à tous</button></div>';
+}
+function propPourVote(){return DEFI_PROPS.filter(function(p){return p.statut==="retenue"})}
+// ----- formulaire (proposer, ou ajuster pour l'admin) -----
+function propNouvelle(){var t=DFS_THEMES[0];propForm={id:null,titre:"",theme:t.id,unite:t.unite,objectif:t.sugg,duree:30,pourquoi:""};renderDefis();propHaut()}
+function propModifier(id){var p=propDe(id);if(!p)return;propForm={id:p.id,titre:p.titre,theme:p.theme,unite:p.unite,objectif:Number(p.objectif),duree:p.duree_jours,pourquoi:p.pourquoi||""};renderDefis();propHaut()}
+function propHaut(){window.scrollTo(0,0)}
+function propAnnuler(){propForm=null;renderDefis();propAller()}
+function propLireForm(){
+  if(!propForm||!document.getElementById("prop_titre"))return;
+  var v=function(k){return document.getElementById("prop_"+k).value};
+  propForm.titre=v("titre");propForm.unite=v("unite");propForm.pourquoi=v("pourquoi");propForm.objectif=parseFloat(v("objectif").replace(",","."))||0;propForm.duree=+v("duree");
+}
+function propTheme(id){propLireForm();var t=dfsTheme(id);propForm.theme=id;propForm.unite=t.unite;propForm.objectif=t.sugg;
+  document.getElementById("prop_unite").value=t.unite;document.getElementById("prop_objectif").value=t.sugg;renderDefis()}
+function propFormulaire(){
+  var f=propForm,durees=[[7,"1 semaine"],[14,"2 semaines"],[21,"3 semaines"],[30,"1 mois"]];
+  if(!durees.some(function(x){return x[0]===f.duree}))durees.push([f.duree,f.duree+" jours"]);
+  return '<div class="pcard"><div class="ptitre"><i>💡</i> '+(f.id?'Ajuster la proposition':'Proposer un défi')+'</div>'
+    +'<div class="ss">L\'exercice</div><div class="chips">'+DFS_THEMES.map(function(t){return '<button type="button" class="chip'+(f.theme===t.id?" sel":"")+'" onclick="propTheme(\''+t.id+'\')">'+themeIc(t.id,t.ic)+' '+t.lib+'</button>'}).join("")+'</div>'
+    +'<label class="ss" for="prop_titre">Le nom du défi</label><input type="text" id="prop_titre" maxlength="60" value="'+dfsEsc(f.titre)+'" placeholder="Ex. : La traversée de la Manche" style="width:100%">'
+    +'<div class="dfs-g2"><div><label class="ss" for="prop_objectif">L\'objectif, tous ensemble</label><input type="number" id="prop_objectif" min="1" step="1" value="'+f.objectif+'" style="width:100%"></div>'
+    +'<div><label class="ss" for="prop_unite">L\'unité</label><input type="text" id="prop_unite" maxlength="20" value="'+dfsEsc(f.unite)+'" style="width:100%"></div></div>'
+    +'<label class="ss" for="prop_duree">La durée</label><select id="prop_duree" style="width:100%">'+durees.map(function(x){return '<option value="'+x[0]+'"'+(x[0]===f.duree?' selected':'')+'>'+x[1]+'</option>'}).join("")+'</select>'
+    +'<label class="ss" for="prop_pourquoi">Pourquoi ce défi ? (facultatif)</label><textarea id="prop_pourquoi" maxlength="200" rows="2" style="width:100%">'+dfsEsc(f.pourquoi)+'</textarea>'
+    +'<p class="note">'+(f.id?'L\'auteur et les votants verront la version ajustée.':'Le chef relit ton idée, puis elle passe au vote avec ton nom. N\'écris rien de personnel : tout le centre pourra la lire.')+'</p>'
+    +'<div class="nav"><button class="pbtn" onclick="propAnnuler()">Annuler</button><button class="pbtn pri" onclick="propEnvoyer()">'+(f.id?'Enregistrer':'💡 Envoyer ma proposition')+'</button></div></div>';
+}
+// ----- actions -----
+async function propAction(fn,ok){
+  if(propOccupe)return false;if(modeApercu){showToast("Indisponible pendant l'aperçu","error");return false}
+  propOccupe=true;var bien=false;
+  try{await fn();bien=true;if(ok)showToast(ok,"success")}
+  catch(e){showToast(e&&e.code==="23505"?"Tu as déjà une proposition en cours":e&&e.code==="42501"?"Action refusée : le vote est peut-être terminé":"Impossible : "+(e&&e.message||e),"error")}
+  finally{propOccupe=false}
+  await chargerPropositions();renderDefis();try{renderAccueilPerso()}catch(e){}
+  return bien;
+}
+function propVerif(r){if(r.error)throw r.error;return r}
+async function propEnvoyer(){
+  var moi=dfsMoi(),f=propForm;if(!f)return;propLireForm();
+  if(f.titre.trim().length<3){showToast("Donne un nom au défi","error");return}
+  if(!(f.objectif>0)){showToast("L'objectif doit être supérieur à zéro","error");return}
+  if(!f.unite.trim()){showToast("Indique l'unité (km, répétitions…)","error");return}
+  if(!f.id&&!moi)return;
+  var L={titre:f.titre.trim(),theme:f.theme,unite:f.unite.trim(),objectif:f.objectif,duree_jours:f.duree,pourquoi:f.pourquoi.trim()||null};
+  await propAction(async function(){
+    if(f.id)propVerif(await supabaseClient.from("defis_propositions").update(L).eq("id",f.id));
+    else{L.pompier_id=moi.id;L.statut="attente";propVerif(await supabaseClient.from("defis_propositions").insert(L))}
+    propForm=null;
+  },f.id?"Proposition ajustée":"💡 Merci ! Le chef va relire ta proposition.");
+}
+function propStatut(id,st,rep){return propAction(async function(){var L={statut:st};if(rep!==undefined)L.reponse=rep;propVerif(await supabaseClient.from("defis_propositions").update(L).eq("id",id))},st==="retenue"?"✅ Retenue pour le prochain vote":"")}
+function propEcarter(id){var v=prompt("Un mot pour l'auteur ? (facultatif, lui seul le verra)","");if(v===null)return;propStatut(id,"ecartee",v.trim().slice(0,200)||null)}
+function propSupprimer(id){if(!confirm("Retirer ta proposition ?"))return;propAction(async function(){propVerif(await supabaseClient.from("defis_propositions").delete().eq("id",id))},"Proposition retirée")}
+function propVoter(tour,prop){
+  var moi=dfsMoi();if(!moi)return;
+  propAction(async function(){propVerif(await supabaseClient.from("defis_votes").upsert({tour_id:tour,pompier_id:moi.id,proposition_id:prop},{onConflict:"tour_id,pompier_id"}))},"🗳️ Vote enregistré");
+}
+function voteOuvrir(){
+  var fin=document.getElementById("voteFin").value,L=propPourVote();if(!isAdmin||L.length<2)return;
+  if(!fin||fin<dfsIso(new Date())){showToast("Choisis une date de fin à venir","error");return}
+  if(!confirm("Ouvrir le vote à tout le centre jusqu'au "+propJour(fin)+" ?"))return;
+  propAction(async function(){
+    propVerif(await supabaseClient.from("defis_tours").update({clos:true}).eq("clos",false));
+    var t=propVerif(await supabaseClient.from("defis_tours").insert({fin:fin}).select("id").single()).data;
+    var r=await supabaseClient.from("defis_propositions").update({tour_id:t.id}).in("id",L.map(function(p){return p.id}));
+    if(r.error){await supabaseClient.from("defis_tours").delete().eq("id",t.id);throw r.error}
+  },"🗳️ Le vote est ouvert !");
+}
+function voteClore(id){if(!confirm("Fermer le vote maintenant ? Plus personne ne pourra voter."))return;propAction(async function(){propVerif(await supabaseClient.from("defis_tours").update({clos:true}).eq("id",id))},"Vote fermé")}
+// le gagnant ouvre le formulaire habituel, prérempli sur le premier mois sans défi : l'admin vérifie puis lance
+function propLancer(id){
+  var p=propDe(id);if(!p||!isAdmin)return;
+  var libre=moisAVenir().filter(function(x){return !defiDuMois(x.an,x.m)})[0]||moisAVenir()[0],deb=new Date(libre.an,libre.m-1,1),
+    fin=p.duree_jours>=28?new Date(libre.an,libre.m,0):new Date(libre.an,libre.m-1,p.duree_jours);
+  dfsForm={id:null,titre:p.titre,theme:p.theme,unite:p.unite,objectif:Number(p.objectif),debut:dfsIso(deb),fin:dfsIso(fin),recompense:"",icone:dfsTheme(p.theme).ic,couleur:DFS_COULEURS[0],par_garde:false,auto:false,propId:p.id};
+  renderDefis();propHaut();
+}
+async function propApresLancement(propId,defiId){
+  var p=propDe(propId);
+  propVerif(await supabaseClient.from("defis_propositions").update({statut:"gagnante",defi_id:defiId}).eq("id",propId));
+  if(p&&p.tour_id)propVerif(await supabaseClient.from("defis_tours").update({clos:true}).eq("id",p.tour_id));
+}
+function propAccueilHtml(){
+  var A=propAValider().length,v=voteAFaire(),fini=isAdmin&&voteADepouiller(propTour());if(!propDispo||!A&&!v&&!fini)return "";
+  return '<button class="acc-case sp-new" onclick="switchTab(\'defis\');setTimeout(propAller,400)"><i class="em">🗳️</i><span><small>Prochain défi</small><b>'+(v?'À toi de voter':fini?'Vote terminé, à lancer':A+' proposition'+(A>1?'s':'')+' à valider')+'</b></span></button>';
+}
 // ===== BILAN DU MOIS EN IMAGE (admin, à partager sur WhatsApp ; proposé sur l'accueil du 1er au 7 du mois) =====
 function bilanMoisPrecedent(){var t=new Date();return {y:t.getMonth()===0?t.getFullYear()-1:t.getFullYear(),m:(t.getMonth()+11)%12}}
 function nomMoisDe(y,m){return new Date(y,m,15).toLocaleDateString("fr-FR",{month:"long"})}
@@ -7053,6 +7251,7 @@ function majPastilleDefis(){
   var neuf=dfsContrib.some(function(x){return x.cree_le&&x.cree_le>vu&&(!moi||x.pompier_id!==moi.id)});
   var ouvert=!document.getElementById("tab-defis").classList.contains("hidden");
   if(ouvert){try{localStorage.setItem("icp_defis_vu_"+emailConnecte,new Date().toISOString())}catch(e){}neuf=false;}
+  if(voteAFaire()||propAValider().length)neuf=true;   // reste allumée tant qu'il y a un vote à faire ou une idée à valider
   ["navtab-defis"].forEach(function(id){var e=document.getElementById(id);if(e)e.classList.toggle("pastille-neuf",neuf)});
   var b=document.querySelector('#navBas [data-onglet="defis"]');if(b)b.classList.toggle("pastille-neuf",neuf);
 }
@@ -9147,7 +9346,7 @@ async function chargerDefis(force){
     dfsContrib=b.data||[];
     await chargerBravos();
     await chargerPannes();
-    await chargerDuels();await chargerPhotosSeances();await chargerPresence();await chargerBinomes();await chargerMessages();await chargerPauses();await chargerIdees();
+    await chargerDuels();await chargerPhotosSeances();await chargerPresence();await chargerBinomes();await chargerMessages();await chargerPauses();await chargerIdees();await chargerPropositions();
     if(!casesChargees)chargerCases();
   }catch(e){
     dfsErreur=/defis/i.test(e.message||"")
@@ -9469,8 +9668,9 @@ function renderDefis(){
   if(!dfsCharge){chargerDefis();box.innerHTML='<div class="pcard">Chargement…</div>';return}
   if(dfsErreur){box.innerHTML='<div class="pcard"><p style="color:#f87171">⚠️ '+dfsEsc(dfsErreur)+'</p></div>';return}
   if(dfsForm){box.innerHTML=dfsFormulaire();dfsEnterFx();return}
+  if(propForm){propLireForm();box.innerHTML=propFormulaire();return}
   var h="",L=dfsVisibles();
-  h+=fetesHtml()+gardeProchaineHtml();
+  h+=propAlerteHtml()+fetesHtml()+gardeProchaineHtml();
   if(isAdmin) h+='<div class="dfs-barre"><button class="pbtn pri" onclick="dfsNouveau()">➕ Lancer un défi</button>'+boutonBilanCentreHtml()+bilanMoisBoutonHtml()+'<button class="pbtn" onclick="messageOuvrir()">📢 Message à tous'+(messagesActifs().length?' ('+messagesActifs().length+')':'')+'</button></div>'+programmeAnneeHtml()+relanceHtml();
   if(!L.length){
     h+='<div class="pcard">'+etatVide("trophee","Pas de défi en cours",isAdmin?"Lance le premier : choisis un thème, un objectif et une récompense."
@@ -9483,7 +9683,7 @@ function renderDefis(){
         +'<i>'+(themeHumour(d)?iconeDefi(d).replace('ic-illu','ic-theme'):themeIc(d.theme,t.ic))+'</i>'+dfsEsc(d.titre)+'</button>'}).join("")+'</div>';
     h+=dfsCarte(L[dfsSel]);
   }
-  box.innerHTML=h+palmaresHtml()+ideesHtml()+rameCarteHtml()+(pannesChargees?salleHtml():'');
+  box.innerHTML=h+propositionsHtml()+palmaresHtml()+ideesHtml()+rameCarteHtml()+(pannesChargees?salleHtml():'');
   dfsEnterFx();
   try{var dn=L&&L[dfsSel];if(dn&&estNoel(dn)&&!dfsAVenir(dn))noelBrancher("app",noelPct(dn,dfsStats(dn)));if(dn&&estGalette(dn)&&!dfsAVenir(dn))galetteBrancher("app",noelPct(dn,dfsStats(dn)));if(dn&&estEverest(dn)&&!dfsAVenir(dn))everestBrancher("app",noelPct(dn,dfsStats(dn)))}catch(e){}
 }
@@ -9508,6 +9708,7 @@ function dfsCarte(d){
                :'<span>il reste '+dfsNum(Number(d.objectif)-S.total)+' '+dfsEsc(d.unite)+'</span>')+'</div>'
     +dfsBonusHtml(d,S)+dfsCompteurHtml(d,S)
     +(d.recompense?'<div class="dfs-reco">🎁 <b>À la clé :</b> '+dfsEsc(d.recompense)+'</div>':'')
+    +(propAuteurDuDefi(d)?'<div class="dfs-reco">💡 Défi proposé par <b>'+dfsEsc(propAuteurDuDefi(d))+'</b> et choisi par le centre</div>':'')
     +'</div>';
   // ma contribution
   if(dfsAVenir(d)){
@@ -9713,8 +9914,10 @@ async function dfsEnregistrer(){
     debut:f.debut,fin:f.fin,recompense:f.recompense.trim()||null,icone:f.icone,couleur:f.couleur,par_garde:!!f.par_garde};
   try{
     var r=f.id ? await supabaseClient.from("defis").update(ligne).eq("id",f.id)
+               : f.propId ? await supabaseClient.from("defis").insert(ligne).select("id").single()
                : await supabaseClient.from("defis").insert(ligne);
     if(r.error)throw r.error;
+    if(f.propId)try{await propApresLancement(f.propId,r.data.id)}catch(e){showToast("Défi créé, mais le vote n'a pas pu être rattaché : "+(e.message||e),"error")}
     showToast(f.id?"Défi mis à jour":"🏆 Défi lancé !","success");
     dfsForm=null;dfsSel=0;await chargerDefis(true);
   }catch(e){showToast("Impossible : "+(e.message||e),"error")}
