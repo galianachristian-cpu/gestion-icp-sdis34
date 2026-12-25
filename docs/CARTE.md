@@ -268,111 +268,111 @@ Fonctions : `chargerIdees`, `ideesNouvelles`, `ideesHtml`, `ligne`, `ideeEnvoyer
 
 Fonctions : `chargerPropositions`, `propDe`, `propTour`, `voteOuvert`, `propGagnante`, `voteADepouiller`, `propResultats`, `monVote`, `voteAFaire`, `propAValider`, `propRetirable`, `propDuree`, `propJour`, `propAuteurDuDefi`, `propTexteHtml`, `propAlerteHtml`, `propAller`, `propositionsHtml`, `voteHtml`, `propAdminBoutons`, `propAdminHtml`, `propPourVote`, `propNouvelle`, `propModifier`, `propHaut`, `propAnnuler`, `propLireForm`, `v`, `propTheme`, `propFormulaire`, `propAction`, `propVerif`, `propEnvoyer`, `propStatut`, `propEcarter`, `propSupprimer`, `propVoter`, `voteOuvrir`, `voteClore`, `propLancer`, `propApresLancement`, `propAccueilHtml`
 
-## BILAN DU MOIS EN IMAGE (admin, à partager sur WhatsApp ; proposé sur l'accueil du 1er au 7 du mois) · ligne 6612
+## BILAN DU MOIS EN IMAGE (admin, à partager sur WhatsApp ; proposé sur l'accueil du 1er au 7 du mois) · ligne 6615
 
 Fonctions : `bilanMoisPrecedent`, `nomMoisDe`, `bilanMoisBoutonHtml`, `bilanMoisDonnees`, `bilanMoisImage`, `al`
 
-## BILAN DU MOIS POUR LES CHEFS (PDF d'une page, chiffres collectifs uniquement) · ligne 6669
+## BILAN DU MOIS POUR LES CHEFS (PDF d'une page, chiffres collectifs uniquement) · ligne 6672
 
 Fonctions : `bilanMoisPDF`
 
-## LA SALLE : MACHINES EN PANNE (table pannes) · ligne 6711
+## LA SALLE : MACHINES EN PANNE (table pannes) · ligne 6714
 
 Fonctions : `chargerPannes`, `pannesOuvertes`, `salleHtml`, `ouvrirPanne`, `fermerPanne`, `photoPanne`, `envoyerPanne`, `panneReparee`, `voirPhotoPanne`
 
-## PROGRAMMER LES DÉFIS DE L'ANNÉE (admin) · ligne 6772
+## PROGRAMMER LES DÉFIS DE L'ANNÉE (admin) · ligne 6775
 
 Fonctions : `moisAVenir`, `defiDuMois`, `chargerGardeProchaine`, `gardeProchaine`, `gardeProchaineDate`, `gardeQuand`, `gardeJourTxt`, `gardeHeureTxt`, `gardeModelisations`, `gardeExosBanque`, `gardeImg`, `exoSrc`, `gardeAContenu`, `gardeMessage`, `gardePartager`, `gardeProgrammeHtml`, `gardeProchaineHtml`, `gardeCompterExos`, `sauverGardeProchaine`, `effacerGardeProchaine`
 
-## RELANCE DU SERGENT-CHEF (admin) : réglage lu par la fonction serveur envoyer-rappels · ligne 6881
+## RELANCE DU SERGENT-CHEF (admin) : réglage lu par la fonction serveur envoyer-rappels · ligne 6884
 
 Fonctions : `chargerRelance`, `relanceInactifs`, `relanceHtml`, `sauverRelance`, `programmeAnneeHtml`, `programmerDefi`, `programmerTout`
 
-## TABLEAU DE BORD D'UTILISATION (admin, onglet Comptes) · ligne 6935
+## TABLEAU DE BORD D'UTILISATION (admin, onglet Comptes) · ligne 6938
 
 Fonctions : `chargerUtilisation`, `utilisationHtml`
 
-## DUELS (un pompier en défie un autre sur le défi en cours, jusqu'au dimanche) · ligne 6958
+## DUELS (un pompier en défie un autre sur le défi en cours, jusqu'au dimanche) · ligne 6961
 
 Fonctions : `chargerDuels`, `scoreDuel`, `dimancheProchain`, `duelsHtml`, `lancerDuel`, `repondreDuel`
 
-## MUR DES PHOTOS (photo d'une séance, validée par l'admin avant de s'afficher) · ligne 7004
+## MUR DES PHOTOS (photo d'une séance, validée par l'admin avant de s'afficher) · ligne 7007
 
 Fonctions : `chargerPhotosSeances`, `photoDeContrib`, `ajouterPhotoSeance`, `retirerPhotoSeance`, `validerPhotoSeance`, `voirPhotoSeance`, `murPhotosHtml`, `tvPhotoHtml`, `feterPalierDefi`
 
-## TROISIÈME VAGUE · ligne 7064
+## TROISIÈME VAGUE · ligne 7067
 
 Fonctions : `iconeSvg`, `poserIconesOnglets`
 
-## PERSONNAGES ANIMÉS · ligne 7096
+## PERSONNAGES ANIMÉS · ligne 7099
 
 Fonctions : `humeurDefi`, `themeIc`, `iconeDefi`, `personnageHtml`, `IMG_D`, `decorsHtml`
 
-## HUMOUR DES DÉFIS (Noël, Movember) · ligne 7147
+## HUMOUR DES DÉFIS (Noël, Movember) · ligne 7150
 
 Fonctions : `themeHumour`, `phraseDuJour`, `phraseAuHasard`, `sexeDe`, `titreHumour`, `oeufDePaques`
 
-## THÈME NOËL : « Aidons le Père Noël à skier » · ligne 7193
+## THÈME NOËL : « Aidons le Père Noël à skier » · ligne 7196
 
 Fonctions : `estNoel`, `neigeHtml`, `etapeNoel`, `estGalette`, `formeConfettis`, `estMovember`, `bateauHtml`, `chargerPhotos`, `avatarMini`, `initialesDe`, `peutChangerPhoto`, `choisirPhoto`, `retirerPhoto`, `majPastilleDefis`, `etatVide`, `pdfEntete`
 
-## OBJECTIFS ET ÉVOLUTION PAR TEST · ligne 7273
+## OBJECTIFS ET ÉVOLUTION PAR TEST · ligne 7276
 
 Fonctions : `seuilsRameur`, `niveauTest`, `nombreFr`, `objectifTest`, `niveauPrecedentTest`, `evolutionTest`, `evolutionCampagne`
 
-## MA PROGRESSION ICP, TEST PAR TEST (fiche : le pompier pour lui-même, l'admin pour tous) · ligne 7328
+## MA PROGRESSION ICP, TEST PAR TEST (fiche : le pompier pour lui-même, l'admin pour tous) · ligne 7331
 
 Fonctions : `progressionTestsHtml`
 
-## PROGRAMME D'ENTRAÎNEMENT PERSONNALISÉ · ligne 7354
+## PROGRAMME D'ENTRAÎNEMENT PERSONNALISÉ · ligne 7357
 
 Fonctions : `allureKmh`, `tempsSur`, `construireProgramme`, `poids`, `texteNiveauCourt`, `renderProgramme`, `textePdf`, `programmePDF`, `renderFiche`, `ficheExportPDF`
 
-## JOURNAL DES MODIFICATIONS (administrateur) · ligne 7547
+## JOURNAL DES MODIFICATIONS (administrateur) · ligne 7550
 
 Fonctions : `chargerJournal`, `vide`, `generateFichePDF`, `generateToutesFichesPDF`, `generateSynthesePDF`, `presence`, `renderBilan`, `getNiveauGlobal`, `getAge`, `renderEchelles`
 
-## ZONES CARDIO — méthode FC Réserve (Karvonen) · ligne 7704
+## ZONES CARDIO — méthode FC Réserve (Karvonen) · ligne 7707
 
 Fonctions : `getFcMax`, `getFcRepos`, `vo2maxRameur`, `setCardioField`, `reprendrePompierCalc`, `renderCalcVo2`, `renderCardio`
 
-## VMA et VO2max estimés à partir du test Luc Léger · ligne 7832
+## VMA et VO2max estimés à partir du test Luc Léger · ligne 7835
 
 Fonctions : `vmaLuc`, `vo2maxLuc`
 
-## HISTORIQUE DES CAMPAGNES · ligne 7848
+## HISTORIQUE DES CAMPAGNES · ligne 7851
 - Vue « une campagne, tous les pompiers »
 - Vue « un pompier, son historique »
 
 Fonctions : `chargerHistoriqueReferenceDistant`, `getHistorique`, `setHistorique`, `aDesDonnees`, `normNom`, `fusionnerHistoriqueImport`, `chargerHistoriqueDeReference`, `importerHistorique`, `cloturerCampagne`, `archiverCampagne`, `deltaHtml`, `deltaTempsHtml`, `listeCampagnes`, `ligneCampagne`, `lignesTriees`, `celluleEvo`, `renderProgression`
 
-## MODE TERRAIN (saisie mobile, un pompier à la fois) · ligne 8080
+## MODE TERRAIN (saisie mobile, un pompier à la fois) · ligne 8083
 
 Fonctions : `terrainStep`, `normaliserSaisie`, `niveauChamp`, `terrainChamps`, `terrainPompierCourant`, `libelleOptionTerrain`, `majTerrainProgression`, `renderTerrain`, `terrainMaj`, `focusPremierVide`, `terrainEntree`, `renderAtelier`, `vide`, `atelierMaj`
 
-## MUSCULATION — 1 RM et charges d'entraînement · ligne 8222
+## MUSCULATION — 1 RM et charges d'entraînement · ligne 8225
 
 Fonctions : `effetPourReps`, `coefBrzycki`, `rmBrzycki`, `rmPoliquin`, `polarPt`, `sectorPath`, `midArcPath`, `renderMuscuGauge`, `renderMuscu`, `generateMuscuPDF`
 
-## SÉANCES EN GARDE — « Développer la force musculaire, quelques repères » (CNFPT) · ligne 8386
+## SÉANCES EN GARDE — « Développer la force musculaire, quelques repères » (CNFPT) · ligne 8389
 
 Fonctions : `animCoach`, `animCoachChoisir`, `animCoachHtml`, `exoMedia`
 
-## FICHE DE SEANCE — nouveau rendu (pictogrammes uniformises, photos perso Cross Training) · ligne 8462
+## FICHE DE SEANCE — nouveau rendu (pictogrammes uniformises, photos perso Cross Training) · ligne 8465
 
 Fonctions : `getRpeRange`, `isCircuit`, `getMateriel`, `iconeMateriel`, `iconeSeance`, `classeNiveau`, `rpeGaugeHtml`, `animateRpeThermos`, `pdfRpeGauge`
 
-## EMOM à 3 niveaux (fiche fixe, indépendante du générateur de séance) · ligne 8573
+## EMOM à 3 niveaux (fiche fixe, indépendante du générateur de séance) · ligne 8576
 
 Fonctions : `renderEmom`, `generateEmomPDF`, `pdfSectionTitle`, `drawExerciseGrid`
 
-## GÉNÉRATEUR DE SÉANCE — Livret des ressources, formation EAP2 (CNFPT) · ligne 8697
+## GÉNÉRATEUR DE SÉANCE — Livret des ressources, formation EAP2 (CNFPT) · ligne 8700
 
 Fonctions : `showToast`, `tirerSeance`, `alea`, `choisirZoneExercice`, `getExerciceZone`
 
-## Carnet de suivi (idee #3) : persistance des entrees RPE / charge de seance (UA) par pompier · ligne 8840
+## Carnet de suivi (idee #3) : persistance des entrees RPE / charge de seance (UA) par pompier · ligne 8843
 
-## MON SPORT (l'application de Christian, mise à disposition de la caserne) · ligne 8842
+## MON SPORT (l'application de Christian, mise à disposition de la caserne) · ligne 8845
 - effets repris de mon-app-sport
 - rendu
 - Participation du centre (administrateur) et point faible ICP
@@ -380,79 +380,79 @@ Fonctions : `showToast`, `tirerSeance`, `alea`, `choisirZoneExercice`, `getExerc
 
 Fonctions : `sptMoi`, `sptEsc`, `sptCharger`, `sptMarquerVu`, `sptRevoir`, `sptReduit`, `sptEnterFx`, `sptSlide`, `renderProgramme`, `sptAller`, `sptFil`, `sptAccueil`, `sptCadre`, `sptChargerPart`, `sptCarteParticipation`, `sptPointFaible`, `sptCartePointFaible`, `pushDispo`, `pushB64`, `pushCharger`, `pushActiver`, `pushCouper`, `pushRegler`, `pushToggleJour`, `pushCarte`
 
-## AIDE · ligne 9160
+## AIDE · ligne 9163
 
 Fonctions : `aideEsc`, `aideMoi`, `aideBascule`, `aideBloc`, `renderAide`
 
-## DÉFIS COLLECTIFS · ligne 9276
+## DÉFIS COLLECTIFS · ligne 9279
 - rendu
 
 Fonctions : `dfsEsc`, `dfsMoi`, `dfsTheme`, `chargerAnnuaire`, `dfsNom`, `dfsNum`, `dfsRythme`, `dfsIso`, `connexionReparee`, `chargerDefis`, `dfsStats`, `dfsAVenir`, `dfsVisibles`, `dfsDelaiAnnonce`, `dfsJoursAvant`, `dfsTexteAnnonce`
 
-## SCÈNE DE NOËL : « Aidons le Père Noël à skier » · ligne 9394
+## SCÈNE DE NOËL : « Aidons le Père Noël à skier » · ligne 9397
 - les gags
 - Branchement de la scène de Noël : télé (à la place de la jauge) et onglet Défis (sous la jauge)
 
 Fonctions : `SceneNoel`, `R`, `chaine`, `piste`, `taille`, `img`, `cielFixe`, `cielAnime`, `montagnes`, `sol`, `scintille`, `sapinsFixe`, `pisteFixe`, `trace`, `decorsFixe`, `fumee`, `skieur`, `particules`, `neige`, `bonnetSur`, `bonhommeNeige`, `lancerGag`, `dessinerBulle`, `feuArtifice`, `calque`, `fonds`, `image`, `noelImages`, `noelCoach`, `noelSceneHtml`, `noelBrancher`, `noelPct`
 
-## SCÈNE « OPÉRATION GALETTE » (janvier) : le pompier couronné enchaîne les squats en avançant vers la galette · ligne 9563
+## SCÈNE « OPÉRATION GALETTE » (janvier) : le pompier couronné enchaîne les squats en avançant vers la galette · ligne 9566
 - Rame en direct : le Sergent-Chef rame avec toi (page rame.html, rameur Concept2 PM5 ou SkiErg en Bluetooth)
 - actions
 
 Fonctions : `SceneGalette`, `R`, `taille`, `ok`, `fond`, `paillettesAnim`, `galette`, `couronne`, `pompier`, `fete`, `image`, `galetteImages`, `galetteSceneHtml`, `galetteBrancher`, `lienRame`, `estIphoneSansBT`, `rameCopier`, `ok`, `rameCarteHtml`, `renderDefis`, `dfsVoir`, `dfsCarte`, `dfsSuiviHtml`, `nom`, `bloc`, `dfsCopierRelance`, `dfsAdminHtml`, `dfsMesLignes`, `dfsAjouter`, `dfsRetirer`, `dfsNouveau`, `dfsModifier`, `dfsAnnuler`, `dfsSetTheme`, `dfsSetCouleur`, `dfsLireForm`, `dfsFormulaire`, `dfsEnregistrer`, `dfsBasculer`, `dfsSupprimer`, `dfsAffiche`
 
-## PODIUM DE LA SEMAINE (régularité) · ligne 9971
+## PODIUM DE LA SEMAINE (régularité) · ligne 9974
 
 Fonctions : `dfsLundi`, `dfsSemaine`, `dfsLibSemaine`, `f`, `dfsPodium`, `dfsPodiumHtml`, `bloc`
 
-## AFFICHE FINALE (PDF, avec photo de groupe facultative) · ligne 10009
+## AFFICHE FINALE (PDF, avec photo de groupe facultative) · ligne 10012
 
 Fonctions : `illuPourPdf`, `dfsAfficheFinale`, `dfsTextePdf`, `dfsAfficheFinalePdf`
 
-## COMPTE À REBOURS DU DÉFI · ligne 10078
+## COMPTE À REBOURS DU DÉFI · ligne 10081
 
 Fonctions : `dfsCompteurDonnees`, `dfsCompteurHtml`, `dfsChrono`, `p`, `dfsCompteurTick`
 
-## DIPLÔMES DE FIN DE DÉFI (PDF A4 paysage) · ligne 10121
+## DIPLÔMES DE FIN DE DÉFI (PDF A4 paysage) · ligne 10124
 
 Fonctions : `dfsDiplomeClassement`, `dfsDiplomeReglages`, `dfsDiplomeTexte`, `dfsDiplomeRang`, `dfsDiplomeMoustache`, `dfsDiplomeMedaille`, `dfsDiplomePage`, `dfsDiplomePdf`, `dfsDiplomeEditeurHtml`, `dfsDiplomeLireForm`, `g`, `dfsDiplomeApercu`, `dfsDiplomeEnregistrer`, `dfsMonDiplome`, `dfsTousDiplomes`, `dfsEnterFx`
 
-## MÉNAGE (planning de nettoyage de la salle) · ligne 10252
+## MÉNAGE (planning de nettoyage de la salle) · ligne 10255
 - Bloc « aujourd'hui » : je coche ma mission
 - Statistiques
 - Grille du mois (saisie de la feuille papier, administrateur)
 
 Fonctions : `menEsc`, `menMission`, `menIniDe`, `menIniValide`, `menTokens`, `menCouleur`, `menPastille`, `menDateCle`, `menSansAccent`, `menageMoi`, `menageChoisirMoi`, `menageChangerMoi`, `menageSelectQui`, `nomPourInitiales`, `chargerMenage`, `menagePeriode`, `renderMenage`, `renderMenageAujourdhui`, `basculerMaMission`, `menageStats`, `renderMenagePodium`, `renderMenageZones`, `renderMenageGrille`, `menageSaisie`, `menNormaliserCode`, `menageParseCase`, `enregistrerMenage`, `exporterMenagePDF`, `chargerCarnetSiBesoin`, `majCarnetUA`, `step`, `ajouterCarnetEntree`, `sparklineSvg`, `renderCarnetHistorique`, `zoneSelectHtml`, `catalogueSeances`, `majObjectifs`, `renderSeance`
 
-## Matériel · ligne 10792
+## Matériel · ligne 10795
 
-## Outil de suivi RPE / Borg · ligne 10799
+## Outil de suivi RPE / Borg · ligne 10802
 
-## Tableau des 3 niveaux (séances de type Circuit uniquement) · ligne 10810
+## Tableau des 3 niveaux (séances de type Circuit uniquement) · ligne 10813
 
-## Règles à ne jamais oublier + Repères de récupération (toutes les séances de musculation) · ligne 10910
+## Règles à ne jamais oublier + Repères de récupération (toutes les séances de musculation) · ligne 10913
 
 Fonctions : `pdfLogo`, `chargerImagesPdf`, `generateSeancePDF`, `genererSeancePDF`, `checkPage`, `togglePPA`, `renderPPA`, `renderExport`, `copyExport`, `importData`
 
-## PDF — zones cardio · ligne 11211
+## PDF — zones cardio · ligne 11214
 - Taux de participation
 - Répartition des niveaux, avec les noms
 - Résultats détaillés (uniquement les pompiers évalués)
 
 Fonctions : `hexToRgb`, `tintRgb`, `cardioRows`, `generateCardioPDF`, `generateBilanPDF`, `age`, `generatePDF`
 
-## EN-TÊTE · ligne 11394
+## EN-TÊTE · ligne 11397
 
-## STATISTIQUES GLOBALES · ligne 11413
+## STATISTIQUES GLOBALES · ligne 11416
 
-## TABLEAU DES POMPIERS · ligne 11443
+## TABLEAU DES POMPIERS · ligne 11446
 - Interface : en-tête, menu du compte, thème, navigation téléphone
 - Mon mot de passe (tout compte connecté)
 - Gestion des comptes secondaires (onglet Comptes, admin uniquement)
 
 Fonctions : `gradeComplet`, `nomGrade`, `galonSvg`, `afficherCompteEntete`, `basculerMenuCompte`, `fermerMenuCompte`, `majBoutonTheme`, `basculerTheme`, `infoOnglet`, `ongletsVisibles`, `ongletActif`, `construireNavBas`, `majNavActive`, `ouvrirPlus`, `ouvrirGroupe`, `fermerPlus`, `ouvrirMonMdp`, `fermerMonMdp`, `changerMonMdp`, `appelerGererComptes`, `chargerComptes`, `checkboxesOnglets`, `ongletsCoches`
 
-## CONNEXIONS · ligne 11693
+## CONNEXIONS · ligne 11696
 - Envoi du lien et des identifiants (email, SMS, WhatsApp, copier)
 - Carte d'accès (image PNG) à envoyer par WhatsApp : emblème, lien, identifiant, mot de passe
 - Visuels à partager (WhatsApp) : session ICP et carte de résultats individuelle

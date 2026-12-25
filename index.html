@@ -6461,8 +6461,11 @@ function propTexteHtml(p){
     +'<small>proposé par '+dfsEsc(dfsNom(p.pompier_id))+'</small></div></div>'+(p.pourquoi?'<p class="pv-q">« '+dfsEsc(p.pourquoi)+' »</p>':'');
 }
 function propAlerteHtml(){
-  if(!propDispo||!voteAFaire())return "";
-  return '<button class="pv-alerte" onclick="propAller()">🗳️ <span><b>À toi de voter !</b> Choisis le prochain défi du centre.</span></button>';
+  if(!propDispo)return "";
+  var n=propAValider().length,txt=voteAFaire()?'<b>À toi de voter !</b> Choisis le prochain défi du centre.'
+    :isAdmin&&voteADepouiller(propTour())?'<b>Le vote est terminé.</b> Lance le défi gagnant.'
+    :n?'<b>'+n+' proposition'+(n>1?'s':'')+' de défi à valider.</b>':'';
+  return txt?'<button class="pv-alerte" onclick="propAller()">🗳️ <span>'+txt+'</span></button>':'';
 }
 function propAller(){var b=document.getElementById("votesDefis");if(b)b.scrollIntoView({behavior:MOUVEMENT_REDUIT?"auto":"smooth"})}
 function propositionsHtml(){
