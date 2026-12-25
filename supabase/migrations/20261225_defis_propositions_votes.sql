@@ -16,7 +16,7 @@ create table if not exists public.defis_propositions(
   id bigint generated always as identity primary key,
   pompier_id integer not null,
   titre text not null check (char_length(titre) between 3 and 60),
-  theme text not null check (char_length(theme) <= 30),
+  theme text not null check (theme in ('rameur','ski','velo','course','gainage','pompes','tractions','escaliers','seances','libre')),
   unite text not null check (char_length(unite) between 1 and 20),
   objectif numeric not null check (objectif > 0 and objectif <= 10000000),
   duree_jours integer not null default 30 check (duree_jours between 7 and 31),
@@ -56,6 +56,12 @@ create or replace function public.defi_prop_retirable(p_tour bigint) returns boo
 language sql stable security definer set search_path = '' as $$
   select p_tour is null or exists(select 1 from public.defis_propositions where tour_id = p_tour and statut = 'gagnante')
 $$;
+
+-- rien pour les visiteurs non connectés, en plus des règles ci-dessous ; aucun compte de l'appli ne peut vider une table
+revoke all on public.defis_tours, public.defis_propositions, public.defis_votes from anon;
+revoke truncate, references, trigger on public.defis_tours, public.defis_propositions, public.defis_votes from authenticated;
+revoke all on function public.defi_vote_possible(bigint, bigint), public.defi_prop_retirable(bigint) from public, anon;
+grant execute on function public.defi_vote_possible(bigint, bigint), public.defi_prop_retirable(bigint) to authenticated, service_role;
 
 drop policy if exists "Tours lecture" on public.defis_tours;
 create policy "Tours lecture" on public.defis_tours for select to authenticated using (type_compte_icp() is not null);
