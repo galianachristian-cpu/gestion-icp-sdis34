@@ -24,7 +24,7 @@
   var PK = { pompiers: ["id"], photos_pompiers: ["pompier_id"], relances_icp: ["pompier_id"], programme_profils: ["pompier_id"],
     reglages_icp: ["cle"], synthese_couleurs: ["campagne"], comptes_app: ["email"], mdp_provisoires: ["email"],
     historique_reference: ["campagne"], sport_docs: ["coll", "doc_id", "pompier_id"], cases_perso: ["email", "type", "jour"],
-    inscriptions_icp: ["session_id", "pompier_id"], defis_bravos: ["contrib_id", "pompier_id"], sport_activite: ["pompier_id", "jour"] };
+    inscriptions_icp: ["session_id", "pompier_id"], defis_bravos: ["contrib_id", "pompier_id"], defis_votes: ["tour_id", "pompier_id"], sport_activite: ["pompier_id", "jour"] };
   var HORO = ["cree_le", "created_at", "maj", "quand"];
 
   function Req(name) { this.n = name; this.f = []; this.o = []; this.op = "select"; this.payload = null; this.one = false; this.lim = null; this.ret = false; this.conf = null; this.cnt = false; }

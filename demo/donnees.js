@@ -109,6 +109,16 @@ window.__demoDonnees = function (role) {
   var dimanche = (7 - auj.getDay()) % 7; if (dimanche === 0) dimanche = 7;
   var duels = [{ id: 1, defi_id: 1, challenger: 3, adversaire: 7, debut: iso(jour(-3)), fin: iso(jour(dimanche)), statut: "accepte", notifie: true, cree_le: horo(-3, 18) }];
 
+  // ---------- défis proposés et vote en cours ----------
+  var tours = [{ id: 1, fin: iso(jour(5)), clos: false, cree_le: horo(-2, 9) }];
+  var propositions = [
+    [1, 7, "La traversée de la Manche", "rameur", "km", 340, 30, "De Calais à Douvres et retour, plusieurs fois !", "retenue", 1],
+    [2, 2, "10 000 pompes", "pompes", "répétitions", 10000, 30, null, "retenue", 1],
+    [3, 15, "La tour Eiffel en étages", "escaliers", "étages", 1500, 14, "Sans matériel, tout le monde peut participer.", "retenue", 1],
+    [4, 11, "Gainage de Pâques", "gainage", "minutes", 600, 14, null, "attente", null],
+  ].map(function (a, k) { return { id: a[0], pompier_id: a[1], titre: a[2], theme: a[3], unite: a[4], objectif: a[5], duree_jours: a[6], pourquoi: a[7], statut: a[8], reponse: null, tour_id: a[9], defi_id: null, cree_le: horo(-9 + k, 18) }; });
+  var votes = [[1, 1], [7, 1], [10, 1], [2, 2], [5, 2], [15, 3], [16, 3], [4, 1]].map(function (a, k) { return { tour_id: 1, pompier_id: a[0], proposition_id: a[1], cree_le: horo(-1, 8 + k) }; });
+
   // ---------- sessions ICP, inscriptions ----------
   var proche = jour(21); while (proche.getDay() !== 6) proche = new Date(proche.getTime() + 864e5);
   var sessions = [
@@ -170,7 +180,7 @@ window.__demoDonnees = function (role) {
   var synth = ["__encours__", "2025", "2024"].map(function (c) { return { campagne: c, maj: new Date().toISOString(), lignes: syntheseDe(c) }; });
 
   return {
-    pompiers: pompiers, defis: defis, defis_contrib: contrib, defis_bravos: bravos, duels: duels, sessions_icp: sessions, inscriptions_icp: inscriptions,
+    pompiers: pompiers, defis: defis, defis_contrib: contrib, defis_bravos: bravos, defis_tours: tours, defis_propositions: propositions, defis_votes: votes, duels: duels, sessions_icp: sessions, inscriptions_icp: inscriptions,
     carnet_seances: carnet, comptes_app: comptes, connexions_icp: connexions, push_abos: push, journal_icp: journal, pannes: pannes, menage_taches: menage,
     rame_resultats: records, synthese_couleurs: synth, historique_reference: [], mdp_provisoires: [], programme_profils: [], programme_faites: [],
     reglages_icp: [{ cle: "relance", valeur: { actif: true, jours: 7, heure: "18:30" }, maj: new Date().toISOString() }], relances_icp: [],
