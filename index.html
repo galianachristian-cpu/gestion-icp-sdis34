@@ -6496,7 +6496,7 @@ function voteHtml(t,ouvert,moi){
   if(!R.length)return "";
   if(!ouvert)R.sort(function(a,b){return b.voix.length-a.voix.length});   // pendant le vote, l'ordre ne bouge pas
   var tetes=R.filter(function(x){return n&&x.voix.length===max}),afaire=!ouvert&&!g;
-  var h='<p class="psous" style="font-size:14px">'+(ouvert?'Vote ouvert jusqu\'au <b>'+propJour(t.fin)+'</b> au soir. Une voix chacun, tu peux changer d\'avis jusqu\'à la fin.'
+  var h='<p class="psous" style="font-size:14px">'+(ouvert?'Vote ouvert jusqu\'au <b>'+propJour(t.fin)+'</b> au soir. Un pouce 👍 chacun, tu peux le déplacer jusqu\'à la fin.'
       :g?'Dernier vote : <b>'+dfsEsc(g.titre)+'</b> l\'emporte.'
       :!n?'Le vote est terminé, personne n\'a voté.'
       :tetes.length>1?'Vote terminé : <b>égalité</b> entre '+tetes.map(function(x){return dfsEsc(x.p.titre)}).join(" et ")+'. L\'administrateur départage.'
@@ -6504,9 +6504,9 @@ function voteHtml(t,ouvert,moi){
   h+=R.map(function(x){
     var choisi=ouvert&&mien&&mien.proposition_id===x.p.id,pct=n?Math.round(100*x.voix.length/n):0;
     return '<div class="pv-l'+(choisi?' moi':'')+(!ouvert&&(g?g.id===x.p.id:tetes.indexOf(x)>=0)?' gagne':'')+'">'+propTexteHtml(x.p)
-      +'<div class="pv-score"><div class="pv-jauge"><i style="width:'+pct+'%"></i></div><b>'+x.voix.length+' voix</b></div>'
+      +'<div class="pv-score"><div class="pv-jauge"><i style="width:'+pct+'%"></i></div><b aria-label="'+x.voix.length+' voix">👍 '+x.voix.length+'</b></div>'
       +(x.voix.length?'<div class="pv-noms">'+x.voix.map(function(v){return '<span>'+dfsEsc(dfsNom(v.pompier_id))+'</span>'}).join("")+'</div>':'')
-      +(ouvert&&moi?'<button class="pbtn pv-v'+(choisi?' on':mien?'':' pri')+'" aria-pressed="'+!!choisi+'"'+(choisi?' disabled':' onclick="propVoter('+t.id+','+x.p.id+')"')+'>'+(choisi?'✔ Mon vote':mien?'Voter plutôt pour celui-ci':'Voter pour ce défi')+'</button>':'')
+      +(ouvert&&moi?'<button class="pbtn pv-v'+(choisi?' on':mien?'':' pri')+'" aria-pressed="'+!!choisi+'"'+(choisi?' disabled':' onclick="propVoter('+t.id+','+x.p.id+')"')+'>'+(choisi?'👍 Mon pouce est ici':mien?'👍 Déplacer mon pouce ici':'👍 Je vote pour')+'</button>':'')
       +(isAdmin&&afaire&&tetes.indexOf(x)>=0?'<div class="idb-b"><button class="pbtn pri" onclick="propLancer('+x.p.id+')">🚀 Lancer ce défi</button></div>':'')+'</div>';
   }).join("");
   if(isAdmin&&ouvert)h+='<div class="idb-b"><button class="pbtn" onclick="voteClore('+t.id+')">⏹️ Fermer le vote maintenant</button></div>';
@@ -6581,7 +6581,7 @@ function propEcarter(id){var v=prompt("Un mot pour l'auteur ? (facultatif, lui s
 function propSupprimer(id){if(!confirm("Retirer ta proposition ?"))return;propAction(async function(){propVerif(await supabaseClient.from("defis_propositions").delete().eq("id",id))},"Proposition retirée")}
 function propVoter(tour,prop){
   var moi=dfsMoi();if(!moi)return;
-  propAction(async function(){propVerif(await supabaseClient.from("defis_votes").upsert({tour_id:tour,pompier_id:moi.id,proposition_id:prop},{onConflict:"tour_id,pompier_id"}))},"🗳️ Vote enregistré");
+  propAction(async function(){propVerif(await supabaseClient.from("defis_votes").upsert({tour_id:tour,pompier_id:moi.id,proposition_id:prop},{onConflict:"tour_id,pompier_id"}))},"👍 Vote enregistré");
 }
 function voteOuvrir(){
   var fin=document.getElementById("voteFin").value,L=propPourVote();if(!isAdmin||L.length<2)return;
